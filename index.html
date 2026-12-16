@@ -84,7 +84,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #title>*:not(svg):not(.moon){position:relative;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}.chips span{padding:5px 12px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 #title .btn{font-size:20px;padding:14px 44px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-</style><script>(function(){var B="1.6";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="1.7";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -108,7 +108,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="moon"></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div id="verTag" style="opacity:.7;font-size:13px;letter-spacing:.12em;margin-top:-4px">VERSION 1.6 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div id="verTag" style="opacity:.7;font-size:13px;letter-spacing:.12em;margin-top:-4px">VERSION 1.7 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4525,7 +4525,7 @@ function hookMat(mat,o){
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vInst;varying vec3 vON;varying float vDry;uniform sampler2D t_bark,t_rock,t_leaf,t_grass,t_dirt,t_dry,t_fur;uniform vec3 a_bark,a_rock,a_leaf,a_grass,a_dirt,a_dry,a_fur;uniform float uF;uniform float uSpots;uniform float uAO;uniform float uKind;uniform float uBump;uniform vec3 uBelly;uniform vec3 uBellyC;\n'+NOISE_GLSL+`
  vec3 tri(sampler2D t,vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}
  float lum(vec3 c){return dot(c,vec3(.3,.55,.15));}
- vec3 detail(vec3 t,vec3 a,float k){float r=lum(t)/lum(a);return clamp(mix(vec3(r),t/a,.45),.25,2.4);}
+ vec3 detail(vec3 t,vec3 a,float k){float r=lum(t)/lum(a);r=mix(1.,r,.7);return clamp(mix(vec3(r),t/a,.4),.3,2.0);}
  vec3 bumpN(vec3 sp,vec3 sn,float h,float sc){vec3 sx=dFdx(sp),sy=dFdy(sp);vec3 r1=cross(sy,sn),r2=cross(sn,sx);float fd=dot(sx,r1);fd*=(float(gl_FrontFacing)*2.-1.);vec3 g=sign(fd)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(fd)*sn-g*sc);}`)
    .replace('#include <color_fragment>',`#include <color_fragment>
  float bumpH=0.;
@@ -4639,7 +4639,7 @@ function setQuality(n){qName=n;QL=Q[n];if(renderer){renderer.setPixelRatio(Math.
 
 function initWorld(){
  renderer=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,powerPreference:'high-performance'});
- renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.93;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();scene.fog=new THREE.Fog(0x8fae9c,50,230);
  camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1600);scene.add(camera);
@@ -4705,6 +4705,10 @@ function buildTerrain(){
   const rock=smooth(.14,.34,sl);
   const dirt=smooth(.55,.75,m)*(1-snow)*.4;
   let R=c[0]*k,Gc=c[1]*k,B=c[2]*k;
+  {const pa=fbm(x*.006+3,z*.006-9,3),pb=fbm(x*.013-40,z*.013+17,2);// big colour patches: lush, golden and mossy ground
+   R*=lerp(.82,1.22,pa)*lerp(.95,1.1,pb);Gc*=lerp(1.12,.88,pa)*lerp(1.04,.94,pb);B*=lerp(.95,1.1,pa);
+   const trail=smooth(.02,.0,Math.abs(fbm(x*.0035+11,z*.0035+5,2)-.5));// winding dirt trails
+   if(a<6&&trail>0){const tt=trail*.75*(1-smooth(.1,.3,sl));R=lerp(R,.42,tt);Gc=lerp(Gc,.33,tt);B=lerp(B,.2,tt)}}
   R=lerp(R,.34,dirt);Gc=lerp(Gc,.26,dirt);B=lerp(B,.17,dirt);
   const rk=.28*(.8+.5*m);R=lerp(R,lerp(rk,rk*1.7,w4),rock*(.7+.3*snow*0));Gc=lerp(Gc,lerp(rk*.97,rk*1.05,w4),rock*.75);B=lerp(B,lerp(rk*.92,rk*.7,w4),rock*.75);
   if(w4>0){const band=.5+.5*Math.sin(h*1.9+fbm(x*.05,z*.05,2)*6),cl=smooth(.1,.3,sl);const wr_=lerp(.5,.34,band),wg=lerp(.2,.13,band),wb=lerp(.12,.08,band);R=lerp(R,wr_*(.85+.3*m),w4*cl);Gc=lerp(Gc,wg*(.85+.3*m),w4*cl);B=lerp(B,wb,w4*cl);}
