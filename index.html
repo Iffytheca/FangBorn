@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="2.6";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="2.7";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.6 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.7 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4614,6 +4614,48 @@ function makeTuft(){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
  const m=new THREE.MeshStandardMaterial({map:mkTuftTex(),alphaTest:.4,side:THREE.DoubleSide,roughness:.9,metalness:0});hookMat(m,{sway:.09,kind:0});return {parts:[{geo:g,mat:m}]}}
 
+// leaves grow on twigs that start at real branch wood; clusters overlap so the crown is one connected mass
+function branchFoliage(crowns,woods,pine,bush,seed){
+ let sd=seed*9301+49297;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const tris=[],cum=[0];let area=0;const bb=new THREE.Box3();
+ for(const g of crowns){const P=g.attributes.position,I=g.index,nT=(I?I.count:P.count)/3;g.computeBoundingBox();bb.union(g.boundingBox);
+  for(let i=0;i<nT;i++){const ids=I?[I.getX(i*3),I.getX(i*3+1),I.getX(i*3+2)]:[i*3,i*3+1,i*3+2];const a=V().fromBufferAttribute(P,ids[0]),b=V().fromBufferAttribute(P,ids[1]),c=V().fromBufferAttribute(P,ids[2]);const ar=b.clone().sub(a).cross(c.clone().sub(a)).length()*.5;area+=ar;tris.push([a,b,c]);cum.push(area)}}
+ const D=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z),ctr=bb.getCenter(V());
+ // branch wood points
+ let wp=[];for(const g of woods){const P=g.attributes.position;const step=Math.max(1,Math.floor(P.count/900));for(let i=0;i<P.count;i+=step)wp.push(V().fromBufferAttribute(P,i))}
+ if(!wp.length||bush){wp=[];const bx=(bb.max.x+bb.min.x)/2,bz=(bb.max.z+bb.min.z)/2;for(let i=0;i<6;i++)wp.push(V(bx+(rnd()-.5)*D*.18,bb.min.y+D*.04,bz+(rnd()-.5)*D*.18))}
+ // keep only wood points that are inside / below the crown so twigs go outward
+ const Nc=Math.max(bush?70:60,Math.min(pine?170:150,Math.round(area/(D*D*(bush?.012:.0105)))));
+ const leafS=D*(pine?.05:bush?.05:.046);
+ const tp=[],tn=[],tu=[],ti=[],lp=[],ln=[],lu=[],lc=[],li=[];
+ const e=V(),side=V(),t1=V(),t2=V(),ld=V(),wd=V(),q=V(),nn=V(),up=V(0,1,0),ax=V(1,0,0);
+ const addLeaf=(base,dir,sz)=>{ // card growing from base along dir
+  wd.crossVectors(dir,Math.abs(dir.y)>.9?ax:up).normalize();const rot=rnd()*6.283;const ca=Math.cos(rot),sa=Math.sin(rot);const w2=V().crossVectors(dir,wd).normalize();
+  const wx=wd.clone().multiplyScalar(ca).addScaledVector(w2,sa);const hw=pine?sz*.42:sz*.5,L=sz*(pine?2.1:1.7);
+  const mid=base.clone().addScaledVector(dir,L*.5);nn.copy(mid).sub(ctr).add(V(0,D*.25,0)).normalize();
+  const b0=lp.length/3;const cs=[[base,-hw,0],[base,hw,0],[base,hw,1],[base,-hw,1]];
+  for(const c of cs){q.copy(base).addScaledVector(wx,c[1]).addScaledVector(dir,L*c[2]);lp.push(q.x,q.y,q.z);ln.push(nn.x,nn.y,nn.z)}
+  lu.push(0,0,1,0,1,1,0,1);const br=.62+rnd()*.55,hu=rnd();for(let j=0;j<4;j++)lc.push(br*(1+hu*.14),br,br*(1-hu*.2));li.push(b0,b0+1,b0+2,b0,b0+2,b0+3)};
+ for(let k=0;k<Nc;k++){
+  const r=rnd()*area;let lo=0,hi=tris.length;while(lo<hi-1){const m=(lo+hi)>>1;if(cum[m]<=r)lo=m;else hi=m}const[ta,tb,tc]=tris[lo];
+  let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}const s=ta.clone().addScaledVector(tb.clone().sub(ta),u).addScaledVector(tc.clone().sub(ta),v);
+  const fn=tb.clone().sub(ta).cross(tc.clone().sub(ta)).normalize();s.addScaledVector(fn,-D*(.02+rnd()*.13));
+  let best=null,bd=1e9;for(const w of wp){const d=w.distanceTo(s)+(w.y>s.y+D*.05?D*.25:0);if(d<bd){bd=d;best=w}}
+  const w0=best.clone();e.copy(s).sub(w0);const len=e.length();if(len<D*.01)continue;e.multiplyScalar(1/len);
+  // twig: two crossed tapered quads from w0 to s
+  t1.crossVectors(e,Math.abs(e.y)>.9?ax:up).normalize();t2.crossVectors(e,t1).normalize();const tw=D*.011;const b0=tp.length/3;
+  for(const tt of[t1,t2]){const i0=tp.length/3;tp.push(w0.x-tt.x*tw,w0.y-tt.y*tw,w0.z-tt.z*tw,w0.x+tt.x*tw,w0.y+tt.y*tw,w0.z+tt.z*tw,s.x+tt.x*tw*.3,s.y+tt.y*tw*.3,s.z+tt.z*tw*.3,s.x-tt.x*tw*.3,s.y-tt.y*tw*.3,s.z-tt.z*tw*.3);for(let j=0;j<4;j++)tn.push(0,1,0);tu.push(0,0,1,0,1,1,0,1);ti.push(i0,i0+1,i0+2,i0,i0+2,i0+3)}
+  // leaves along the twig (each starts on the twig) + a fan at the tip
+  const nL=Math.max(3,Math.min(9,Math.round(len/(leafS*1.1))));
+  for(let i=0;i<nL;i++){const tpos=.3+.7*(i+rnd()*.5)/nL;const base=w0.clone().addScaledVector(e,len*tpos);
+   side.set(rnd()-.5,rnd()-.2,rnd()-.5).normalize();ld.copy(e).multiplyScalar(.6).addScaledVector(side,.8).normalize();addLeaf(base,ld.clone(),leafS*(.85+rnd()*.5))}
+  const nT=pine?4:5;for(let i=0;i<nT;i++){side.set(rnd()-.5,rnd()-.3,rnd()-.5).normalize();ld.copy(e).addScaledVector(side,.55+rnd()*.5).normalize();addLeaf(s.clone(),ld.clone(),leafS*(.9+rnd()*.5))}
+ }
+ const mk=(p,n,u,idx,col)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);return g};
+ return {leaf:mk(lp,ln,lu,li,lc),twig:mk(tp,tn,tu,ti,null),D};
+}
+
 // ===== assets: load embedded glb models, materials with painted detail, skeleton clone =====
 const A={animals:{},nat:{}};let TEXS=null;
 const UT={value:0};
@@ -4726,7 +4768,7 @@ async function loadAll(progress){
  A.nat.GrassTuft=makeTuft();
  for(const n of nats){
   const g=await parseGLB(NAT_B64[n]);g.scene.updateMatrixWorld(true);
-  const parts=[];g.scene.traverse(o=>{if(o.isMesh){const geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);
+  const parts=[],crowns=[],woods=[];g.scene.traverse(o=>{if(o.isMesh){const geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);
     const m=o.material.clone();m.side=THREE.FrontSide;
     const isGrass=/Grass|Wheat|Flowers|Plant/.test(n),isTree=/Tree|Willow|Bush/.test(n);
     const mn=m.name||'';let kind=0;if(/Rock/.test(mn))kind=1;else if(/^(Wood|White|Black)$/.test(mn))kind=2;else if(/Snow/.test(mn))kind=5;else if(/Green|Yellow|Cyan|Berry/.test(mn))kind=isTree?3:4;
@@ -4734,13 +4776,12 @@ async function loadAll(progress){
     let g2=geo;if(isLog){g2=capGeo(geo,/TreeStump/.test(n))}
     const hasCap=isLog&&g2.userData.hasCap;
     hookMat(m,{ao:true,sway:isGrass?.09:isTree?.012:0,kind,bump:kind===1?.12:kind===2?.15:kind===3?.06:.3,cap:hasCap,ringF:hasCap?18/g2.userData.rmax:10,ringR:hasCap?1:1});m.roughness=.9;m.metalness=0;
-    if(isCrown){const pine=/Pine/.test(n);const bg=geo.clone();bg.computeVertexNormals&&0;const lg=leafCards(geo,pine,(n.length*131+parts.length*17)|0,/Bush/.test(n));
-      // shrink the solid crown a little and darken it so leaf cards read as separate leaves
-      const bush=/Bush/.test(n);const Pp=bg.attributes.position,Nn=bg.attributes.normal,sh=bush?0:lg.userData.D*.05;for(let i=0;i<Pp.count;i++){Pp.setXYZ(i,Pp.getX(i)-Nn.getX(i)*sh,Pp.getY(i)-Nn.getY(i)*sh,Pp.getZ(i)-Nn.getZ(i)*sh)}
-      
-      const lm=new THREE.MeshStandardMaterial({map:leafTex(pine?'sprig':'leaf'),alphaTest:.45,side:THREE.DoubleSide,vertexColors:true,roughness:.85,metalness:0});lm.color.copy(o.material.color);
-      hookMat(lm,{sway:.012,kind:0});parts.push({geo:lg,mat:lm})}
-    else parts.push({geo:g2,mat:m})}});
+    if(isCrown){crowns.push({geo,color:o.material.color.clone(),pine:/Pine/.test(n)})}
+    else{parts.push({geo:g2,mat:m});if(kind===2&&isTree)woods.push(g2)}}});
+  if(crowns.length){const pine=crowns[0].pine,bush=/Bush/.test(n);const bf=branchFoliage(crowns.map(c=>c.geo),woods,pine,bush,(n.length*131+7)|0);
+   const wm=parts.find(p=>p.mat.userData&&0);const tm=new THREE.MeshStandardMaterial({color:new THREE.Color(.09,.05,.025),roughness:.95,metalness:0,side:THREE.DoubleSide});hookMat(tm,{sway:.012,kind:0});
+   const lm=new THREE.MeshStandardMaterial({map:leafTex(pine?'sprig':'leaf'),alphaTest:.45,side:THREE.DoubleSide,vertexColors:true,roughness:.85,metalness:0});lm.color.copy(crowns[0].color);hookMat(lm,{sway:.012,kind:0});
+   parts.push({geo:bf.twig,mat:tm});parts.push({geo:bf.leaf,mat:lm})}
   A.nat[n]={parts};progress(++done/tot);if(done%6===0)await new Promise(r=>setTimeout(r,0));
  }
 }
