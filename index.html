@@ -4733,7 +4733,7 @@ const PD={ // file: [class, radius(at scale 1), scale min, scale max]
 const PIDX=Object.keys(PD);let PM=[]; // per model: instanced meshes
 const PROP={x:[],z:[],y:[],yaw:[],s:[],m:[],b:[]};const PCELL=new Map();let props_dirty=true,lastPX=1e9,lastPZ=1e9;
 function addProp(name,x,z,s,border,yo){const i=PROP.x.length,m=PIDX.indexOf(name);if(m<0)return;
- PROP.x.push(x);PROP.z.push(z);PROP.y.push(yo!==undefined?yo:H(x,z));PROP.yaw.push(Math.random()*TAU);PROP.s.push(s);PROP.m.push(m);PROP.b.push(border||0);
+ PROP.x.push(x);PROP.z.push(z);PROP.y.push(yo!==undefined?yo:Hm(x,z));PROP.yaw.push(Math.random()*TAU);PROP.s.push(s);PROP.m.push(m);PROP.b.push(border||0);
  const k=(Math.floor(x/48)+100)*1000+Math.floor(z/48)+100;let c=PCELL.get(k);if(!c){c=[];PCELL.set(k,c)}c.push(i)}
 function scatter(area,count,names,wts){
  const a=AREAS[area],tot=wts.reduce((p,c)=>p+c,0);let n=0,guard=0;
@@ -4749,8 +4749,8 @@ function buildDen(){
  const rk=['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5','Rock_3','Rock_5','Rock_1'],at=(nm,x,z,s,yo)=>{const i=PROP.x.length;addProp(nm,x,z,s,0,yo);if(yo!==undefined)NOC.add(i)};
  // a horseshoe of big boulders open towards the south, rocks piled on top as a roof, soft bedding inside
  for(let k=0;k<13;k++){const a=1.05+(TAU-2.1)*k/12,r=5.1+Math.sin(k*2.3)*.35;at(rk[k%6],DEN.x+Math.sin(a)*r,DEN.z+Math.cos(a)*r,rand(4.6,5.6))}
- for(let k=0;k<9;k++){const a=1.6+(TAU-3.2)*k/8,r=3.2+Math.sin(k*1.7)*.3,x=DEN.x+Math.sin(a)*r,z=DEN.z+Math.cos(a)*r;at(rk[(k+2)%6],x,z,rand(3.8,4.6),H(x,z)+2.3)}
- for(let k=0;k<4;k++){const x=DEN.x+(k-1.5)*1.8,z=DEN.z-3.2;at(rk[k],x,z,4.2,H(x,z)+3.7)}
+ for(let k=0;k<9;k++){const a=1.6+(TAU-3.2)*k/8,r=3.2+Math.sin(k*1.7)*.3,x=DEN.x+Math.sin(a)*r,z=DEN.z+Math.cos(a)*r;at(rk[(k+2)%6],x,z,rand(3.8,4.6),Hm(x,z)+2.3)}
+ for(let k=0;k<4;k++){const x=DEN.x+(k-1.5)*1.8,z=DEN.z-3.2;at(rk[k],x,z,4.2,Hm(x,z)+3.7)}
  for(let k=0;k<9;k++){const a=k*.7,r=.5+(k%3)*1.0,x=DEN.x+Math.sin(a)*r,z=DEN.z-.4+Math.cos(a)*r;const i=PROP.x.length;addProp(k%2?'Grass_Short':'Flowers',x,z,1.2)}
  addProp('WoodLog',DEN.x+4.5,DEN.z+5.6,2.2);addProp('TreeStump',DEN.x-4.6,DEN.z+5.8,1.7);
 }
@@ -5584,7 +5584,7 @@ function initPOIs(){
  POIS.length=0;
  const rocksFor=a=>a>=7?['Rock_Snow_1','Rock_Snow_3','Rock_Snow_5']:a===2?['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5']:['Rock_4','Rock_6','Rock_7'];
  const cave=(id,name,area,ang,rad)=>{
-  const[cx,cz]=flatSpot(ang,rad),open=Math.atan2(-cz,-cx),names=rocksFor(area),n=11,gy=H(cx,cz);
+  const[cx,cz]=flatSpot(ang,rad),open=Math.atan2(-cz,-cx),names=rocksFor(area),n=11,gy=Hm(cx,cz);
   for(let i=0;i<n;i++){const a=i/n*TAU;if(Math.abs(angDiff(a,open))<.56)continue;const rr=5.6+rand(-.4,.4);addProp(pick(names),cx+Math.cos(a)*rr,cz+Math.sin(a)*rr,rand(5.2,6.6),0,gy-.6)}
   // heavy roof stones over the back half, so the mouth stays open
   const ux=Math.cos(open),uz=Math.sin(open);for(const[u,v]of[[-3.4,0],[-2.2,2.8],[-2.2,-2.8],[-.2,3.4],[-.2,-3.4],[-1,0]])addProp(pick(names),cx+ux*u-uz*v,cz+uz*u+ux*v,rand(5.6,6.8),0,gy+3.4+rand(-.2,.2));
