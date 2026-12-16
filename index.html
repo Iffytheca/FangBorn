@@ -21,6 +21,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #radarWrap{position:absolute;right:16px;top:14px;width:184px;height:184px}
 #radar{width:184px;height:184px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 4px 18px rgba(0,0,0,.5)}
 #radarKey{position:absolute;right:16px;top:204px;font-size:11px;opacity:.85;text-align:right;text-shadow:0 1px 2px #000;line-height:1.5}
+#cv{filter:saturate(1.14) contrast(1.08)}
+#sunGlow{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:1;mix-blend-mode:screen}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(8,10,20,.42) 100%),linear-gradient(rgba(255,214,150,.05),rgba(60,90,160,.06));mix-blend-mode:normal;z-index:1}
 #tgt{position:absolute;top:76px;left:50%;transform:translateX(-50%);min-width:230px;padding:8px 14px 9px;border-radius:12px;background:rgba(14,18,22,.62);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);text-align:center;text-shadow:0 1px 3px #000;transition:opacity .2s;pointer-events:none}
 #tgt.hide{opacity:0}#tgtTop{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:16px}#tgtTag{font-size:11px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.14)}
@@ -126,8 +128,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="2.3";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
-<canvas id="cv"></canvas><div id="vig"></div>
+</style><script>(function(){var B="2.4";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+<canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
  <div id="radarWrap"><canvas id="radar" width="368" height="368"></canvas></div>
@@ -150,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.3 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.4 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4589,7 +4591,7 @@ function hookMat(mat,o){
   vec3 nn=normalize(vON);vec2 uv=vOP.xz;float nz=vn3(vOP*.04);float dirtW=smoothstep(.55,.75,vn3(vOP*.09+9.));float dryW=clamp(vDry+(nz-.5)*.5,0.,1.);float rkW=smoothstep(.25,.5,1.-nn.y);
   vec3 g1=texture2D(t_grass,uv/5.).rgb,g2=texture2D(t_grass,uv/21.+.3).rgb;vec3 d1=texture2D(t_dirt,uv/4.).rgb,d2=texture2D(t_dirt,uv/17.).rgb;vec3 y1=texture2D(t_dry,uv/5.).rgb,y2=texture2D(t_dry,uv/19.).rgb;vec3 r1=tri(t_rock,vOP/4.,nn),r2=tri(t_rock,vOP/15.,nn);
   vec3 dg=detail(g1,a_grass,1.)*detail(g2,a_grass,1.),dd=detail(d1,a_dirt,1.)*detail(d2,a_dirt,1.),dy=detail(y1,a_dry,1.)*detail(y2,a_dry,1.),dr=detail(r1,a_rock,1.)*detail(r2,a_rock,1.);
-  vec3 dt=mix(mix(dg,dy,dryW),dd,dirtW*.8);dt=mix(dt,dr,rkW);diffuseColor.rgb*=clamp(mix(vec3(1.),dt,.7)*.92,.45,1.5);
+  vec3 dt=mix(mix(dg,dy,dryW),dd,dirtW*.8);dt=mix(dt,dr,rkW);diffuseColor.rgb*=clamp(mix(vec3(1.),dt,.7)*.8,.4,1.5);
   float tl=lum(mix(mix(g1,y1,dryW),r1,rkW));bumpH=(tl*.04+vn3(vOP*.35)*.5);
  }
  if(uAO>.5){float g=clamp(vOP.y*1.4,0.,1.);diffuseColor.rgb*=(.7+.3*g)*(.9+.2*vn3(vOP*7.));}
@@ -4667,7 +4669,7 @@ async function loadAll(progress){
     const m=o.material.clone();m.side=THREE.FrontSide;
     const isGrass=/Grass|Wheat|Flowers|Plant/.test(n),isTree=/Tree|Willow|Bush/.test(n);
     const mn=m.name||'';let kind=0;if(/Rock/.test(mn))kind=1;else if(/^(Wood|White|Black)$/.test(mn))kind=2;else if(/Snow/.test(mn))kind=5;else if(/Green|Yellow|Cyan|Berry/.test(mn))kind=isTree?3:4;
-    hookMat(m,{ao:true,sway:isGrass?.09:isTree?.012:0,kind,bump:kind===1?1.1:kind===2?.9:.6});m.roughness=.9;m.metalness=0;parts.push({geo,mat:m})}});
+    hookMat(m,{ao:true,sway:isGrass?.09:isTree?.012:0,kind,bump:kind===1?.12:kind===2?.15:kind===3?.06:.3});m.roughness=.9;m.metalness=0;parts.push({geo,mat:m})}});
   A.nat[n]={parts};progress(++done/tot);if(done%6===0)await new Promise(r=>setTimeout(r,0));
  }
 }
@@ -4681,7 +4683,7 @@ function setQuality(n){qName=n;QL=Q[n];if(renderer){renderer.setPixelRatio(Math.
 
 function initWorld(){
  renderer=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,powerPreference:'high-performance'});
- renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.93;
+ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();scene.fog=new THREE.Fog(0x8fae9c,50,230);
  camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1600);scene.add(camera);
@@ -4695,7 +4697,7 @@ function initWorld(){
   vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec3 vD;uniform vec3 top,hor,sunCol,sunDir;uniform float night,time;${NOISE_GLSL}
    void main(){vec3 d=normalize(vD);float h=max(d.y,0.);vec3 c=mix(hor,top,pow(h,.5));
-    float sd=max(dot(d,sunDir),0.);c+=sunCol*(pow(sd,900.)*3.+pow(sd,24.)*.22);
+    float sd=max(dot(d,sunDir),0.);c+=sunCol*(pow(sd,900.)*3.5+pow(sd,120.)*.5+pow(sd,24.)*.28+pow(sd,5.)*.12);c=mix(c,hor*1.08,exp(-h*7.)*.65);
     float st=step(.9975,h31(floor(d*160.)))*night*smoothstep(.05,.3,h);c+=vec3(st);
     if(d.y>.02){vec2 p=d.xz/(d.y+.25)*1.6+vec2(time*.01,0.);float cl=vn3(vec3(p*1.1,1.))*.6+vn3(vec3(p*2.3,4.))*.3+vn3(vec3(p*5.,9.))*.1;cl=smoothstep(.52,.8,cl)*smoothstep(.02,.2,d.y);
      c=mix(c,mix(hor*1.05,vec3(1.),.65)*(1.-night*.8)+sunCol*.08*pow(sd,3.),cl*.85);}
@@ -4706,17 +4708,24 @@ function initWorld(){
  setQuality('med');
 }
 const _c1=new THREE.Color(),_c2=new THREE.Color();
-const SKY={dayTop:[.20,.42,.85],dayHor:[.66,.80,.95],duskHor:[1,.52,.28],nightTop:[.01,.02,.06],nightHor:[.05,.07,.13]};
+const SKY={dayTop:[.12,.32,.80],dayHor:[.62,.76,.94],duskHor:[1,.52,.28],nightTop:[.01,.02,.06],nightHor:[.05,.07,.13]};
+const _sv=new THREE.Vector3();
+function updateSunGlow(){const el=document.getElementById('sunGlow');if(!el)return;
+ _sv.copy(sun.position).sub(camera.position);const dv=_sv.clone().normalize();const cd=new THREE.Vector3();camera.getWorldDirection(cd);const fw=dv.dot(cd);
+ if(fw<.2||G.day<.05){el.style.opacity=0;return}
+ _sv.copy(camera.position).addScaledVector(dv,500).project(camera);
+ const x=(_sv.x*.5+.5)*100,y=(-_sv.y*.5+.5)*100;el.style.opacity=Math.min(1,(fw-.2)*1.6)*G.day*(1-.7*(typeof G.rain==='number'?G.rain:0));
+ el.style.background='radial-gradient(circle at '+x.toFixed(1)+'% '+y.toFixed(1)+'%,rgba(255,236,190,.5),rgba(255,210,140,.18) 14%,rgba(255,200,120,0) 38%)'}
 function updateSky(dt,px,py,pz,areaF){
  G.tod=(G.tod+dt/720)%1;
  const ang=(G.tod-.25)*TAU,el=Math.sin(ang);
  const day=smooth(-.12,.28,el),dusk=1-Math.abs(clamp(el/.35,-1,1));
  const sd=new THREE.Vector3(Math.cos(ang)*.8,Math.max(el,-.2)+.0,.45).normalize();if(el<0)sd.y=el;
  const lx=px+sd.x*150,ly=py+Math.max(sd.y,.15)*150,lz=pz+sd.z*150;
- sun.position.set(lx,ly,lz);sun.target.position.set(px,py,pz);sun.intensity=2.6*day;
- _c1.setRGB(1,.96-.28*dusk,.86-.5*dusk);sun.color.copy(_c1);
+ sun.position.set(lx,ly,lz);sun.target.position.set(px,py,pz);sun.intensity=3.0*day;
+ _c1.setRGB(1,.9-.3*dusk,.7-.45*dusk);sun.color.copy(_c1);
  moon.position.set(px-sd.x*100,py+80,pz-sd.z*100);moon.target=sun.target;moon.intensity=.9*(1-day);
- hemi.intensity=.36+.6*day;hemi.color.setRGB(.55+.4*day,.62+.35*day,.85+.1*day);
+ hemi.intensity=.26+.46*day;hemi.color.setRGB(.5+.38*day,.6+.32*day,.9+.08*day);
  // sky colours
  const T=skyMat.uniforms;
  T.top.value.setRGB(...SKY.nightTop).lerp(_c2.setRGB(...SKY.dayTop),day);
@@ -4726,8 +4735,8 @@ function updateSky(dt,px,py,pz,areaF){
  // fog follows the land the wolf stands in
  const a0=AREAS[areaF|0],a1=AREAS[Math.min(NA-1,(areaF|0)+1)],f=areaF-(areaF|0);
  _c1.setRGB(lerp(a0.fog[0],a1.fog[0],f),lerp(a0.fog[1],a1.fog[1],f),lerp(a0.fog[2],a1.fog[2],f));
- _c2.copy(T.hor.value);_c1.multiplyScalar(.15+.85*day).lerp(_c2,.4*(1-day));
- FOGC.copy(_c1);scene.fog.color.copy(FOGC);scene.fog.far=QL.tree*1.45+30;scene.fog.near=QL.tree*.28;
+ _c2.copy(T.hor.value);_c1.multiplyScalar(.15+.85*day).lerp(_c2,.4*(1-day)+.45*day);
+ FOGC.copy(_c1);scene.fog.color.copy(FOGC);scene.fog.far=QL.tree*1.15+25;scene.fog.near=QL.tree*.1;
  G.day=day;
  for(const wm of waterMats){const u=wm.uniforms;u.sky.value.copy(T.hor.value).lerp(T.top.value,.35);u.sunDir.value.copy(sd);u.sunCol.value.copy(T.sunCol.value);u.fogNear.value=scene.fog.near;u.fogFar.value=scene.fog.far;u.day.value=day}
 }
@@ -4821,19 +4830,19 @@ function buildProps(){
  // Whispering Wood
  S(0,D(0,.0099),['CommonTree_1','CommonTree_3','CommonTree_4','PineTree_1','PineTree_2','PineTree_4','BirchTree_1','BirchTree_3'],[3,2,2,4,4,3,2,2]);
  S(0,D(0,.0013),['Rock_1','Rock_3','Rock_5','Rock_Moss_1','Rock_Moss_4'],[2,2,2,3,3]);S(0,70,['WoodLog','WoodLog_Moss','TreeStump'],[2,2,2]);
- S(0,D(0,.0046),['Bush_1','Bush_2','BushBerries_1'],[3,3,1]);S(0,D(0,.1),['Grass','Grass_2','Plant_1','Plant_3','Flowers'],[4,3,2,2,1]);
+ S(0,D(0,.0046),['Bush_1','Bush_2','BushBerries_1'],[3,3,1]);S(0,D(0,.16),['Grass','Grass_2','Plant_1','Plant_3','Flowers'],[4,3,2,2,1]);
  // Golden Meadow: autumn trees, wheat and flowers
  S(1,D(1,.0014),['CommonTree_Autumn_1','CommonTree_Autumn_3','Willow_1','Willow_3','Willow_Autumn_1','BirchTree_Autumn_1','BirchTree_Autumn_3'],[3,2,2,2,2,2,2]);
- S(1,D(1,.0004),['Rock_2','Rock_5'],[1,1]);S(1,D(1,.0012),['Bush_1','Bush_2'],[1,1]);S(1,D(1,.11),['Wheat','Grass_Short','Flowers','Grass','Plant_1'],[5,3,2,2,1]);
+ S(1,D(1,.0004),['Rock_2','Rock_5'],[1,1]);S(1,D(1,.0012),['Bush_1','Bush_2'],[1,1]);S(1,D(1,.17),['Wheat','Grass_Short','Flowers','Grass','Plant_1'],[5,3,2,2,1]);
  // Deep Forest: tall dark pines, willows, moss and fallen logs
  S(2,D(2,.0055),['PineTree_1','PineTree_2','PineTree_3','PineTree_4','CommonTree_Dead_1','CommonTree_Dead_3','Willow_1','CommonTree_3'],[4,4,3,3,1,1,2,2]);
- S(2,D(2,.0005),['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5','Rock_2'],[3,3,3,1]);S(2,150,['WoodLog_Moss','WoodLog','TreeStump'],[3,2,1]);S(2,D(2,.0011),['Bush_1','Bush_2'],[1,1]);S(2,D(2,.027),['Grass_2','Plant_1','Plant_3','Grass'],[3,3,2,1]);
+ S(2,D(2,.0005),['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5','Rock_2'],[3,3,3,1]);S(2,150,['WoodLog_Moss','WoodLog','TreeStump'],[3,2,1]);S(2,D(2,.0011),['Bush_1','Bush_2'],[1,1]);S(2,D(2,.05),['Grass_2','Plant_1','Plant_3','Grass'],[3,3,2,1]);
  // Heartland: friendly oaks and birches, berry bushes, flowers
  S(3,D(3,.0009),['CommonTree_1','CommonTree_3','CommonTree_4','BirchTree_1','BirchTree_3','Willow_1'],[3,3,2,3,3,1]);
- S(3,D(3,.00013),['Rock_2','Rock_Moss_1','Rock_5'],[1,1,1]);S(3,D(3,.0008),['Bush_1','Bush_2','BushBerries_1'],[2,2,2]);S(3,D(3,.08),['Grass','Grass_2','Flowers','Plant_1','Plant_3','Wheat'],[4,3,3,1,1,1]);
+ S(3,D(3,.00013),['Rock_2','Rock_Moss_1','Rock_5'],[1,1,1]);S(3,D(3,.0008),['Bush_1','Bush_2','BushBerries_1'],[2,2,2]);S(3,D(3,.12),['Grass','Grass_2','Flowers','Plant_1','Plant_3','Wheat'],[4,3,3,1,1,1]);
  // Antler Highlands: dry pines, boulders
  S(4,D(4,.003),['PineTree_3','PineTree_Autumn_1','PineTree_1','CommonTree_Dead_1','CommonTree_Dead_3','CommonTree_Dead_4'],[4,3,3,2,2,2]);
- S(4,D(4,.0015),['Rock_4','Rock_6','Rock_7','Rock_Moss_5','Rock_1'],[2,2,2,2,1]);S(4,D(4,.0004),['Bush_2'],[1]);S(4,D(4,.06),['Grass_Short','Plant_3','Grass','Flowers'],[3,2,3,1]);
+ S(4,D(4,.0015),['Rock_4','Rock_6','Rock_7','Rock_Moss_5','Rock_1'],[2,2,2,2,1]);S(4,D(4,.0004),['Bush_2'],[1]);S(4,D(4,.09),['Grass_Short','Plant_3','Grass','Flowers'],[3,2,3,1]);
  // The Yellow Plain: waving gold grass, a few lonely trees
  S(5,D(5,.14),['Wheat','Grass_Short','Grass','Plant_1'],[6,3,2,1]);
  S(5,D(5,.0001),['CommonTree_Autumn_1','CommonTree_Autumn_3','CommonTree_Dead_1','Willow_Autumn_1','BirchTree_Autumn_1'],[3,3,2,1,1]);S(5,D(5,.00015),['Rock_1','Rock_2','Rock_4'],[1,1,1]);S(5,D(5,.00015),['Bush_2'],[1]);S(5,30,['WoodLog','TreeStump'],[1,1]);
@@ -5903,7 +5912,7 @@ function step(dt){
  G.t+=dt;UT.value=G.t;
  updatePlayer(dt);updateEnts(dt);updateFX(dt);updateCamera(dt);
  const r=wr(PL.x,PL.z);let af=0;for(let b=1;b<NA;b++)af+=smooth(RB[b]-30,RB[b]+30,r);
- updateSky(dt,PL.x,PL.y,PL.z,af);refreshProps(PL.x,PL.z);
+ updateSky(dt,PL.x,PL.y,PL.z,af);refreshProps(PL.x,PL.z);updateSunGlow();
  updateAudio(dt,areaOf(PL.x,PL.z),G.day||1,PL.speed);updatePOIs(dt);updateWeather(dt,areaOf(PL.x,PL.z),G.day||1);
  saveT+=dt;if(saveT>5){saveT=0;save()}
  expT+=dt;if(expT>.6){expT=0;updateExplored();
