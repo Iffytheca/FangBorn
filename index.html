@@ -4574,6 +4574,13 @@ async function loadAll(progress){
  const names=Object.keys(ANIM_B64),nats=Object.keys(NAT_B64);let done=0;const tot=names.length+nats.length;
  for(const n of names){
   const g=await parseGLB(ANIM_B64[n]);g.scene.updateMatrixWorld(true);
+  if(n==='moose'){g.scene.updateMatrixWorld(true);const ms=[];g.scene.traverse(o=>{if(o.isMesh)ms.push(o)});const out=[];
+   for(const o of ms){if(/Icosphere/.test(o.name))continue;const ge=o.geometry.clone();ge.applyMatrix4(o.matrixWorld);const m=new THREE.Mesh(ge,o.material);m.name=o.name;out.push(m)}
+   g.scene.clear();out.forEach(m=>g.scene.add(m));
+   let mn=1e9,mx=-1e9;const body=out.find(m=>m.material.name==='Moose'),pp=body.geometry.attributes.position;for(let i=0;i<pp.count;i++){mn=Math.min(mn,pp.getY(i));mx=Math.max(mx,pp.getY(i))}
+   const pts=[];for(let i=0;i<pp.count;i++)if(pp.getY(i)<mn+.2)pts.push([pp.getX(i),pp.getY(i),pp.getZ(i)]);
+   const zm=pts.reduce((s,p)=>s+p[2],0)/pts.length,feet=[];for(const sx of[-1,1])for(const fz of[-1,1]){const q=pts.filter(p=>Math.sign(p[0])===sx&&Math.sign(p[2]-zm)===fz);if(q.length)feet.push({x:q.reduce((s,p)=>s+p[0],0)/q.length,y:mn,z:q.reduce((s,p)=>s+p[2],0)/q.length,fz})}
+   body.userData.bearPts={feet,H:mx-mn}}
   const bb=new THREE.Box3();g.scene.traverse(o=>{if(o.isBone)bb.expandByPoint(o.getWorldPosition(new THREE.Vector3()))});
   if(bb.isEmpty())bb.setFromObject(g.scene);
   const sz=bb.getSize(new THREE.Vector3());
@@ -4860,7 +4867,7 @@ const SP={
  snowfox:{name:'Snow fox',model:'fox',len:0.95,col:0xeef2f5,hp:42,xp:34,food:30,walk:2.2,run:10.5,beh:'hostile',det:17,dmg:7,type:'hostile',flee:.3},
  boar:{name:'Wild boar',model:'pig',len:1.1,col:[.16,.125,.10],tusks:1,hp:95,xp:50,food:75,walk:1.8,run:9.5,beh:'defend',det:8,dmg:10,type:'defend'},
  bison:{name:'Bison',model:'bull',len:2.8,col:[6,4,2.6],hp:180,xp:100,food:130,walk:1.7,run:9,beh:'defend',det:9,dmg:18,type:'defend'},
- moose:{name:'Moose',model:'moose',len:3.0,hp:260,xp:140,food:180,walk:1.8,run:10,beh:'defend',det:10,dmg:22,type:'defend',col:[1.15,.88,.72]},
+ moose:{name:'Moose',model:'moose',len:3.0,hp:260,xp:140,food:180,walk:1.8,run:10,beh:'defend',det:10,dmg:22,type:'defend',legRig:1,col:[1.15,.88,.72]},
  stag:{name:'Stag',model:'stag',len:2.5,hp:135,xp:85,food:105,walk:2,run:12,beh:'defend',det:11,dmg:16,type:'defend'},
  rival:{name:'Rival wolf',model:'wolf',len:1.8,col:0x55555f,hp:105,xp:90,food:70,walk:2.3,run:10.5,beh:'hostile',det:27,dmg:12,type:'hostile',pack:1,flee:.22},
  rivalwhite:{name:'Frost wolf',model:'wolf',len:1.9,col:0xe6e9f0,hp:150,xp:130,food:80,walk:2.3,run:11,beh:'hostile',det:28,dmg:16,type:'hostile',pack:1},
@@ -4916,7 +4923,7 @@ function addBearBits(cl,sp){
 }
 function buildModel(id,size){
  const sp=SP[id],T=A.animals[sp.model],cl=skClone(T.scene),obj=new THREE.Group();obj.rotation.order='YXZ';
- let legU=null;if(sp.bearRig){let bp=null;cl.traverse(o=>{if(o.userData&&o.userData.bearPts)bp=o.userData.bearPts});if(bp&&bp.feet.length){const F=bp.feet,cx=F.reduce((a,f)=>a+f.x,0)/F.length,cz=F.reduce((a,f)=>a+f.z,0)/F.length,lz=F.reduce((a,f)=>a+Math.abs(f.z-cz),0)/F.length;legU={vec:new THREE.Vector4(cx,cz,F[0].y+bp.H*.42,F[0].y),lz,phase:{value:0},amp:{value:0},hip:F[0].y+bp.H*.42,cx,cz}}}
+ let legU=null;if(sp.bearRig||sp.legRig){let bp=null;cl.traverse(o=>{if(o.userData&&o.userData.bearPts)bp=o.userData.bearPts});if(bp&&bp.feet.length){const F=bp.feet,cx=F.reduce((a,f)=>a+f.x,0)/F.length,cz=F.reduce((a,f)=>a+f.z,0)/F.length,lz=F.reduce((a,f)=>a+Math.abs(f.z-cz),0)/F.length;legU={vec:new THREE.Vector4(cx,cz,F[0].y+bp.H*.42,F[0].y),lz,phase:{value:0},amp:{value:0},hip:F[0].y+bp.H*.42,cx,cz}}}
  const s=sp.len/T.blen*size;cl.scale.setScalar(s);cl.position.y=-T.bmin*s;obj.add(cl);
  const tint=sp.col!=null?(Array.isArray(sp.col)?new THREE.Color(sp.col[0],sp.col[1],sp.col[2]):new THREE.Color(sp.col)):null,mats=[];
  if(sp.map&&!FURTEX)FURTEX=furTexture(31);
@@ -4931,10 +4938,11 @@ function buildModel(id,size){
   const arr=Array.isArray(o.material)?o.material:[o.material];
   const nm=arr.map(m0=>{const m=m0.clone();if(sp.bearRig){m.map=null;m.vertexColors=true}const skip=/Eye|Black|Hoove|Nose|Horn|Muzzle|Tusk|Teeth|Tongue/i.test(m.name);m.userData.skip=skip;m.userData.base=m.color.clone();if(sp.noHorns&&/Horn/i.test(m.name))m.visible=false;
    if(sp.bearRig&&!skip&&tint)m.color.copy(tint);else if(tintL&&/Light/i.test(m.name))m.color.multiply(tintL);else if(tint&&!skip){if(sp.model==='pig')m.color.copy(tint).multiplyScalar(m.name==='Material'?.5:1);else m.color.multiply(tint)}if(sp.map&&!skip){m.map=FURTEX}
-   m.roughness=.9;m.metalness=0;hookMat(m,{kind:sp.bearRig&&!skip?7:0,belly:sp.bearRig&&!skip?[o.geometry.boundingBox.min.y,bs.y]:null,bellyC:sp.bearRig?(sp.col[2]>.5?[.85,.85,.9]:[.9,.84,.7]):null,f:skip||sp.noFur?0:(sp.bearRig?0:sp.map?26:38)/gm,spots:sp.spots?1:0,legs:sp.bearRig&&!skip?legU:null});mats.push(m);return m});
+   m.roughness=.9;m.metalness=0;hookMat(m,{kind:sp.bearRig&&!skip?7:0,belly:sp.bearRig&&!skip?[o.geometry.boundingBox.min.y,bs.y]:null,bellyC:sp.bearRig?(sp.col[2]>.5?[.85,.85,.9]:[.9,.84,.7]):null,f:skip||sp.noFur?0:(sp.bearRig?0:sp.map?26:38)/gm,spots:sp.spots?1:0,legs:(sp.bearRig&&!skip)||sp.legRig?legU:null});mats.push(m);return m});
   o.material=Array.isArray(o.material)?nm:nm[0];});
  if(sp.tusks)addTusks(cl,sp);
  if(sp.bearRig)addBearBits(cl,sp);
+ if(sp.model==='moose'){const bl=new THREE.MeshStandardMaterial({color:0x050505,roughness:.3});for(const sx of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),bl);e.scale.set(.7,1,1.1);e.position.set(sx*.375,1.58,-.86);cl.add(e)}}
 if(sp.model==='rabbit'){const r=sp.len*.03;eyeBlobs(cl,'L_eye_joint',null,0,0,r,[0]);eyeBlobs(cl,'R_eye_joint',null,0,0,r,[0])}
  if(sp.model==='squirrel')eyeBlobs(cl,'Head_M','HeadEnd_M',sp.len*.04,sp.len*.02,sp.len*.022,[-1,1]);
  const mixer=new THREE.AnimationMixer(cl),acts={},cs=CLIPS[sp.model];
@@ -5053,9 +5061,9 @@ class Ent{
   if(sp.bearRig&&this.state==='windup')this.windPitch=this.tmr>.22?-.5:.3;
   // animation
   if(this.obj){const sr=STRIDE[sp.model],ts=anim==='idle'||anim==='graze'||!sr?1:clamp(this.speed/(sr[anim==='run'?'run':'walk']*this.ms),.5,sp.hop?3:2.3);this.play(anim,.2,ts);
-   if(!this.acts.walk){const bmin=-A.animals[sp.model].bmin*this.ms;if(this.speed>.4&&this.alive){this.gp=(this.gp||0)+dt*this.speed/(this.len*(sp.bearRig?.5:this.state==='flee'?1.5:1.0))*Math.PI;const ph=this.gp,sn=Math.abs(Math.sin(ph));const gt=sp.bearRig?[.03,.05,.07]:[.42,.32,0];this.cl.position.y=bmin+sn*gt[0]*this.len;this.cl.rotation.x=-Math.cos(ph)*gt[1];this.cl.rotation.z=Math.sin(ph)*gt[2];if(this.acts.idle)this.acts.idle.timeScale=.15;if(this.legU){this.legU.phase.value=ph;this.legU.amp.value+=((Math.min(1,this.speed/2.2)*.6)-this.legU.amp.value)*Math.min(1,dt*8)}const w=Math.floor(ph/Math.PI);if(w!==this.gw){this.gw=w;if(d<26)stepSnd(this,1)}}else{this.cl.rotation.set(0,0,0);this.cl.position.y=bmin}}
+   if(!this.acts.walk){const bmin=-A.animals[sp.model].bmin*this.ms;if(this.speed>.4&&this.alive){this.gp=(this.gp||0)+dt*this.speed/(this.len*(sp.bearRig||sp.legRig?.5:this.state==='flee'?1.5:1.0))*Math.PI;const ph=this.gp,sn=Math.abs(Math.sin(ph));const gt=sp.bearRig||sp.legRig?[.03,.05,.07]:[.42,.32,0];this.cl.position.y=bmin+sn*gt[0]*this.len;this.cl.rotation.x=-Math.cos(ph)*gt[1];this.cl.rotation.z=Math.sin(ph)*gt[2];if(this.acts.idle)this.acts.idle.timeScale=.15;if(this.legU){this.legU.phase.value=ph;this.legU.amp.value+=((Math.min(1,this.speed/2.2)*.6)-this.legU.amp.value)*Math.min(1,dt*8)}const w=Math.floor(ph/Math.PI);if(w!==this.gw){this.gw=w;if(d<26)stepSnd(this,1)}}else{this.cl.rotation.set(0,0,0);this.cl.position.y=bmin}}
    else if(this.speed>.5&&this.alive&&sp.len>.45){this.sd=(this.sd||0)+dt*this.speed;const sl=this.len*(this.state==='flee'||this.state==='chase'?1.1:.7);if(this.sd>sl){this.sd=0;if(d<30)stepSnd(this,0)}}
-   if(sp.bearRig&&this.legU){const L=this.legU;if(!(this.speed>.4&&this.alive))L.amp.value+=(0-L.amp.value)*Math.min(1,dt*8);
+   if((sp.bearRig||sp.legRig)&&this.legU){const L=this.legU;if(!(this.speed>.4&&this.alive))L.amp.value+=(0-L.amp.value)*Math.min(1,dt*8);
     const mesh=this.bearMesh||(this.bearMesh=(()=>{let r=null;this.cl.traverse(o=>{if(o.userData&&o.userData.claws)r=o});return r})());
     if(mesh){const am=L.amp.value,ph=L.phase.value,hip=L.hip,ft=L.vec.w;for(const c of mesh.userData.claws){const fr=c.z>=L.cz?1:0,sd=c.x>=L.cx?1:0,t=clamp((hip-c.y)/(hip-ft),0,1),lw=t*t*(3-2*t),la=Math.sin(ph+(fr!==sd?Math.PI:0))*am*lw,pz=L.cz+(fr?L.lz:-L.lz),dy=c.y-hip,dz=c.z-pz;c.m.position.y=hip+dy*Math.cos(la)-dz*Math.sin(la);c.m.position.z=pz+dy*Math.sin(la)+dz*Math.cos(la)}
      const tl=mesh.userData.tail;if(tl)tl.rotation.set(0,Math.sin(this.bt*(this.speed>.4?6:1.8))*.28,0)}}
