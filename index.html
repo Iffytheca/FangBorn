@@ -84,7 +84,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #title>*:not(svg):not(.moon){position:relative;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}.chips span{padding:5px 12px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 #title .btn{font-size:20px;padding:14px 44px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-</style><script>(function(){var B="1.7";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="1.8";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -108,7 +108,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="moon"></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div id="verTag" style="opacity:.7;font-size:13px;letter-spacing:.12em;margin-top:-4px">VERSION 1.7 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div id="verTag" style="opacity:.7;font-size:13px;letter-spacing:.12em;margin-top:-4px">VERSION 1.8 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4849,6 +4849,16 @@ function collideProps(p,r){
  return hit;
 }
 
+// camera: how far along the line target->camera (0..1) is free of rocks and trunks
+function camFree(tx,ty,tz,cx,cy,cz){
+ let free=1;const N=12;
+ for(let s=1;s<=N;s++){const t=s/N,x=tx+(cx-tx)*t,y=ty+(cy-ty)*t,z=tz+(cz-tz)*t;
+  const gx=Math.floor(x/48),gz=Math.floor(z/48);let hit=false;
+  for(let i=-1;i<=1&&!hit;i++)for(let j=-1;j<=1&&!hit;j++){const c=PCELL.get((gx+i+100)*1000+gz+j+100);if(!c)continue;
+   for(let q=0;q<c.length;q++){const id=c[q];if(NOC.has(id))continue;const d=PD[PIDX[PROP.m[id]]];if(d[0]!=='T'&&d[0]!=='R')continue;
+    const rad=d[1]*PROP.s[id]+.45,dx=x-PROP.x[id],dz=z-PROP.z[id];if(dx*dx+dz*dz<rad*rad&&y<PROP.y[id]+(d[0]==='R'?d[1]*PROP.s[id]*2.4:9)){hit=true;break}}}
+  if(hit){free=Math.max(0,(s-1)/N-.04);break}}
+ return free}
 // ----- water: animated ripples, sky reflection, sun glints -----
 let waterMat=null;
 let waterMats=[];
@@ -5840,6 +5850,7 @@ function updateCamera(dt){
  const P=PL,d=(2.1+1.75*P.size)*(P.sprint?1.06:1)*(1+(CAM.dz||0)*.25);
  const tx=P.x,ty=P.y+.62*P.size+.55,tz=P.z,cp=Math.cos(CAM.pitch),sp=Math.sin(CAM.pitch);
  let cx=tx-Math.sin(CAM.yaw)*cp*d,cz=tz-Math.cos(CAM.yaw)*cp*d,cy=ty+sp*d;
+ {const f=camFree(tx,ty,tz,cx,cy,cz);if(f<1){const ff=Math.max(.12,f);cx=tx+(cx-tx)*ff;cy=ty+(cy-ty)*ff;cz=tz+(cz-tz)*ff}}
  const gh=H(cx,cz)+.6;if(cy<gh)cy=gh;
  const k=Math.min(1,dt*16);CAM.x+=(cx-CAM.x)*k;CAM.y+=(cy-CAM.y)*k;CAM.z+=(cz-CAM.z)*k;
  camera.position.set(CAM.x,Math.max(CAM.y,H(CAM.x,CAM.z)+.5),CAM.z);camera.lookAt(tx,ty+.15,tz);
