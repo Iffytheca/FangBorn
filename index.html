@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="3.1";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="3.2";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.1 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.2 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5205,7 +5205,7 @@ class Ent{
     else if(this.state==='windup'){this.tmr-=dt;this.hdg+=clamp(angDiff(this.hdg,toP),-7*dt,7*dt);this.windPitch=.18;anim=this.acts.atk?'atk':'idle';if(this.tmr<=0){this.moveFwd(sp.bear?7:9,.2);const dd=Math.hypot(P.x-this.x,P.z-this.z);if(dd<this.reach+P.r+1.1){P.hurt(sp.dmg*(.85+Math.random()*.3),this);if(sp.poison){G.poison=Math.max(G.poison||0,7);toast('Venom! You are poisoned.')}if(sp.bear)sfx('roar',this.x,this.y+1,this.z,this.len*.6)}this.windPitch=0;this.state='recover';this.tmr=sp.bear?.7:.35;this.cool=sp.bear?1.5:sp.poison?1.4:.95}}
     else{this.tmr-=dt;if(this.tmr<=0)this.state='chase'}
     if(sp.pack&&this.state==='chase'&&!this.pa){this.pa=1;ents.forEach(e=>{if(e!==this&&e.grp===this.grp&&e.alive&&e.state!=='chase'){e.state='chase';e.aggro=10}})}
-   }else if(this.state==='flee'){this.fleeT+=dt;this.go(Math.atan2(-dx,-dz),sp.run,dt,8);anim='run';if(d>45||this.fleeT>14){this.state='idle';this.hp=Math.max(this.hp,this.maxHp*.5)}}
+   }else if(this.state==='flee'){this.fleeT+=dt;this.go(Math.atan2(-dx,-dz),sp.run,dt,8);anim='run';if(d>45||this.fleeT>14){this.state='idle';}}
    else{this.pa=0;this.wanderIdle(dt);if(this.state==='wander'){this.go(this.tgt,sp.walk,dt,3);anim='walk';ats=.9}
     if(d<sp.det*sense*face||(this.aggro>0&&d<60)){this.state='chase';animalCall(this,'alarm')}}
    if(this.state==='recover')anim='idle';
@@ -5297,7 +5297,7 @@ class Ent{
   const rage=this.enrage?1.25:1;
   if(this.state==='idle'||this.state==='wander'){this.wanderIdle(dt);if(this.state==='wander'){this.go(this.tgt,sp.walk,dt,2.5);this.anim='walk';this.ats=.9}
    if((d<sp.det*P.senseMul()*.9||this.aggro>0)&&P.alive){this.state='engage';G.bossFight=this;this.cool=1.2;sfx('roar',this.x,this.y+1,this.z,sp.len)}
-   if(this.hp<this.maxHp)this.hp=Math.min(this.maxHp,this.hp+dt*this.maxHp*.01);return}
+   if(this.hp<this.maxHp)this.hp=Math.min(this.maxHp,this.hp+dt*this.maxHp*.0008);return}
   if(this.state==='engage'){
    this.go(toP,sp.walk*1.9*rage,dt,4);this.anim=this.speed>2?'run':'walk';this.ats=clamp(this.speed/4,.7,1.5);
    if(!P.alive||d>110||lair>150){this.state='idle';this.aggro=0;G.bossFight=null;return}
