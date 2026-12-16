@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="2.5";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="2.6";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.5 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.6 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4561,18 +4561,18 @@ function mkLeafTex(kind){const c=document.createElement('canvas');c.width=c.heig
  else{const g=x.createLinearGradient(0,60,0,4);g.addColorStop(0,'#bcd2a0');g.addColorStop(1,'#f2f8e6');x.fillStyle=g;x.beginPath();x.moveTo(32,62);x.bezierCurveTo(6,48,2,24,32,2);x.bezierCurveTo(62,24,58,48,32,62);x.fill();x.strokeStyle='rgba(60,90,40,.7)';x.lineWidth=1.6;x.beginPath();x.moveTo(32,62);x.lineTo(32,8);x.stroke();x.lineWidth=1;for(let i=0;i<5;i++){const y=52-i*9;x.beginPath();x.moveTo(32,y);x.lineTo(32-15+i*1.5,y-9);x.moveTo(32,y);x.lineTo(32+15-i*1.5,y-9);x.stroke()}}
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 let _LT=null;function leafTex(k){_LT=_LT||{leaf:mkLeafTex('leaf'),sprig:mkLeafTex('sprig')};return _LT[k]}
-function leafCards(geo,pine,seed){
+function leafCards(geo,pine,seed,bush){
  const P=geo.attributes.position,I=geo.index,nT=(I?I.count:P.count)/3;geo.computeBoundingBox();const bb=geo.boundingBox;const D=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z);
  const tri=i=>I?[I.getX(i*3),I.getX(i*3+1),I.getX(i*3+2)]:[i*3,i*3+1,i*3+2];
  const tot=[0];let area=0;const va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3();
  for(let i=0;i<nT;i++){const[a,b,c]=tri(i);va.fromBufferAttribute(P,a);vb.fromBufferAttribute(P,b);vc.fromBufferAttribute(P,c);e1.subVectors(vb,va);e2.subVectors(vc,va);area+=e1.cross(e2).length()*.5;tot.push(area)}
- const s=D*(pine?.045:.035);let N=Math.round(area/(s*s*2.6));N=Math.max(90,Math.min(pine?280:380,N));
+ const s=D*(pine?.045:bush?.03:.035);let N=Math.round(area/(s*s*(bush?1.6:2.6)));N=Math.max(bush?260:200,Math.min(pine?520:bush?560:620,Math.round(N*1.7)));
  let sd=seed*9301+49297;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
  const pos=new Float32Array(N*12),nor=new Float32Array(N*12),uv=new Float32Array(N*8),col=new Float32Array(N*12),idx=new Uint32Array(N*6);
  const n=new THREE.Vector3(),t=new THREE.Vector3(),b=new THREE.Vector3(),p=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),xa=new THREE.Vector3(1,0,0);
  for(let k=0;k<N;k++){const r=rnd()*area;let lo=0,hi=nT;while(lo<hi-1){const m=(lo+hi)>>1;if(tot[m]<=r)lo=m;else hi=m}const[a,bb2,c]=tri(lo);va.fromBufferAttribute(P,a);vb.fromBufferAttribute(P,bb2);vc.fromBufferAttribute(P,c);
   let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}e1.subVectors(vb,va);e2.subVectors(vc,va);p.copy(va).addScaledVector(e1,u).addScaledVector(e2,v);
-  n.crossVectors(e1,e2).normalize();if(n.lengthSq()<.5)n.set(0,1,0);
+  n.crossVectors(e1,e2).normalize();if(n.lengthSq()<.5)n.set(0,1,0);p.addScaledVector(n,-D*(.01+rnd()*.1));
   n.x+=(rnd()-.5)*.7;n.y+=(rnd()-.5)*.7-.15;n.z+=(rnd()-.5)*.7;n.normalize();
   t.crossVectors(n,Math.abs(n.y)>.9?xa:up).normalize();b.crossVectors(n,t).normalize();
   const ang=rnd()*6.283,ca=Math.cos(ang),sa=Math.sin(ang);const tx=t.clone().multiplyScalar(ca).addScaledVector(b,sa),ty=b.clone().multiplyScalar(ca).addScaledVector(t,-sa);
@@ -4602,6 +4602,17 @@ function capGeo(geo,stump){
  const cap=new Float32Array(N+extra),cc=new Float32Array((N+extra)*3);let w=N;
  for(const d of discs)for(let s=0;s<SEG*3;s++){cap[w]=1;const v={};v[A]=d.edge;v[o1]=d.c1;v[o2]=d.c2;cc[w*3]=v.x;cc[w*3+1]=v.y;cc[w*3+2]=v.z;w++}
  set('cap',cap,1);set('capC',cc,3);out.userData.rmax=Math.max(...discs.map(d=>d.r));out.userData.hasCap=true;return out}
+
+function mkTuftTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.clearRect(0,0,128,128);let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;
+ for(let i=0;i<26;i++){const bx=10+r()*108,h=50+r()*70,lean=(r()-.5)*46,w=2.5+r()*3.5,tone=r();const tip=[bx+lean,128-h];
+  const g=x.createLinearGradient(0,128,0,128-h);const dk=Math.round(40+tone*25),lt=Math.round(120+tone*70);g.addColorStop(0,'rgb('+(dk-10)+','+(dk+22)+','+(dk-12)+')');g.addColorStop(1,'rgb('+(lt-10)+','+(lt+40)+','+(lt-60)+')');
+  x.fillStyle=g;x.beginPath();x.moveTo(bx-w,128);x.quadraticCurveTo(bx-w*.4+lean*.15,128-h*.55,tip[0],tip[1]);x.quadraticCurveTo(bx+w*.4+lean*.15,128-h*.55,bx+w,128);x.closePath();x.fill()}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function makeTuft(){
+ const pos=[],uv=[],nor=[],idx=[];const W=.62,H=.5;for(let k=0;k<3;k++){const a=k*Math.PI/3,cx=Math.cos(a)*W,cz=Math.sin(a)*W;const b=pos.length/3;
+  pos.push(-cx,0,-cz,cx,0,cz,cx,H*2,cz,-cx,H*2,-cz);uv.push(0,0,1,0,1,1,0,1);for(let j=0;j<4;j++)nor.push(0,1,0);idx.push(b,b+1,b+2,b,b+2,b+3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+ const m=new THREE.MeshStandardMaterial({map:mkTuftTex(),alphaTest:.4,side:THREE.DoubleSide,roughness:.9,metalness:0});hookMat(m,{sway:.09,kind:0});return {parts:[{geo:g,mat:m}]}}
 
 // ===== assets: load embedded glb models, materials with painted detail, skeleton clone =====
 const A={animals:{},nat:{}};let TEXS=null;
@@ -4712,6 +4723,7 @@ async function loadAll(progress){
   A.animals[n]={scene:g.scene,clips:g.animations,blen:Math.max(sz.x,sz.z),bh:sz.y,bmin:bb.min.y};
   progress(++done/tot);await new Promise(r=>setTimeout(r,0));
  }
+ A.nat.GrassTuft=makeTuft();
  for(const n of nats){
   const g=await parseGLB(NAT_B64[n]);g.scene.updateMatrixWorld(true);
   const parts=[];g.scene.traverse(o=>{if(o.isMesh){const geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);
@@ -4722,10 +4734,10 @@ async function loadAll(progress){
     let g2=geo;if(isLog){g2=capGeo(geo,/TreeStump/.test(n))}
     const hasCap=isLog&&g2.userData.hasCap;
     hookMat(m,{ao:true,sway:isGrass?.09:isTree?.012:0,kind,bump:kind===1?.12:kind===2?.15:kind===3?.06:.3,cap:hasCap,ringF:hasCap?18/g2.userData.rmax:10,ringR:hasCap?1:1});m.roughness=.9;m.metalness=0;
-    if(isCrown){const pine=/Pine/.test(n);const bg=geo.clone();bg.computeVertexNormals&&0;const lg=leafCards(geo,pine,(n.length*131+parts.length*17)|0);
+    if(isCrown){const pine=/Pine/.test(n);const bg=geo.clone();bg.computeVertexNormals&&0;const lg=leafCards(geo,pine,(n.length*131+parts.length*17)|0,/Bush/.test(n));
       // shrink the solid crown a little and darken it so leaf cards read as separate leaves
-      const Pp=bg.attributes.position,Nn=bg.attributes.normal,sh=lg.userData.D*.05;for(let i=0;i<Pp.count;i++){Pp.setXYZ(i,Pp.getX(i)-Nn.getX(i)*sh,Pp.getY(i)-Nn.getY(i)*sh,Pp.getZ(i)-Nn.getZ(i)*sh)}
-      m.color.multiplyScalar(.55);parts.push({geo:bg,mat:m});
+      const bush=/Bush/.test(n);const Pp=bg.attributes.position,Nn=bg.attributes.normal,sh=bush?0:lg.userData.D*.05;for(let i=0;i<Pp.count;i++){Pp.setXYZ(i,Pp.getX(i)-Nn.getX(i)*sh,Pp.getY(i)-Nn.getY(i)*sh,Pp.getZ(i)-Nn.getZ(i)*sh)}
+      
       const lm=new THREE.MeshStandardMaterial({map:leafTex(pine?'sprig':'leaf'),alphaTest:.45,side:THREE.DoubleSide,vertexColors:true,roughness:.85,metalness:0});lm.color.copy(o.material.color);
       hookMat(lm,{sway:.012,kind:0});parts.push({geo:lg,mat:lm})}
     else parts.push({geo:g2,mat:m})}});
@@ -4848,7 +4860,7 @@ const PD={ // file: [class, radius(at scale 1), scale min, scale max]
  Rock_Snow_1:['R',.22,2.2,6],Rock_Snow_3:['R',.22,2.2,6],Rock_Snow_5:['R',.22,2.2,6],
  WoodLog:['R',.3,1.6,2.6],WoodLog_Moss:['R',.3,1.6,2.6],WoodLog_Snow:['R',.3,1.6,2.6],TreeStump:['R',.3,1.6,2.6],TreeStump_Snow:['R',.3,1.6,2.6],
  Bush_1:['B',0,1.0,2.2],Bush_2:['B',0,1.0,2.2],BushBerries_1:['B',0,1.0,2.0],Bush_Snow_1:['B',0,1.0,2.2],
- Grass:['S',0,.5,1.0],Grass_2:['S',0,.5,1.0],Grass_Short:['S',0,.5,1.1],Plant_1:['S',0,.8,1.5],Plant_3:['S',0,.7,1.3],Flowers:['S',0,.7,1.2],Wheat:['S',0,.7,1.1],Lilypad:['S',0,1.0,1.8]};
+ Grass:['S',0,.5,1.0],Grass_2:['S',0,.5,1.0],Grass_Short:['S',0,.5,1.1],Plant_1:['S',0,.8,1.5],Plant_3:['S',0,.7,1.3],Flowers:['S',0,.7,1.2],Wheat:['S',0,.7,1.1],Lilypad:['S',0,1.0,1.8],GrassTuft:['S',0,.5,.95]};
 const PIDX=Object.keys(PD);let PM=[]; // per model: instanced meshes
 const PROP={x:[],z:[],y:[],yaw:[],s:[],m:[],b:[]};const PCELL=new Map();let props_dirty=true,lastPX=1e9,lastPZ=1e9;
 function addProp(name,x,z,s,border,yo){const i=PROP.x.length,m=PIDX.indexOf(name);if(m<0)return;
@@ -4889,21 +4901,21 @@ function buildProps(){
  // Whispering Wood
  S(0,D(0,.0099),['CommonTree_1','CommonTree_3','CommonTree_4','PineTree_1','PineTree_2','PineTree_4','BirchTree_1','BirchTree_3'],[3,2,2,4,4,3,2,2]);
  S(0,D(0,.0013),['Rock_1','Rock_3','Rock_5','Rock_Moss_1','Rock_Moss_4'],[2,2,2,3,3]);S(0,70,['WoodLog','WoodLog_Moss','TreeStump'],[2,2,2]);
- S(0,D(0,.0046),['Bush_1','Bush_2','BushBerries_1'],[3,3,1]);S(0,D(0,.16),['Grass','Grass_2','Plant_1','Plant_3','Flowers'],[4,3,2,2,1]);
+ S(0,D(0,.0046),['Bush_1','Bush_2','BushBerries_1'],[3,3,1]);S(0,D(0,.16),['GrassTuft','Grass','Grass_2','Plant_1','Plant_3','Flowers'],[14,2,2,2,2,1]);
  // Golden Meadow: autumn trees, wheat and flowers
  S(1,D(1,.0014),['CommonTree_Autumn_1','CommonTree_Autumn_3','Willow_1','Willow_3','Willow_Autumn_1','BirchTree_Autumn_1','BirchTree_Autumn_3'],[3,2,2,2,2,2,2]);
- S(1,D(1,.0004),['Rock_2','Rock_5'],[1,1]);S(1,D(1,.0012),['Bush_1','Bush_2'],[1,1]);S(1,D(1,.17),['Wheat','Grass_Short','Flowers','Grass','Plant_1'],[5,3,2,2,1]);
+ S(1,D(1,.0004),['Rock_2','Rock_5'],[1,1]);S(1,D(1,.0012),['Bush_1','Bush_2'],[1,1]);S(1,D(1,.17),['GrassTuft','Wheat','Grass_Short','Flowers','Grass','Plant_1'],[12,4,2,2,1,1]);
  // Deep Forest: tall dark pines, willows, moss and fallen logs
  S(2,D(2,.0055),['PineTree_1','PineTree_2','PineTree_3','PineTree_4','CommonTree_Dead_1','CommonTree_Dead_3','Willow_1','CommonTree_3'],[4,4,3,3,1,1,2,2]);
- S(2,D(2,.0005),['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5','Rock_2'],[3,3,3,1]);S(2,150,['WoodLog_Moss','WoodLog','TreeStump'],[3,2,1]);S(2,D(2,.0011),['Bush_1','Bush_2'],[1,1]);S(2,D(2,.05),['Grass_2','Plant_1','Plant_3','Grass'],[3,3,2,1]);
+ S(2,D(2,.0005),['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5','Rock_2'],[3,3,3,1]);S(2,150,['WoodLog_Moss','WoodLog','TreeStump'],[3,2,1]);S(2,D(2,.0011),['Bush_1','Bush_2'],[1,1]);S(2,D(2,.05),['GrassTuft','Grass_2','Plant_1','Plant_3','Grass'],[10,2,3,2,1]);
  // Heartland: friendly oaks and birches, berry bushes, flowers
  S(3,D(3,.0009),['CommonTree_1','CommonTree_3','CommonTree_4','BirchTree_1','BirchTree_3','Willow_1'],[3,3,2,3,3,1]);
- S(3,D(3,.00013),['Rock_2','Rock_Moss_1','Rock_5'],[1,1,1]);S(3,D(3,.0008),['Bush_1','Bush_2','BushBerries_1'],[2,2,2]);S(3,D(3,.12),['Grass','Grass_2','Flowers','Plant_1','Plant_3','Wheat'],[4,3,3,1,1,1]);
+ S(3,D(3,.00013),['Rock_2','Rock_Moss_1','Rock_5'],[1,1,1]);S(3,D(3,.0008),['Bush_1','Bush_2','BushBerries_1'],[2,2,2]);S(3,D(3,.12),['GrassTuft','Grass','Grass_2','Flowers','Plant_1','Plant_3','Wheat'],[12,2,2,3,1,1,1]);
  // Antler Highlands: dry pines, boulders
  S(4,D(4,.003),['PineTree_3','PineTree_Autumn_1','PineTree_1','CommonTree_Dead_1','CommonTree_Dead_3','CommonTree_Dead_4'],[4,3,3,2,2,2]);
- S(4,D(4,.0015),['Rock_4','Rock_6','Rock_7','Rock_Moss_5','Rock_1'],[2,2,2,2,1]);S(4,D(4,.0004),['Bush_2'],[1]);S(4,D(4,.09),['Grass_Short','Plant_3','Grass','Flowers'],[3,2,3,1]);
+ S(4,D(4,.0015),['Rock_4','Rock_6','Rock_7','Rock_Moss_5','Rock_1'],[2,2,2,2,1]);S(4,D(4,.0004),['Bush_2'],[1]);S(4,D(4,.09),['GrassTuft','Grass_Short','Plant_3','Grass','Flowers'],[10,2,2,2,1]);
  // The Yellow Plain: waving gold grass, a few lonely trees
- S(5,D(5,.14),['Wheat','Grass_Short','Grass','Plant_1'],[6,3,2,1]);
+ S(5,D(5,.14),['GrassTuft','Wheat','Grass_Short','Grass','Plant_1'],[8,5,2,1,1]);
  S(5,D(5,.0001),['CommonTree_Autumn_1','CommonTree_Autumn_3','CommonTree_Dead_1','Willow_Autumn_1','BirchTree_Autumn_1'],[3,3,2,1,1]);S(5,D(5,.00015),['Rock_1','Rock_2','Rock_4'],[1,1,1]);S(5,D(5,.00015),['Bush_2'],[1]);S(5,30,['WoodLog','TreeStump'],[1,1]);
  // Epic Cliff: red rock, dry pines
  S(6,D(6,.0014),['Rock_4','Rock_6','Rock_7','Rock_1','Rock_3'],[3,3,3,1,1]);S(6,D(6,.0003),['PineTree_Autumn_1','CommonTree_Dead_1','CommonTree_Dead_3','CommonTree_Dead_4','CommonTree_Autumn_1'],[3,2,2,2,1]);
