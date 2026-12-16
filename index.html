@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="2.4";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="2.5";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.4 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 2.5 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4555,6 +4555,54 @@ const MAXLVL=60;
 const UPMAX=250;
 const statsFor=l=>({maxHp:Math.round((90+12*l)*(1+.015*G.up.hp)),bite:(9+3*l)*(1+.015*G.up.dmg),speed:(1+.035*l)*(1+.003*G.up.spd),size:lerp(1,1.45,clamp((l-1)/14,0,1)),radar:70+7*l});
 
+// ===== foliage.js: separate leaf cards for tree crowns, growth rings on cut wood =====
+function mkLeafTex(kind){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.clearRect(0,0,64,64);
+ if(kind==='sprig'){x.strokeStyle='#cfe0c0';x.lineWidth=2;x.beginPath();x.moveTo(32,62);x.lineTo(32,3);x.stroke();for(let i=0;i<13;i++){const y=60-i*4.4,l=14-i*.8;x.lineWidth=1.8;x.strokeStyle=i%2?'#b9d3a6':'#e6f0d8';x.beginPath();x.moveTo(32,y);x.lineTo(32-l,y-9);x.moveTo(32,y);x.lineTo(32+l,y-9);x.stroke()}}
+ else{const g=x.createLinearGradient(0,60,0,4);g.addColorStop(0,'#bcd2a0');g.addColorStop(1,'#f2f8e6');x.fillStyle=g;x.beginPath();x.moveTo(32,62);x.bezierCurveTo(6,48,2,24,32,2);x.bezierCurveTo(62,24,58,48,32,62);x.fill();x.strokeStyle='rgba(60,90,40,.7)';x.lineWidth=1.6;x.beginPath();x.moveTo(32,62);x.lineTo(32,8);x.stroke();x.lineWidth=1;for(let i=0;i<5;i++){const y=52-i*9;x.beginPath();x.moveTo(32,y);x.lineTo(32-15+i*1.5,y-9);x.moveTo(32,y);x.lineTo(32+15-i*1.5,y-9);x.stroke()}}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+let _LT=null;function leafTex(k){_LT=_LT||{leaf:mkLeafTex('leaf'),sprig:mkLeafTex('sprig')};return _LT[k]}
+function leafCards(geo,pine,seed){
+ const P=geo.attributes.position,I=geo.index,nT=(I?I.count:P.count)/3;geo.computeBoundingBox();const bb=geo.boundingBox;const D=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z);
+ const tri=i=>I?[I.getX(i*3),I.getX(i*3+1),I.getX(i*3+2)]:[i*3,i*3+1,i*3+2];
+ const tot=[0];let area=0;const va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3();
+ for(let i=0;i<nT;i++){const[a,b,c]=tri(i);va.fromBufferAttribute(P,a);vb.fromBufferAttribute(P,b);vc.fromBufferAttribute(P,c);e1.subVectors(vb,va);e2.subVectors(vc,va);area+=e1.cross(e2).length()*.5;tot.push(area)}
+ const s=D*(pine?.045:.035);let N=Math.round(area/(s*s*2.6));N=Math.max(90,Math.min(pine?280:380,N));
+ let sd=seed*9301+49297;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+ const pos=new Float32Array(N*12),nor=new Float32Array(N*12),uv=new Float32Array(N*8),col=new Float32Array(N*12),idx=new Uint32Array(N*6);
+ const n=new THREE.Vector3(),t=new THREE.Vector3(),b=new THREE.Vector3(),p=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),xa=new THREE.Vector3(1,0,0);
+ for(let k=0;k<N;k++){const r=rnd()*area;let lo=0,hi=nT;while(lo<hi-1){const m=(lo+hi)>>1;if(tot[m]<=r)lo=m;else hi=m}const[a,bb2,c]=tri(lo);va.fromBufferAttribute(P,a);vb.fromBufferAttribute(P,bb2);vc.fromBufferAttribute(P,c);
+  let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}e1.subVectors(vb,va);e2.subVectors(vc,va);p.copy(va).addScaledVector(e1,u).addScaledVector(e2,v);
+  n.crossVectors(e1,e2).normalize();if(n.lengthSq()<.5)n.set(0,1,0);
+  n.x+=(rnd()-.5)*.7;n.y+=(rnd()-.5)*.7-.15;n.z+=(rnd()-.5)*.7;n.normalize();
+  t.crossVectors(n,Math.abs(n.y)>.9?xa:up).normalize();b.crossVectors(n,t).normalize();
+  const ang=rnd()*6.283,ca=Math.cos(ang),sa=Math.sin(ang);const tx=t.clone().multiplyScalar(ca).addScaledVector(b,sa),ty=b.clone().multiplyScalar(ca).addScaledVector(t,-sa);
+  const sz=s*(.75+rnd()*.6),w=pine?sz*.8:sz*.62,h=sz;
+  const o=k*12;const cx=[[-w,0],[w,0],[w,h*2],[-w,h*2]];
+  for(let j=0;j<4;j++){const q=cx[j];pos[o+j*3]=p.x+tx.x*q[0]+ty.x*(q[1]-h*.3);pos[o+j*3+1]=p.y+tx.y*q[0]+ty.y*(q[1]-h*.3);pos[o+j*3+2]=p.z+tx.z*q[0]+ty.z*(q[1]-h*.3);nor[o+j*3]=n.x;nor[o+j*3+1]=n.y;nor[o+j*3+2]=n.z}
+  const br=.7+rnd()*.5,hu=rnd();for(let j=0;j<4;j++){col[o+j*3]=br*(1+hu*.12);col[o+j*3+1]=br;col[o+j*3+2]=br*(1-hu*.15)}
+  uv.set([0,0,1,0,1,1,0,1],k*8);idx.set([k*4,k*4+1,k*4+2,k*4,k*4+2,k*4+3],k*6)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.userData.D=D;return g}
+function capGeo(geo,stump){
+ const g=geo.index?geo.toNonIndexed():geo.clone();g.computeBoundingBox();const bb=g.boundingBox,sz=new THREE.Vector3().subVectors(bb.max,bb.min);
+ let ax=1;if(!stump){ax=sz.x>sz.z?0:2;if(sz.y>Math.max(sz.x,sz.z))ax=1}
+ const K=['x','y','z'],o1=K[(ax+1)%3],o2=K[(ax+2)%3],A=K[ax],len=sz[A];
+ const P=g.attributes.position,N=P.count;const discs=[];
+ for(const side of[0,1]){const edge=side?bb.max[A]:bb.min[A];let c1=0,c2=0,n=0;
+  for(let i=0;i<N;i++){const v=P['get'+A.toUpperCase()](i);if(Math.abs(v-edge)<len*.05){c1+=P['get'+o1.toUpperCase()](i);c2+=P['get'+o2.toUpperCase()](i);n++}}
+  if(n<4)continue;c1/=n;c2/=n;let r=0,m=0;
+  for(let i=0;i<N;i++){const v=P['get'+A.toUpperCase()](i);if(Math.abs(v-edge)<len*.05){r+=Math.hypot(P['get'+o1.toUpperCase()](i)-c1,P['get'+o2.toUpperCase()](i)-c2);m++}}
+  r=r/m*.98;discs.push({side,edge:edge+(side?-1:1)*len*.012,c1,c2,r})}
+ if(!discs.length){g.userData.hasCap=false;return g}
+ const SEG=18,extra=discs.length*SEG*3;const attrs=Object.keys(g.attributes);const out=new THREE.BufferGeometry();
+ const set=(name,arr,isz)=>out.setAttribute(name,new THREE.BufferAttribute(arr,isz));
+ for(const name of attrs){const at=g.attributes[name],isz=at.itemSize,arr=new Float32Array((N+extra)*isz);arr.set(at.array);
+  if(name==='position'){let w=N;for(const d of discs){for(let s=0;s<SEG;s++){const a0=s/SEG*6.2832,a1=(s+1)/SEG*6.2832;const pts=[[0,0],[Math.cos(a0)*d.r,Math.sin(a0)*d.r],[Math.cos(a1)*d.r,Math.sin(a1)*d.r]];if(!d.side)pts.reverse();for(const q of pts){const v={};v[A]=d.edge;v[o1]=d.c1+q[0];v[o2]=d.c2+q[1];arr[w*3]=v.x;arr[w*3+1]=v.y;arr[w*3+2]=v.z;w++}}}}
+  else if(name==='normal'){let w=N;for(const d of discs){for(let s=0;s<SEG*3;s++){const v={x:0,y:0,z:0};v[A]=d.side?1:-1;arr[w*3]=v.x;arr[w*3+1]=v.y;arr[w*3+2]=v.z;w++}}}
+  set(name,arr,isz)}
+ const cap=new Float32Array(N+extra),cc=new Float32Array((N+extra)*3);let w=N;
+ for(const d of discs)for(let s=0;s<SEG*3;s++){cap[w]=1;const v={};v[A]=d.edge;v[o1]=d.c1;v[o2]=d.c2;cc[w*3]=v.x;cc[w*3+1]=v.y;cc[w*3+2]=v.z;w++}
+ set('cap',cap,1);set('capC',cc,3);out.userData.rmax=Math.max(...discs.map(d=>d.r));out.userData.hasCap=true;return out}
+
 // ===== assets: load embedded glb models, materials with painted detail, skeleton clone =====
 const A={animals:{},nat:{}};let TEXS=null;
 const UT={value:0};
@@ -4563,10 +4611,10 @@ float vn3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(
 // paints fur strands / leaf grain / ambient darkening onto a standard material (object-space noise, no UVs needed)
 function hookMat(mat,o){
  mat.onBeforeCompile=sh=>{
-  sh.uniforms.uTime=UT;if(o.legs){sh.uniforms.uLeg={value:o.legs.vec};sh.uniforms.uLz={value:o.legs.lz};sh.uniforms.uPhase=o.legs.phase;sh.uniforms.uAmp=o.legs.amp}else{sh.uniforms.uAmp={value:0};sh.uniforms.uLeg={value:new THREE.Vector4()};sh.uniforms.uLz={value:0};sh.uniforms.uPhase={value:0}}sh.uniforms.uF={value:o.f||0};sh.uniforms.uSway={value:o.sway||0};sh.uniforms.uSpots={value:o.spots||0};sh.uniforms.uAO={value:o.ao?1:0};sh.uniforms.uKind={value:o.kind||0};sh.uniforms.uBump={value:o.bump||.5};sh.uniforms.uBelly={value:new THREE.Vector3(o.belly?1:0,o.belly?o.belly[0]:0,o.belly?o.belly[1]:1)};sh.uniforms.uBellyC={value:new THREE.Vector3(...(o.bellyC||[.8,.7,.5]))};if(TEXS){for(const k in TEXS){sh.uniforms['t_'+k]={value:TEXS[k].t};sh.uniforms['a_'+k]={value:TEXS[k].a}}}
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vInst;varying vec3 vON;varying float vDry;uniform float uTime;uniform float uSway;uniform vec4 uLeg;uniform float uLz,uPhase,uAmp;'+(o.terrain?'attribute float aDry;':''))
-   .replace('#include <begin_vertex>','#include <begin_vertex>\nif(uAmp>.001&&position.y<uLeg.z){float lw=smoothstep(0.,1.,(uLeg.z-position.y)/(uLeg.z-uLeg.w));float fr=step(uLeg.y,position.z),sd=step(uLeg.x,position.x);float la=sin(uPhase+(fr!=sd?3.14159:0.))*uAmp*lw;float pz=uLeg.y+(fr>.5?uLz:-uLz);float dy=position.y-uLeg.z,dz=position.z-pz;transformed.y=uLeg.z+dy*cos(la)-dz*sin(la);transformed.z=pz+dy*sin(la)+dz*cos(la);}\nvOP=position;vON=normal;vDry='+(o.terrain?'aDry':'0.')+';vInst=vec3(0.);\n#ifdef USE_INSTANCING\nvInst=vec3(instanceMatrix[3][0],instanceMatrix[3][1],instanceMatrix[3][2]);float sw=uSway*position.y*position.y;vec3 ip=vec3(instanceMatrix[3][0],0.,instanceMatrix[3][2]);transformed.x+=sin(uTime*1.3+ip.x*.07+ip.z*.05)*sw;transformed.z+=cos(uTime*1.1+ip.z*.06)*sw*.7;\n#endif');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vInst;varying vec3 vON;varying float vDry;uniform sampler2D t_bark,t_rock,t_leaf,t_grass,t_dirt,t_dry,t_fur;uniform vec3 a_bark,a_rock,a_leaf,a_grass,a_dirt,a_dry,a_fur;uniform float uF;uniform float uSpots;uniform float uAO;uniform float uKind;uniform float uBump;uniform vec3 uBelly;uniform vec3 uBellyC;\n'+NOISE_GLSL+`
+  sh.uniforms.uTime=UT;if(o.legs){sh.uniforms.uLeg={value:o.legs.vec};sh.uniforms.uLz={value:o.legs.lz};sh.uniforms.uPhase=o.legs.phase;sh.uniforms.uAmp=o.legs.amp}else{sh.uniforms.uAmp={value:0};sh.uniforms.uLeg={value:new THREE.Vector4()};sh.uniforms.uLz={value:0};sh.uniforms.uPhase={value:0}}sh.uniforms.uF={value:o.f||0};sh.uniforms.uSway={value:o.sway||0};sh.uniforms.uSpots={value:o.spots||0};sh.uniforms.uAO={value:o.ao?1:0};sh.uniforms.uKind={value:o.kind||0};sh.uniforms.uBump={value:o.bump||.5};sh.uniforms.uRingF={value:o.ringF||10};sh.uniforms.uRingR={value:o.ringR||1};sh.uniforms.uBelly={value:new THREE.Vector3(o.belly?1:0,o.belly?o.belly[0]:0,o.belly?o.belly[1]:1)};sh.uniforms.uBellyC={value:new THREE.Vector3(...(o.bellyC||[.8,.7,.5]))};if(TEXS){for(const k in TEXS){sh.uniforms['t_'+k]={value:TEXS[k].t};sh.uniforms['a_'+k]={value:TEXS[k].a}}}
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vInst;varying vec3 vON;varying float vDry;uniform float uTime;uniform float uSway;uniform vec4 uLeg;uniform float uLz,uPhase,uAmp;'+(o.terrain?'attribute float aDry;':'')+'varying float vCap;varying vec3 vCapC;'+(o.cap?'attribute float cap;attribute vec3 capC;':''))
+   .replace('#include <begin_vertex>','#include <begin_vertex>\nif(uAmp>.001&&position.y<uLeg.z){float lw=smoothstep(0.,1.,(uLeg.z-position.y)/(uLeg.z-uLeg.w));float fr=step(uLeg.y,position.z),sd=step(uLeg.x,position.x);float la=sin(uPhase+(fr!=sd?3.14159:0.))*uAmp*lw;float pz=uLeg.y+(fr>.5?uLz:-uLz);float dy=position.y-uLeg.z,dz=position.z-pz;transformed.y=uLeg.z+dy*cos(la)-dz*sin(la);transformed.z=pz+dy*sin(la)+dz*cos(la);}\n'+(o.cap?'vCap=cap;vCapC=capC;':'vCap=0.;vCapC=vec3(0.);')+'vOP=position;vON=normal;vDry='+(o.terrain?'aDry':'0.')+';vInst=vec3(0.);\n#ifdef USE_INSTANCING\nvInst=vec3(instanceMatrix[3][0],instanceMatrix[3][1],instanceMatrix[3][2]);float sw=uSway*position.y*position.y;vec3 ip=vec3(instanceMatrix[3][0],0.,instanceMatrix[3][2]);transformed.x+=sin(uTime*1.3+ip.x*.07+ip.z*.05)*sw;transformed.z+=cos(uTime*1.1+ip.z*.06)*sw*.7;\n#endif');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;varying vec3 vInst;varying vec3 vON;varying float vDry;uniform sampler2D t_bark,t_rock,t_leaf,t_grass,t_dirt,t_dry,t_fur;uniform vec3 a_bark,a_rock,a_leaf,a_grass,a_dirt,a_dry,a_fur;uniform float uF;uniform float uSpots;uniform float uAO;uniform float uKind;uniform float uBump;uniform float uRingF,uRingR;uniform vec3 uBelly;uniform vec3 uBellyC;'+'varying float vCap;varying vec3 vCapC;\n'+NOISE_GLSL+`
  vec3 tri(sampler2D t,vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}
  float lum(vec3 c){return dot(c,vec3(.3,.55,.15));}
  vec3 detail(vec3 t,vec3 a,float k){float r=lum(t)/lum(a);r=mix(1.,r,.7);return clamp(mix(vec3(r),t/a,.4),.3,2.0);}
@@ -4594,11 +4642,12 @@ function hookMat(mat,o){
   vec3 dt=mix(mix(dg,dy,dryW),dd,dirtW*.8);dt=mix(dt,dr,rkW);diffuseColor.rgb*=clamp(mix(vec3(1.),dt,.7)*.8,.4,1.5);
   float tl=lum(mix(mix(g1,y1,dryW),r1,rkW));bumpH=(tl*.04+vn3(vOP*.35)*.5);
  }
+ if(vCap>.5){float rr=length(vOP-vCapC);float wob=vn3(vec3(vOP.x*9.,vOP.y*9.,vOP.z*9.))*.035;float f=rr*uRingF+wob*uRingF;float ring=smoothstep(.35,.5,abs(fract(f)-.5)*2.);float ring2=smoothstep(.45,.5,abs(fract(f*3.1+.2)-.5)*2.)*.5;vec3 early=vec3(.78,.60,.38),late=vec3(.55,.36,.18),heart=vec3(.45,.27,.13);vec3 wc=mix(early,late,ring*.85+ring2*.3);wc=mix(wc,heart,smoothstep(.45,.05,rr*uRingF/ uRingR)*.45);wc*=.88+.24*vn3(vOP*30.);float ang=atan(vOP.z-vCapC.z,vOP.x-vCapC.x);wc*=1.-.18*smoothstep(.93,1.,sin(ang*7.+vn3(vOP*5.)*3.))*smoothstep(.1,.4,rr*uRingF/uRingR);diffuseColor.rgb=wc*.62;bumpH=0.;}
  if(uAO>.5){float g=clamp(vOP.y*1.4,0.,1.);diffuseColor.rgb*=(.7+.3*g)*(.9+.2*vn3(vOP*7.));}
  bumpH*=1.-smoothstep(3.,18.,length(vViewPosition));`)
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(bumpH!=0.)normal=bumpN(-vViewPosition,normal,bumpH,uBump*0.0+'+((o.bump||.5)*.55).toFixed(2)+');');
  };
- mat.customProgramCacheKey=()=>'wgfx5';
+ mat.customProgramCacheKey=()=>'wgfx6'+(o.cap?'c':'');
  return mat;
 }
 function b64buf(s){const bin=atob(s),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
@@ -4669,7 +4718,17 @@ async function loadAll(progress){
     const m=o.material.clone();m.side=THREE.FrontSide;
     const isGrass=/Grass|Wheat|Flowers|Plant/.test(n),isTree=/Tree|Willow|Bush/.test(n);
     const mn=m.name||'';let kind=0;if(/Rock/.test(mn))kind=1;else if(/^(Wood|White|Black)$/.test(mn))kind=2;else if(/Snow/.test(mn))kind=5;else if(/Green|Yellow|Cyan|Berry/.test(mn))kind=isTree?3:4;
-    hookMat(m,{ao:true,sway:isGrass?.09:isTree?.012:0,kind,bump:kind===1?.12:kind===2?.15:kind===3?.06:.3});m.roughness=.9;m.metalness=0;parts.push({geo,mat:m})}});
+    const isLog=/WoodLog|TreeStump/.test(n)&&kind===2,isCrown=isTree&&kind===3&&!/Berry/.test(mn)&&!/Dead/.test(n);
+    let g2=geo;if(isLog){g2=capGeo(geo,/TreeStump/.test(n))}
+    const hasCap=isLog&&g2.userData.hasCap;
+    hookMat(m,{ao:true,sway:isGrass?.09:isTree?.012:0,kind,bump:kind===1?.12:kind===2?.15:kind===3?.06:.3,cap:hasCap,ringF:hasCap?18/g2.userData.rmax:10,ringR:hasCap?1:1});m.roughness=.9;m.metalness=0;
+    if(isCrown){const pine=/Pine/.test(n);const bg=geo.clone();bg.computeVertexNormals&&0;const lg=leafCards(geo,pine,(n.length*131+parts.length*17)|0);
+      // shrink the solid crown a little and darken it so leaf cards read as separate leaves
+      const Pp=bg.attributes.position,Nn=bg.attributes.normal,sh=lg.userData.D*.05;for(let i=0;i<Pp.count;i++){Pp.setXYZ(i,Pp.getX(i)-Nn.getX(i)*sh,Pp.getY(i)-Nn.getY(i)*sh,Pp.getZ(i)-Nn.getZ(i)*sh)}
+      m.color.multiplyScalar(.55);parts.push({geo:bg,mat:m});
+      const lm=new THREE.MeshStandardMaterial({map:leafTex(pine?'sprig':'leaf'),alphaTest:.45,side:THREE.DoubleSide,vertexColors:true,roughness:.85,metalness:0});lm.color.copy(o.material.color);
+      hookMat(lm,{sway:.012,kind:0});parts.push({geo:lg,mat:lm})}
+    else parts.push({geo:g2,mat:m})}});
   A.nat[n]={parts};progress(++done/tot);if(done%6===0)await new Promise(r=>setTimeout(r,0));
  }
 }
