@@ -21,6 +21,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #radarWrap{position:absolute;right:16px;top:14px;width:184px;height:184px}
 #radar{width:184px;height:184px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 4px 18px rgba(0,0,0,.5)}
 #radarKey{position:absolute;right:16px;top:204px;font-size:11px;opacity:.85;text-align:right;text-shadow:0 1px 2px #000;line-height:1.5}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(8,10,20,.42) 100%),linear-gradient(rgba(255,214,150,.05),rgba(60,90,160,.06));mix-blend-mode:normal;z-index:1}
+#tgt{position:absolute;top:76px;left:50%;transform:translateX(-50%);min-width:230px;padding:8px 14px 9px;border-radius:12px;background:rgba(14,18,22,.62);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);text-align:center;text-shadow:0 1px 3px #000;transition:opacity .2s;pointer-events:none}
+#tgt.hide{opacity:0}#tgtTop{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:16px}#tgtTag{font-size:11px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.14)}
+.tbar{height:10px;border-radius:5px;background:rgba(255,255,255,.14);margin:6px 0 3px;overflow:hidden}.tbar i{display:block;height:100%;width:100%;border-radius:5px;transition:width .15s}#tgt small{opacity:.8;font-size:12px}
 #boss{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(520px,46vw);text-align:center;text-shadow:0 1px 3px #000}
 #bossName{font-weight:700;font-size:16px;letter-spacing:.06em}#boss .bar{height:14px}#bossF{background:linear-gradient(#e0884a,#a7491b)}
 #prompt{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:17px;font-weight:600;text-shadow:0 1px 4px #000;text-align:center}
@@ -71,7 +75,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #statPanel{z-index:8;background:rgba(6,10,8,.9)}
 .srow{pointer-events:auto;display:flex;align-items:center;gap:14px;width:min(560px,92vw);margin:7px 0;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);text-align:left}
 .srow .nm{flex:1}.srow .nm b{font-size:17px}.srow .nm small{display:block;opacity:.75;margin-top:2px}
-.srow .pips{display:flex;gap:3px;margin-top:6px}.srow .pips i{width:18px;height:7px;border-radius:3px;background:rgba(255,255,255,.15)}.srow .pips i.on{background:#7ac56a}
+.srow .pips{display:block;margin-top:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}.srow .pips i{display:block;height:100%;background:#7ac56a}.plus.p10{width:54px;font-size:18px;margin-left:-6px}
 .plus{pointer-events:auto;cursor:pointer;width:46px;height:46px;border-radius:12px;font-size:26px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.35);background:linear-gradient(#4d8a52,#2f6334)}.plus.off{opacity:.35;cursor:not-allowed}
 #title{background:linear-gradient(rgba(6,10,20,.55),rgba(5,8,6,.92) 75%),radial-gradient(ellipse at 50% 20%,#2c4a66,#0c1420 70%);overflow:hidden}
 #title h1{font-size:min(13vw,96px);letter-spacing:.14em;background:linear-gradient(#fff,#a9c9ff 55%,#6b8cc0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px #000)}
@@ -80,12 +84,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #title>*:not(svg):not(.moon){position:relative;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}.chips span{padding:5px 12px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 #title .btn{font-size:20px;padding:14px 44px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-</style></head><body>
-<canvas id="cv"></canvas>
+</style><script>(function(){var B="1.4";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+<canvas id="cv"></canvas><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
  <div id="radarWrap"><canvas id="radar" width="368" height="368"></canvas></div>
  <div id="radarKey"><span style="color:#7be07b">&#9679;</span> prey &nbsp;<span style="color:#f0d060">&#9679;</span> defends &nbsp;<span style="color:#ff6a5a">&#9679;</span> hunts you &nbsp;<span style="color:#ffb040">&#9670;</span> boss &nbsp;<span style="color:#5fb4ff">&#9679;</span> pack / lone wolf</div>
+ <div id="tgt" class="hide"><div id="tgtTop"><b id="tgtName"></b><span id="tgtTag"></span></div><div class="tbar"><i id="tgtF"></i></div><small id="tgtHp"></small></div>
  <div id="boss" class="hide"><div id="bossName"></div><div class="bar"><i id="bossF"></i></div></div>
  <div class="bars">
   <div class="bar"><i id="hpF"></i><span id="hpT">Health</span></div>
@@ -103,7 +108,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="moon"></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1>
+ <h1>DUSKHOWL</h1><div id="verTag" style="opacity:.7;font-size:13px;letter-spacing:.12em;margin-top:-4px">VERSION 1.4 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -118,7 +123,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="mapPanel" class="panel hide"><canvas id="map" width="720" height="720"></canvas><div style="margin-top:8px;font-size:13px;opacity:.8">Press M or Esc to close</div></div>
 <div id="tele" class="panel hide"><h2>Teleport</h2><p style="opacity:.8;font-size:14px">Each land is walled off by a magic barrier. Pick a land you have opened. (Press T or Esc to close)</p><div class="grid" id="teleGrid"></div><button class="btn alt" id="bTeleX">Close</button></div>
 <div id="skinPanel" class="panel hide"><h2>Wolf Skins</h2><p style="opacity:.8;font-size:14px">Unlock new skins by leveling up and beating bosses. Click an unlocked skin to wear it.</p><div class="grid" id="skinGrid"></div><button class="btn alt" id="bSkinX">Close</button></div>
-<div id="statPanel" class="panel hide"><h2>Upgrade Your Wolf</h2><p style="opacity:.8;font-size:14px;margin-bottom:8px">You earn 2 points every level. Spend them here. <b id="spLeft"></b></p><div id="statRows"></div><button class="btn alt" id="bStatX">Close (U)</button></div>
+<div id="statPanel" class="panel hide"><h2>Upgrade Your Wolf</h2><p style="opacity:.8;font-size:14px;margin-bottom:8px">You earn 5 points every level. Spend them here. <b id="spLeft"></b></p><div id="statRows"></div><button class="btn alt" id="bStatX">Close (U)</button></div>
 <div id="dead" class="panel hide"><h2>You collapsed</h2><p style="opacity:.85;margin-bottom:12px" id="deadWhy"></p><button class="btn" id="bResp">Back to the den</button></div>
 <div id="win" class="panel hide"><h2>Pack Leader</h2><p style="opacity:.9;max-width:520px;line-height:1.5;margin-bottom:14px">The Winter Alpha is beaten on Legend Mountain. Every land bows to you. Keep roaming, hunting and growing as long as you like.</p><button class="btn" id="bWin">Keep Roaming</button></div>
 
@@ -4501,10 +4506,10 @@ function flatSpot(a,r){for(let k=0;k<60;k++){const aa=a+((k&1)?1:-1)*Math.ceil(k
 // ----- global state -----
 const G={sp:0,up:{hp:0,dmg:0,spd:0},t:0,tod:.34,started:false,paused:false,level:1,xp:0,hp:100,maxHp:100,hunger:100,thirst:100,stam:100,pois:{},
  bosses:{},unlocked:[true,false,false,false,false,false,false,false,false],explored:null,kills:0,quality:'auto',discovered:{},howlT:0,won:false};
-const xpNeed=l=>Math.round(40+22*l+3*l*l);
-const MAXLVL=20;
-const UPMAX=10;
-const statsFor=l=>({maxHp:Math.round((90+12*l)*(1+.1*G.up.hp)),bite:(9+3*l)*(1+.1*G.up.dmg),speed:(1+.035*l)*(1+.04*G.up.spd),size:lerp(1,1.45,clamp((l-1)/14,0,1)),radar:70+7*l});
+const xpNeed=l=>Math.round(40+20*l+2*l*l);
+const MAXLVL=60;
+const UPMAX=250;
+const statsFor=l=>({maxHp:Math.round((90+12*l)*(1+.015*G.up.hp)),bite:(9+3*l)*(1+.015*G.up.dmg),speed:(1+.035*l)*(1+.003*G.up.spd),size:lerp(1,1.45,clamp((l-1)/14,0,1)),radar:70+7*l});
 
 // ===== assets: load embedded glb models, materials with painted detail, skeleton clone =====
 const A={animals:{},nat:{}};let TEXS=null;
@@ -4543,11 +4548,11 @@ function hookMat(mat,o){
   vec3 g1=texture2D(t_grass,uv/5.).rgb,g2=texture2D(t_grass,uv/21.+.3).rgb;vec3 d1=texture2D(t_dirt,uv/4.).rgb,d2=texture2D(t_dirt,uv/17.).rgb;vec3 y1=texture2D(t_dry,uv/5.).rgb,y2=texture2D(t_dry,uv/19.).rgb;vec3 r1=tri(t_rock,vOP/4.,nn),r2=tri(t_rock,vOP/15.,nn);
   vec3 dg=detail(g1,a_grass,1.)*detail(g2,a_grass,1.),dd=detail(d1,a_dirt,1.)*detail(d2,a_dirt,1.),dy=detail(y1,a_dry,1.)*detail(y2,a_dry,1.),dr=detail(r1,a_rock,1.)*detail(r2,a_rock,1.);
   vec3 dt=mix(mix(dg,dy,dryW),dd,dirtW*.8);dt=mix(dt,dr,rkW);diffuseColor.rgb*=clamp(mix(vec3(1.),dt,.7)*.92,.45,1.5);
-  float tl=lum(mix(mix(g1,y1,dryW),r1,rkW));bumpH=(tl*.25+vn3(vOP*.6)*.5);
+  float tl=lum(mix(mix(g1,y1,dryW),r1,rkW));bumpH=(tl*.04+vn3(vOP*.35)*.5);
  }
  if(uAO>.5){float g=clamp(vOP.y*1.4,0.,1.);diffuseColor.rgb*=(.7+.3*g)*(.9+.2*vn3(vOP*7.));}
  bumpH*=1.-smoothstep(3.,18.,length(vViewPosition));`)
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(bumpH!=0.)normal=bumpN(-vViewPosition,normal,bumpH,uBump*0.0+'+(o.bump||.5).toFixed(2)+');');
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(bumpH!=0.)normal=bumpN(-vViewPosition,normal,bumpH,uBump*0.0+'+((o.bump||.5)*.55).toFixed(2)+');');
  };
  mat.customProgramCacheKey=()=>'wgfx5';
  return mat;
@@ -4760,6 +4765,13 @@ function buildProps(){
  const RA=a=>Math.PI*(RB[a+1]**2-RB[a]**2),D=(a,d)=>Math.round(RA(a)*d);
  const SN=['PineTree_Snow_1','PineTree_Snow_2','PineTree_Snow_4','CommonTree_Snow_3','CommonTree_Dead_Snow_3','BirchTree_Snow_1','BirchTree_Dead_Snow_1'],SNW=[4,4,3,1,2,1,1];
  buildDen();
+ // starter area: flower meadows, berry thickets, boulder groups and stump rings around the den
+ {const cl=(cx,cz,r,n,names,wts)=>{for(let i=0;i<n;i++){const a=Math.random()*TAU,d=Math.sqrt(Math.random())*r,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(lakeAt(x,z,1.3)||Math.hypot(x-DEN.x,z-DEN.z)<7)continue;const nm=wts?pickW(names,wts):pick(names);if(!PD[nm])continue;addProp(nm,x,z,rand(PD[nm][2],PD[nm][3])*rand(.9,1.3),0)}};
+  const pickW=(a,w)=>{let t=w.reduce((s,v)=>s+v,0),r=Math.random()*t;for(let i=0;i<a.length;i++){r-=w[i];if(r<=0)return a[i]}return a[0]};
+  const fm=[[-34,26],[40,34],[-48,-30],[26,-52],[62,-8],[-12,58]];
+  fm.forEach(([x,z],i)=>{cl(x,z,15,110,['Flowers','Grass_Short','Plant_3'],[6,3,1]);cl(x+rand(-8,8),z+rand(-8,8),5,4,['BushBerries_1','Bush_2'],[2,1])});
+  [[-20,-34],[34,18],[-58,6]].forEach(([x,z])=>{cl(x,z,5,7,['Rock_Moss_1','Rock_Moss_4','Rock_3','Rock_5'],[3,3,1,1]);cl(x+7,z+3,4,5,['WoodLog_Moss','TreeStump'],[1,2])});
+  cl(DEN.x,DEN.z,14,26,['Flowers','Plant_1'],[3,1])}
  // Whispering Wood
  S(0,D(0,.0099),['CommonTree_1','CommonTree_3','CommonTree_4','PineTree_1','PineTree_2','PineTree_4','BirchTree_1','BirchTree_3'],[3,2,2,4,4,3,2,2]);
  S(0,D(0,.0013),['Rock_1','Rock_3','Rock_5','Rock_Moss_1','Rock_Moss_4'],[2,2,2,3,3]);S(0,70,['WoodLog','WoodLog_Moss','TreeStump'],[2,2,2]);
@@ -5203,14 +5215,14 @@ function applyLevel(silent){const old=STATS;STATS=statsFor(G.level);G.maxHp=STAT
  if(silent){G.hp=Math.min(G.hp||G.maxHp,G.maxHp)}}
 function addXP(n){
  G.xp+=n;let up=false;
- while(G.level<MAXLVL&&G.xp>=xpNeed(G.level)){G.xp-=xpNeed(G.level);G.level++;G.sp+=2;up=true}
+ while(G.level<MAXLVL&&G.xp>=xpNeed(G.level)){G.xp-=xpNeed(G.level);G.level++;G.sp+=5;up=true}
  if(G.level>=MAXLVL)G.xp=Math.min(G.xp,xpNeed(MAXLVL)-1);
  if(up){const o=STATS;STATS=statsFor(G.level);G.maxHp=STATS.maxHp;G.hp=Math.min(G.maxHp,G.hp+(G.maxHp-G.hp)*.6+10);PL.size=STATS.size;PL.r=.42*PL.size;
-  let msg='Level '+G.level+' - stronger and bigger! +2 stat points (U)';
+  let msg='Level '+G.level+' - stronger and bigger! +5 stat points (U)';
   AREAS.forEach((a,i)=>{if(!G.unlocked[i]&&G.level>=a.lvl){G.unlocked[i]=true;props_dirty=true;msg='Level '+G.level+' - '+a.name+' is open! Press T to teleport.'}});
   toast(msg);sfx('level');save()}
 }
-function upgradeStat(k){if(G.sp<1||G.up[k]>=UPMAX)return false;G.up[k]++;G.sp--;const oh=G.maxHp;STATS=statsFor(G.level);G.maxHp=STATS.maxHp;G.hp=Math.min(G.maxHp,G.hp+(G.maxHp-oh));sfx('level');save();return true}
+function upgradeStat(k,n){n=Math.max(1,Math.min(n||1,G.sp,UPMAX-G.up[k]));if(G.sp<1||G.up[k]>=UPMAX)return false;G.up[k]+=n;G.sp-=n;const oh=G.maxHp;STATS=statsFor(G.level);G.maxHp=STATS.maxHp;G.hp=Math.min(G.maxHp,G.hp+(G.maxHp-oh));sfx('level');save();return true}
 function packMax(){return clamp(1+Math.floor(G.level/4),1,4)}
 const PACKCOL=[0xb0793f,0x35353d,0xd9d3c8,0x8a5a3a];
 function spawnAllies(){for(let i=0;i<(G.packN||0);i++){const e=spawnEnt('packwolf'+(i%4),PL.x+rand(-3,3),PL.z+rand(-3,3));e.pidx=i;e.area=PL.area}}
@@ -5347,7 +5359,7 @@ function bite(){
   const reach=1.0*P.size+.7,fx=Math.sin(P.hdg),fz=Math.cos(P.hdg);let best=null,bd=1e9;
   for(const e of ents){if(!e.alive||e.removed||e.sp.type==='ally'||e.sp.type==='lone')continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz)-e.len*.4;if(d>reach+(P.sprint?.9:0))continue;
    const ang=Math.abs(angDiff(P.hdg,Math.atan2(dx,dz)));if(ang>1.15&&d>.6)continue;if(d<bd){bd=d;best=e}}
-  if(best){let dmg=STATS.bite*rand(.9,1.12)*(P.sprint?1.3:1);if(best.state==='recover')dmg*=1.35;best.hit(dmg,P);
+  if(best){let dmg=STATS.bite*rand(.9,1.12)*(P.sprint?1.3:1);if(best.state==='recover')dmg*=1.35;best.hit(dmg,P);PL.hitE=best;PL.hitT=performance.now();
    emit(best.x,best.y+best.len*.35,best.z,4,2,[.95,.92,.85],.8)}
  },90);
 }
@@ -5358,7 +5370,7 @@ function howl(){
 // ----- save / load -----
 function save(){try{localStorage.setItem('fangborn2',JSON.stringify({pack:G.packN||0,sp:G.sp,up:G.up,lvl:G.level,xp:G.xp,bosses:G.bosses,x:PL.x,z:PL.z,hunger:G.hunger,thirst:G.thirst,pois:G.pois,area:PL.area,tod:G.tod,ex:G.explored?Array.from(G.explored):null}))}catch(e){if(!save.warned){save.warned=1;toast('Saving is blocked in this browser window.')}}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('fangborn2')||'null');return s}catch(e){return null}}
-function applySave(s){G.level=s.lvl;G.packN=s.pack||0;G.up=s.up||{hp:0,dmg:0,spd:0};G.sp=s.sp!==undefined?s.sp:2*(s.lvl-1);G.xp=s.xp;G.bosses=s.bosses||{};G.hunger=s.hunger??80;G.thirst=s.thirst??80;G.pois=s.pois||{};G.tod=s.tod??.34;PL.x=s.x;PL.z=s.z;if(s.ex&&G.explored)s.ex.forEach((v,i)=>G.explored[i]=v);
+function applySave(s){G.level=s.lvl;G.packN=s.pack||0;G.up=s.up||{hp:0,dmg:0,spd:0};G.sp=s.sp!==undefined?s.sp:5*(s.lvl-1);G.xp=s.xp;G.bosses=s.bosses||{};G.hunger=s.hunger??80;G.thirst=s.thirst??80;G.pois=s.pois||{};G.tod=s.tod??.34;PL.x=s.x;PL.z=s.z;if(s.ex&&G.explored)s.ex.forEach((v,i)=>G.explored[i]=v);
  AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl);const st=statsFor(G.level);G.maxHp=st.maxHp;G.hp=st.maxHp;applyLevel(false);PL.area=s.area!==undefined?s.area:areaOf(PL.x,PL.z)}
 
 // ===== audio: live-synthesized, positional (HRTF) sounds, ambience, generative music =====
@@ -5673,7 +5685,22 @@ function initUI(){
   im.data[o]=out?20:Math.min(255,col[0]*255*sh*1.25);im.data[o+1]=out?26:Math.min(255,col[1]*255*sh*1.25);im.data[o+2]=out?24:Math.min(255,col[2]*255*sh*1.2);im.data[o+3]=255}
  x.putImageData(im,0,0);mapBase=c;
 }
-function updateHUD(){
+let tgtT=0,tgtE=null;
+function updateTarget(){
+ const now=performance.now();if(now-tgtT<90)return;tgtT=now;const P=PL,el=$('tgt');
+ let best=null,bs=1e9;
+ if(P.alive&&!G.paused){const fx=Math.sin(P.hdg),fz=Math.cos(P.hdg);
+  for(const e of ents){if(!e.obj||!e.alive||e.removed||e.sp.type==='ally')continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d>34||d<.5)continue;const a=Math.abs(angDiff(P.hdg,Math.atan2(dx,dz)));const lim=.22+Math.min(.5,e.len/Math.max(d,1)*.35);if(a>lim)continue;const s=d+a*30;if(s<bs){bs=s;best=e}}}
+ if(PL.hitE&&PL.hitE.alive&&now-PL.hitT<4000)best=PL.hitE;
+ if(!best){el.classList.add('hide');return}
+ tgtE=best;const sp=best.sp,boss=sp.boss,ty=sp.type;
+ el.classList.remove('hide');$('tgtName').textContent=sp.name;
+ const tag=boss?'BOSS':ty==='prey'?'PREY':ty==='defend'?'DEFENDS':ty==='lone'?'LONE WOLF':'HOSTILE',col=boss?'#e0884a':ty==='prey'?'#7be07b':ty==='defend'?'#f0d060':ty==='lone'?'#b9dcff':'#ff6a5a';
+ const t=$('tgtTag');t.textContent=tag;t.style.color=col;$('tgtName').style.color=boss?'#ffd9b0':'#fff';
+ const f=$('tgtF');f.style.width=Math.max(0,100*best.hp/best.maxHp)+'%';f.style.background='linear-gradient(#'+(ty==='prey'?'8fe08f,#3f9a4a':'ff8a7a,#b8362a')+')';
+ $('tgtHp').textContent=Math.ceil(best.hp)+' / '+best.maxHp+(best.enrage?'  -  ENRAGED':'');
+}
+function updateHUD(){updateTarget();
  $('hpF').style.width=(100*G.hp/G.maxHp)+'%';$('hpT').textContent='Health '+Math.ceil(G.hp)+' / '+G.maxHp;
  $('huF').style.width=G.hunger+'%';$('huT').textContent=G.hunger<20?'Hungry - eat!':'Hunger';
  $('stF').style.width=G.stam+'%';$('thF').style.width=G.thirst+'%';$('thT').textContent=G.thirst<20?'Thirsty - drink!':'Thirst';
@@ -5739,12 +5766,12 @@ function drawMap(){
 function setPaused(p){if(!G.started||!PL.alive&&p)return;G.paused=p;$('pause').classList.toggle('hide',!p||G.mapOpen);if(p&&document.pointerLockElement)document.exitPointerLock()}
 function toggleMap(){if(!G.started||G.paused&&!G.mapOpen)return;G.mapOpen=!G.mapOpen;$('mapPanel').classList.toggle('hide',!G.mapOpen);G.paused=G.mapOpen;if(G.mapOpen){drawMap();if(document.pointerLockElement)document.exitPointerLock()}}
 function togglePanel(id,on){const p=$(id);const want=on===undefined?p.classList.contains('hide'):on;p.classList.toggle('hide',!want);G.panel=want?id:null;G.paused=want||G.mapOpen;if(want&&document.pointerLockElement)document.exitPointerLock();if(want)buildPanel(id)}
-const STATDEF=[['hp','Health','+10% max health per point',v=>'Max health '+G.maxHp],['dmg','Bite damage','+10% bite damage per point',v=>'Bite '+STATS.bite.toFixed(1)],['spd','Speed','+4% run speed per point',v=>'Speed x'+STATS.speed.toFixed(2)]];
+const STATDEF=[['hp','Health','+1.5% max health per point',v=>'Max health '+G.maxHp],['dmg','Bite damage','+1.5% bite damage per point',v=>'Bite '+STATS.bite.toFixed(1)],['spd','Speed','+0.3% run speed per point',v=>'Speed x'+STATS.speed.toFixed(2)]];
 function buildPanel(id){
  if(id==='statPanel'){$('spLeft').textContent=G.sp+' point'+(G.sp===1?'':'s')+' to spend.';const g=$('statRows');g.innerHTML='';
-  STATDEF.forEach(([k,nm,desc,val])=>{const r=document.createElement('div');r.className='srow';let pips='';for(let i=0;i<UPMAX;i++)pips+='<i'+(i<G.up[k]?' class="on"':'')+'></i>';
+  STATDEF.forEach(([k,nm,desc,val])=>{const r=document.createElement('div');r.className='srow';const pips='<i class="on" style="width:'+(100*G.up[k]/UPMAX)+'%;max-width:100%"></i>';
    r.innerHTML='<div class="nm"><b>'+nm+' &nbsp;<span style="opacity:.7;font-weight:500;font-size:14px">level '+G.up[k]+' / '+UPMAX+'</span></b><small>'+desc+' &middot; '+val()+'</small><div class="pips">'+pips+'</div></div>';
-   const b=document.createElement('button');b.className='plus'+(G.sp>0&&G.up[k]<UPMAX?'':' off');b.textContent='+';b.onclick=()=>{if(upgradeStat(k))buildPanel('statPanel')};r.appendChild(b);g.appendChild(r)})}
+   const b=document.createElement('button');b.className='plus'+(G.sp>0&&G.up[k]<UPMAX?'':' off');b.textContent='+';b.onclick=()=>{if(upgradeStat(k,1))buildPanel('statPanel')};const b10=document.createElement('button');b10.className=b.className.replace('plus','plus p10');b10.textContent='+10';b10.onclick=()=>{if(upgradeStat(k,10))buildPanel('statPanel')};r.appendChild(b);r.appendChild(b10);g.appendChild(r)})}
  if(id==='tele'){const g=$('teleGrid');g.innerHTML='';AREAS.forEach((a,i)=>{const open=G.unlocked[i],c=document.createElement('div');c.className='card'+(open?'':' lock')+(PL.area===i?' sel':'');
   c.innerHTML='<b>'+(i+1)+'. '+a.name+'</b><small>'+(open?(G.bosses[a.boss]?'Boss defeated':'Boss: '+SP[a.boss].name):'Opens at level '+a.lvl)+'</small>';
   c.onclick=()=>{if(!open)return;if(PL.area===i){togglePanel('tele',false);return}togglePanel('tele',false);teleportTo(i)};g.appendChild(c)})}
