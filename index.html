@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="4.4";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="4.5";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 4.4 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 4.5 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4802,7 +4802,7 @@ function setQuality(n){qName=n;QL=Q[n];if(renderer){renderer.setPixelRatio(Math.
 
 function initWorld(){
  renderer=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,powerPreference:'high-performance'});
- renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.74;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();scene.fog=new THREE.Fog(0x8fae9c,50,230);
  camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1600);scene.add(camera);
@@ -4841,10 +4841,10 @@ function updateSky(dt,px,py,pz,areaF){
  const day=smooth(-.12,.28,el),dusk=1-Math.abs(clamp(el/.35,-1,1));
  const sd=new THREE.Vector3(Math.cos(ang)*.8,Math.max(el,-.2)+.0,.45).normalize();if(el<0)sd.y=el;
  const lx=px+sd.x*150,ly=py+Math.max(sd.y,.15)*150,lz=pz+sd.z*150;
- sun.position.set(lx,ly,lz);sun.target.position.set(px,py,pz);sun.intensity=3.0*day;
+ sun.position.set(lx,ly,lz);sun.target.position.set(px,py,pz);sun.intensity=2.6*day;
  _c1.setRGB(1,.9-.3*dusk,.7-.45*dusk);sun.color.copy(_c1);
  moon.position.set(px-sd.x*100,py+80,pz-sd.z*100);moon.target=sun.target;moon.intensity=.9*(1-day);
- hemi.intensity=.26+.46*day;hemi.color.setRGB(.5+.38*day,.6+.32*day,.9+.08*day);
+ hemi.intensity=.2+.34*day;hemi.color.setRGB(.5+.38*day,.6+.32*day,.9+.08*day);
  // sky colours
  const T=skyMat.uniforms;
  T.top.value.setRGB(...SKY.nightTop).lerp(_c2.setRGB(...SKY.dayTop),day);
@@ -6047,7 +6047,7 @@ function initWeather(){
  WX.fly=new THREE.Points(geo,new THREE.PointsMaterial({size:.28,map:flakeTex(),color:0xd8ff70,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));WX.fly.frustumCulled=false;scene.add(WX.fly);
 }
 function recolorLeaves(a){WX.area=a;const pal=LEAFPAL[a],c=new THREE.Color();for(let i=0;i<WX.NL;i++){const p=pal[i%pal.length];const v=.8+.4*((i*37)%10)/10;c.setRGB(p[0]*v,p[1]*v,p[2]*v);WX.leaf.setColorAt(i,c)}WX.leaf.instanceColor.needsUpdate=true}
-const SEAS=['Spring','Summer','Autumn','Winter'],SFILT=['saturate(1.2) contrast(1.08)','saturate(1.14) contrast(1.08)','saturate(1.4) sepia(.2) hue-rotate(-10deg) contrast(1.08)','saturate(.55) brightness(1.1) contrast(1.04) hue-rotate(6deg)'],SMSG=['Spring has come. Rain showers fall now.','Summer has come. You get thirsty faster.','Autumn has come. The leaves turn red.','Winter has come. Snow falls and you get hungry faster.'];
+const SEAS=['Spring','Summer','Autumn','Winter'],SFILT=['saturate(1.15) contrast(1.14) brightness(.93)','saturate(1.1) contrast(1.14) brightness(.95)','saturate(1.4) sepia(.2) hue-rotate(-10deg) contrast(1.14) brightness(.92)','saturate(.55) brightness(.98) contrast(1.08) hue-rotate(6deg)'],SMSG=['Spring has come. Rain showers fall now.','Summer has come. You get thirsty faster.','Autumn has come. The leaves turn red.','Winter has come. Snow falls and you get hungry faster.'];
 let seasonLast=-1,rainK=0;
 function seasonIdx(){return G.sys?(1+Math.floor((G.sys.st||0)/420))%4:1}
 function seasonName(){return SEAS[seasonIdx()]}
