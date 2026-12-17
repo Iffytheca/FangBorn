@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="3.6";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="3.7";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.6 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.7 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5081,6 +5081,7 @@ const SP={
  wildcat:{name:'Wildcat',model:'wildcat',len:.75,col:[1.5,1.15,.8],noFur:1,legRig:1,hp:40,xp:34,food:38,walk:1.8,run:10,beh:'flee',det:13,exh:8,type:'prey',fierce:1},
  polarbear:{name:'Polar bear',model:'bear',bearRig:1,len:2.2,col:[.95,.95,1],hp:620,xp:420,food:200,walk:2,run:10,beh:'hostile',det:17,dmg:40,type:'hostile',bear:1},
  boss_boar:{name:'Old Tusk',model:'pig',len:2.0,col:[.085,.065,.055],tusks:1,boss:1,hp:480,xp:280,food:200,walk:2.2,run:10,dash:16,beh:'boss',det:40,dmg:20,type:'boss',stomp:1},
+ behemoth:{name:'Horned Behemoth',model:'bull',len:4.6,col:[3.4,2.4,2],hp:690,xp:620,food:260,walk:1.9,run:10.5,beh:'defend',det:15,dmg:125,type:'defend',scar:1},
  boss_bison:{name:'Thunder Hoof',model:'bull',len:3.8,col:[6.5,2.6,1.6],boss:1,hp:700,xp:380,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:22,type:'boss',stomp:1},
  boss_fox:{name:'Gloomfang',model:'fox',len:2.7,col:0x55485f,boss:1,hp:900,xp:520,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:26,type:'boss',stomp:1,minions:'fox'},
  boss_bramble:{name:'Bramblemaw',model:'bear',bearRig:1,len:3.0,col:[.09,.05,.02],boss:1,hp:1300,xp:720,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:32,type:'boss',stomp:1,minions:'boar'},
@@ -5090,7 +5091,7 @@ const SP={
  boss_frost:{name:'Frostmaw',model:'bear',bearRig:1,len:3.2,col:[.9,.92,1],boss:1,hp:2500,xp:1700,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:42,type:'boss',stomp:1,minions:'snowfox'},
  boss_alpha:{name:'Winter Alpha',model:'wolf',len:2.8,col:0xf2f4ff,boss:1,hp:3000,xp:2400,food:340,walk:2.8,run:12.5,dash:17,beh:'boss',det:50,dmg:46,type:'boss',alpha:1}};
 const STRIDE={wolf:{walk:1.59,run:6.84},deer:{walk:1.9,run:12.4},fox:{walk:1.39,run:5.8},stag:{walk:1.61,run:10.7},bull:{walk:1.94,run:10.5},pig:{walk:.99,run:.99},rabbit:{walk:.45,run:1.4},squirrel:{walk:.6,run:1.4}};
-const CALLK={pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
+const CALLK={behemoth:'bison',pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
 function animalCall(e,mode){const k=CALLK[e.id];if(k)sfx('call_'+k,e.x,e.y+e.len*.4,e.z,e.len,mode)}
 const ents=[],respawnQ=[];let activeCount=0;
 let FURTEX=null;
@@ -5126,6 +5127,11 @@ function buildModel(id,size){
  const sp=SP[id],T=A.animals[sp.model],cl=skClone(T.scene),obj=new THREE.Group();obj.rotation.order='YXZ';
  let legU=null;if(sp.bearRig||sp.legRig){let bp=null;cl.traverse(o=>{if(o.userData&&o.userData.bearPts)bp=o.userData.bearPts});if(bp&&bp.feet.length){const F=bp.feet,cx=F.reduce((a,f)=>a+f.x,0)/F.length,cz=F.reduce((a,f)=>a+f.z,0)/F.length,lz=F.reduce((a,f)=>a+Math.abs(f.z-cz),0)/F.length;legU={vec:new THREE.Vector4(cx,cz,F[0].y+bp.H*.42,F[0].y),lz,phase:{value:0},amp:{value:0},hip:F[0].y+bp.H*.42,cx,cz}}}
  const s=sp.len/T.blen*size;if(sp.tall)cl.scale.set(s*.92,s*sp.tall,s*1.12);else cl.scale.setScalar(s);cl.position.y=-T.bmin*s*(sp.tall||1);obj.add(cl);
+ if(sp.scar){const bb=new THREE.Box3().setFromObject(T.scene),L=bb.max.z-bb.min.z,H=bb.max.y-bb.min.y,W=bb.max.x-bb.min.x,V=(x,y,z)=>new THREE.Vector3(x,y,z),hm=new THREE.MeshStandardMaterial({color:0xd9cfb4,roughness:.55}),sm=new THREE.MeshStandardMaterial({color:0x8a6a5c,roughness:.9});
+  for(const sx of[-1,1]){const b0=V(sx*W*.11,bb.min.y+H*.80,bb.max.z-L*.1),cv=new THREE.CatmullRomCurve3([b0,b0.clone().add(V(sx*W*.10,.03*H,.0)),b0.clone().add(V(sx*W*.24,.06*H,.03*L)),b0.clone().add(V(sx*W*.34,.17*H,.10*L)),b0.clone().add(V(sx*W*.28,.30*H,.20*L))]);
+   for(let i=0;i<4;i++){const pts=cv.getPoints(24).slice(i*6,i*6+7),sc=new THREE.CatmullRomCurve3(pts);const m=new THREE.Mesh(new THREE.TubeGeometry(sc,8,W*.062*(1-i*.22),8,false),hm);m.castShadow=true;cl.add(m)}
+   for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(W*.012,H*.025,L*(.07+.03*(k%2))),sm);m.position.set(sx*W*.40,bb.min.y+H*(.55+.07*k),bb.min.z+L*(.34+.07*((k*3)%4)));m.rotation.set(.3*k-.4,0,sx*.35);cl.add(m)}}
+ }
  const tint=sp.col!=null?(Array.isArray(sp.col)?new THREE.Color(sp.col[0],sp.col[1],sp.col[2]):new THREE.Color(sp.col)):null,mats=[];
  if(sp.map&&!FURTEX)FURTEX=furTexture(31);
  const bb=[];if(sp.bearRig){const sb=(n,x,y,z)=>{const b=cl.getObjectByName(n);if(b)bb.push([b,x,y,z])};
@@ -5337,6 +5343,9 @@ function randomSpot(area,minFromPlayer){
   if(areaOf(x,z)!==area||Hn(x,z)[1]<.8||lakeAt(x,z,1.3))continue;{const t={x,z};if(collideProps(t,1.6))continue}if(Math.hypot(x,z)<22)continue;if(PL&&Math.hypot(x-PL.x,z-PL.z)<minFromPlayer)continue;return[x,z]}
  return[(a.r0+a.r1)/2,0];
 }
+const CARN=new Set(['fox','snowfox','lynx','wildcat','badger','skunk','snake','rival','rivalwhite','bear','oldbear','polarbear','lonewolf']);
+function isSick(){return(G.sick||0)>0||G.poison>0||G.injury>0}
+function canEat(c){return !CARN.has(c.id)||isSick()}
 const POP=[ // area: [species, count]
  [['lonewolf',3],['rabbit',190],['squirrel',130],['shrew',130],['fawn',40],['deer',44],['fox',18],['boar',24],['badger',10],['skunk',10],['frog',50],['wildcat',6]],
  [['lonewolf',3],['rabbit',150],['shrew',80],['fawn',40],['deer',60],['fox',24],['boar',26],['bison',40],['snake',8],['hare',70],['badger',14],['skunk',16],['frog',50]],
@@ -5448,7 +5457,7 @@ function die(why){
  document.getElementById('dead').classList.remove('hide');if(document.pointerLockElement)document.exitPointerLock();
 }
 function respawn(){
- const lose=Math.floor(G.xp*.2);G.xp-=lose;PL.x=0;PL.z=8;PL.alive=true;PL.jh=0;PL.vy=0;PL.area=0;G.poison=0;G.hp=G.maxHp;G.hunger=Math.max(G.hunger,55);G.thirst=Math.max(G.thirst,60);G.stam=100;PL.inv=2.5;PL.push=[0,0];
+ const lose=Math.floor(G.xp*.2);G.xp-=lose;PL.x=0;PL.z=8;PL.alive=true;PL.jh=0;PL.vy=0;PL.area=0;G.poison=0;G.sick=0;G.hp=G.maxHp;G.hunger=Math.max(G.hunger,55);G.thirst=Math.max(G.thirst,60);G.stam=100;PL.inv=2.5;PL.push=[0,0];
  ents.forEach(e=>{if(e.alive&&(e.state==='chase'||e.state==='engage'||e.state==='dash')){e.state='idle';e.aggro=0}});
  document.getElementById('dead').classList.add('hide');save();
 }
@@ -5540,7 +5549,7 @@ function updatePlayer(dt){
  {const dd=Math.hypot(P.x-DEN.x,P.z-DEN.z);if(dd<DEN.r){G.hp=Math.min(G.maxHp,G.hp+G.maxHp*.05*dt);G.stam=Math.min(100,G.stam+20*dt);if(!P.inDen){P.inDen=true;if(G.hp<G.maxHp)toast('You rest in your den. Health is coming back.')}}else P.inDen=false}
  // eating
  const car=nearestCarcass();P.carc=car;
- if(car&&KEY.KeyE&&P.alive&&!P.drinking){P.eating=car;const need=1.6+Math.min(car.len,4)*.55;car.eaten=Math.min(1,car.eaten+dt/need);G.hunger=Math.min(100,G.hunger+car.sp.food/need*dt);G.hp=Math.min(G.maxHp,G.hp+car.sp.food*.12/need*dt);
+ if(car&&KEY.KeyE&&P.alive&&!P.drinking&&canEat(car)){P.eating=car;if(CARN.has(car.id))G.sick=Math.min(120,(G.sick||0)+dt*7);const need=1.6+Math.min(car.len,4)*.55;car.eaten=Math.min(1,car.eaten+dt/need);G.hunger=Math.min(100,G.hunger+car.sp.food/need*dt);G.hp=Math.min(G.maxHp,G.hp+car.sp.food*.12/need*dt);
   P.eatSnd=(P.eatSnd||0)-dt;if(P.eatSnd<=0){sfx('munch',P.x,P.y,P.z,1);P.eatSnd=.45}
   if(car.eaten>=1){car.remove();P.eating=null;car.sp.boss&&toast('Feast!')}
  }else P.eating=null;
@@ -5889,7 +5898,7 @@ function sysBuildBook(){const s=G.sys,L=$('bkList');L.innerHTML='';$('bkQ').clas
   const f=document.createElement('div');f.className='it';f.innerHTML='<small>Quests finished: '+s.qdone+' &middot; Kills: '+s.kills+' &middot; Marks placed: '+s.marksMade+' &middot; Tracks: '+s.tracks+'</small>';L.appendChild(f)}
  else{let n=0;for(const [id,nm,d,t] of SYSA){const dn=!!s.ach[id];if(dn)n++;const e=document.createElement('div');e.className='it'+(dn?' done':'');e.innerHTML='<b>'+(dn?'✓ ':'')+nm+'</b><small>'+d+'</small>';L.appendChild(e)}const h=document.createElement('div');h.className='it';h.innerHTML='<b>'+n+' / '+SYSA.length+' achievements</b>';L.insertBefore(h,L.firstChild)}}
 function sysTrack(){const el=$('qTrk');if(!el||!G.sys)return;const q=G.sys.q.find(x=>x.have<x.n);let h='';if(q)h+='<b>Quest:</b> '+q.txt+' ('+q.have+'/'+q.n+') <span style="opacity:.6">J</span>';
- if(G.injury>0)h+=(h?'<br>':'')+'<span class="bad">INJURED '+Math.ceil(G.injury)+'s</span> <span style="opacity:.7">rest in the den to heal</span>';if(G.stink>0)h+=(h?'<br>':'')+'<span class="bad">STINKY '+Math.ceil(G.stink)+'s</span>';if(SYS.inTerr)h+=(h?'<br>':'')+'<span class="good">IN YOUR TERRITORY</span>';
+ if(G.injury>0)h+=(h?'<br>':'')+'<span class="bad">INJURED '+Math.ceil(G.injury)+'s</span> <span style="opacity:.7">rest in the den to heal</span>';if(G.sick>0)h+=(h?'<br>':'')+'<span class="bad">SICK '+Math.ceil(G.sick)+'s</span> <span style="opacity:.7">rest in the den</span>';if(G.stink>0)h+=(h?'<br>':'')+'<span class="bad">STINKY '+Math.ceil(G.stink)+'s</span>';if(SYS.inTerr)h+=(h?'<br>':'')+'<span class="good">IN YOUR TERRITORY</span>';
  el.innerHTML=h;el.classList.toggle('hide',!h)}
 // ---------- scent trail ----------
 function sysGlowTex(){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,1,16,16,15);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(170,220,255,.7)');g.addColorStop(1,'rgba(120,180,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)}
@@ -5921,7 +5930,7 @@ function pupTick(dt){
  let n=0;for(const e of live)if(Math.hypot(e.x-DEN.x,e.z-DEN.z)<14)n++;
  n+=mt?1:0;if(n&&Math.hypot(PL.x-DEN.x,PL.z-DEN.z)<DEN.r+2&&G.hp<G.maxHp)G.hp=Math.min(G.maxHp,G.hp+G.maxHp*.02*n*dt);
 }
-function sysTick(dt){if(!G.started)return;pupTick(dt);if(!G.sys)sysNew();sysInitDom();
+function sysTick(dt){if(!G.started)return;if(G.sick>0){const dn=Math.hypot(PL.x-DEN.x,PL.z-DEN.z)<7;G.sick=Math.max(0,G.sick-dt*(dn?4:1));if(PL.alive&&G.hp>G.maxHp*.12)G.hp-=dt*.6;if(G.sick<=0)toast('You feel better.')}pupTick(dt);if(!G.sys)sysNew();sysInitDom();
  SYS.tk+=dt;if(SYS.markCd>0)SYS.markCd-=dt;sysScentTick(dt);
  // injuries
  if(SYS.hpPrev!==null&&PL.alive&&SYS.hpPrev-G.hp>G.maxHp*.2&&G.injury<=0){G.injury=75;toast('You are injured! You move slower. Rest in the den to heal.')}SYS.hpPrev=G.hp;
@@ -5933,7 +5942,7 @@ function sysTick(dt){if(!G.started)return;pupTick(dt);if(!G.sys)sysNew();sysInit
  for(const g of SYS.mk){const s=g.children[g.children.length-1];if(s&&s.isSprite)s.material.opacity=.55+.3*Math.sin(G.t*2.4)}
  chestTick(dt);
  if(SYS.tk>.5){SYS.tk=0;sysTrack();sysAch()}}
-function sysSpeedMul(){return(G.injury>0?.78:1)*(G.stink>0?.93:1)}
+function sysSpeedMul(){return(G.injury>0?.78:1)*(G.sick>0?.88:1)*(G.stink>0?.93:1)}
 
 // ===== chests.js: daily reward panel + treasure chests (one per spot, refill each real day) =====
 const CH={list:null,key:'duskchests',open:{},dom:0,near:null};
@@ -6107,7 +6116,7 @@ function updateHUD(){updateTarget();
  const b=G.bossFight;if(b&&b.alive&&!b.removed){$('boss').classList.remove('hide');$('bossName').textContent=b.sp.name+(b.enrage?'  (enraged)':'');$('bossF').style.width=(100*Math.max(0,b.hp)/b.maxHp)+'%'}else $('boss').classList.add('hide');
  // eat prompt
  const pr=$('prompt'),c=PL.carc;
- if(c&&PL.alive){pr.classList.remove('hide');pr.innerHTML='Hold <b style="padding:1px 7px;border:1px solid #fff6;border-radius:5px">E</b> to eat '+c.sp.name+'<div id="eatBar"><i style="width:'+(c.eaten*100)+'%"></i></div>'}else if(PL.alive&&PL.canDrink&&G.thirst<99){pr.classList.remove('hide');pr.innerHTML='Hold <b style="padding:1px 7px;border:1px solid #fff6;border-radius:5px">E</b> to drink'}else pr.classList.add('hide');
+ if(c&&PL.alive){pr.classList.remove('hide');pr.innerHTML=canEat(c)?'Hold <b style="padding:1px 7px;border:1px solid #fff6;border-radius:5px">E</b> to eat '+c.sp.name+(CARN.has(c.id)?' (it will make you sick)':'')+'<div id="eatBar"><i style="width:'+(c.eaten*100)+'%"></i></div>':c.sp.name+': wolves do not eat other hunters. Only when sick.'}else if(PL.alive&&PL.canDrink&&G.thirst<99){pr.classList.remove('hide');pr.innerHTML='Hold <b style="padding:1px 7px;border:1px solid #fff6;border-radius:5px">E</b> to drink'}else pr.classList.add('hide');
 }
 // ----- radar: animals around you, forward is up -----
 function drawRadar(){
@@ -6212,7 +6221,7 @@ let lastT=0,saveT=0,expT=0,radT=0,fpsAcc=0,fpsN=0,lowSince=0;
 function sunShadowFollow(){}
 function startGame(cont){
  initAudio();if(AC&&AC.state==='suspended')AC.resume();
- G.sys=null;G.level=1;G.xp=0;G.bosses={};G.hunger=100;G.thirst=100;G.pois={};G.inCave=false;G.unlocked=AREAS.map((q,i)=>i===0);G.explored.fill(0);fogInit();G.tod=.34;G.won=false;G.kills=0;G.discovered={};
+ G.sys=null;G.sick=0;G.level=1;G.xp=0;G.bosses={};G.hunger=100;G.thirst=100;G.pois={};G.inCave=false;G.unlocked=AREAS.map((q,i)=>i===0);G.explored.fill(0);fogInit();G.tod=.34;G.won=false;G.kills=0;G.discovered={};
  PL.x=0;PL.z=8;PL.alive=true;PL.jh=0;PL.vy=0;PL.area=0;G.poison=0;G.sp=0;G.packN=0;G.up={hp:0,dmg:0,spd:0};G.bossFight=null;G.howlT=0;PL.eating=null;PL.biteCd=PL.howlCd=0;PL.lastHurt=99;PL.push=[0,0];respawnQ.length=0;document.getElementById('dead').classList.add('hide');document.getElementById('win').classList.add('hide');
  const sv=cont?loadSave():null;if(sv)applySave(sv);else{const st=statsFor(1);G.maxHp=st.maxHp;G.hp=st.maxHp;applyLevel(false)}
  AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl);props_dirty=true;if(sv)rebuildFog();
