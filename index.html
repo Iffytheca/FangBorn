@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="6.1";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="6.2";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 6.1 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 6.2 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5078,6 +5078,7 @@ function collideProps(p,r){
   for(let q=0;q<c.length;q++){const id=c[q],nm=PIDX[PROP.m[id]],d=PD[nm];if(NOC.has(id))continue;if(d[0]!=='T'&&d[0]!=='R')continue;if(PROP.b[id]&&G.unlocked[PROP.b[id]])continue;
    const rad=d[1]*PROP.s[id]+r,dx=p.x-PROP.x[id],dz=p.z-PROP.z[id],d2=dx*dx+dz*dz;
    if(d2<rad*rad&&d2>1e-6){const dd=Math.sqrt(d2),k=(rad-dd)/dd;p.x+=dx*k;p.z+=dz*k;hit=true}}}
+ if(typeof VL!=='undefined'&&VL.h){for(const q of VL.h){const dx=p.x-q[0],dz=p.z-q[1];if(Math.abs(dx)>9||Math.abs(dz)>9)continue;const rad=4.3+r,d2=dx*dx+dz*dz;if(d2<rad*rad&&d2>1e-6){const dd=Math.sqrt(d2),k=(rad-dd)/dd;p.x+=dx*k;p.z+=dz*k;hit=true}}}
  return hit;
 }
 
@@ -6131,6 +6132,7 @@ const VL={g:null,tried:0};
 function vlBuild(){const T=A.animals.cottage;if(!T)return;const[vx,vz]=wayPoint(13);const g=new THREE.Group();VL.c=[vx,vz];
  const bb=new THREE.Box3().setFromObject(T.scene),sz=bb.getSize(new THREE.Vector3()),w=Math.max(sz.x,sz.z);
  const spots=[];for(let k=0;k<8;k++){const a=k/8*TAU+.2;{let bx=0,bz=0,bv=1e9;for(const r of[36,30,42,24,48]){const x=vx+Math.cos(a)*r,z=vz+Math.sin(a)*r;let mn=1e9,mx=-1e9;for(const[dx,dz]of[[0,0],[6,0],[-6,0],[0,6],[0,-6]]){const y=Hm(x+dx,z+dz);mn=Math.min(mn,y);mx=Math.max(mx,y)}if(mx-mn<bv){bv=mx-mn;bx=x;bz=z}}spots.push([bx,bz,a])}}
+ VL.h=spots.map(([x,z])=>[x,z]);
  for(const[x,z,a]of spots){const cl=skClone(T.scene),s=(k=>7.5/w)();cl.scale.setScalar(s);cl.position.y=-bb.min.y*s;const h=new THREE.Group();h.add(cl);
   let y=Hm(x,z);for(const[dx,dz]of[[5,0],[-5,0],[0,5],[0,-5],[4,4],[-4,-4],[4,-4],[-4,4]])y=Math.min(y,Hm(x+dx,z+dz));
   h.position.set(x,y-.35,z);h.rotation.y=-a+Math.PI/2;cl.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.add(h)}
