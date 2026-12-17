@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="6.0";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="6.1";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 6.0 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 6.1 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4528,6 +4528,11 @@ function mkWater(x,z,R,o){o=o||{};const y=o.y!==undefined?o.y:Hraw(x,z)-.35;cons
  mkWater(Math.cos(2.3)*505,Math.sin(2.3)*505,44,{kind:'swamp',dp:.42,name:'Murkwater Swamp'});
  const LN=[[],['Sunny Pond','Buttercup Lake'],['Shadow Pool','Raven Lake'],['Heartstone Lake','Sunrise Pond'],['Antler Mere','Elk Pond'],['Golden Spring','Dry Reed Pond'],['Redrock Tarn','Canyon Pool'],['Frozen Lake','Glacier Pool'],['Sky Mirror',''],['Elder Pool','Mossback Lake'],['Legend Pool','Gilded Lake'],['Mist Mere','Heron Pool'],['Cinder Tarn','Ash Pool'],['Cliff Mere','Sky Pond'],['Storm Mere','Gull Pool'],['Deepwood Mere','Lantern Pool']];
  for(let a=1;a<NA;a++){place(a,a===A_PEAK?26:32,{name:LN[a][0]});place(a,24,{name:LN[a][1]})}
+ // Mega Forest water: bog swamps, waterfall plunge pools, dell and hollow ponds
+ {const mw=(sec,fr,r,R,o)=>{const an=(sec+fr)/10*TAU;mkWater(Math.cos(an)*r,Math.sin(an)*r,R,o)};
+  mw(3,.25,3090,52,{kind:'swamp',dp:.42,name:'Rootmire'});mw(3,.6,3230,60,{kind:'swamp',dp:.42,name:'Black Bog'});mw(3,.45,3360,46,{kind:'swamp',dp:.42,name:'Mirewater'});
+  mw(6,.2,3080,34,{name:'Plunge Pool'});mw(6,.5,3220,40,{name:'Falls Basin'});mw(6,.75,3350,32,{name:'Mist Pool'});for(let k=0;k<5;k++)mw(6,.35+k*.03,3120+k*45,16,{kind:'river',name:'Falls Stream'});
+  mw(4,.3,3150,26,{name:'Lantern Pond'});mw(4,.7,3300,28,{name:'Glow Mere'});mw(1,.4,3170,24,{name:'Spore Pond'});mw(2,.5,3200,28,{name:'Fern Spring'})}
  for(let k=0;k<12;k++)place(11,34,{kind:'swamp',dp:.42,name:'Mist Bog'});
  // rivers: chains of overlapping basins that run downhill into a lake
  const river=(area,a0,len,name)=>{
