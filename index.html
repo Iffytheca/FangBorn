@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="4.9";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="5.0";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 4.9 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 5.0 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4929,7 +4929,7 @@ function scatter(area,count,names,wts){
  const a=AREAS[area],tot=wts.reduce((p,c)=>p+c,0);let n=0,guard=0;
  while(n<count&&guard++<count*12){
   const ang=Math.random()*TAU,rr=Math.sqrt(lerp(a.r0*a.r0,a.r1*a.r1,Math.random()));const x=Math.cos(ang)*rr,z=Math.sin(ang)*rr;
-  if(areaOf(x,z)!==area)continue;if(Math.hypot(x,z)<14)continue;if(lakeAt(x,z,1.12))continue;
+  if(areaOf(x,z)!==area)continue;if(Math.hypot(x,z)<14)continue;if(area===13){const v=wayPoint(13);if(Math.hypot(x-v[0],z-v[1])<95)continue}if(lakeAt(x,z,1.12))continue;
   const nh=Hn(x,z);if(nh[1]<.78&&Math.random()<.85)continue; // few things on cliffs
   let u=Math.random()*tot,k=0;while(u>wts[k]){u-=wts[k];k++}
   const nm=names[k],d=PD[nm];addProp(nm,x,z,rand(d[2],d[3])*(d[0]==='T'?.88:1));n++;}
@@ -5109,12 +5109,12 @@ const SP={
  skunk:{name:'Skunk',model:'skunk',len:.55,col:[1,1,1],noFur:1,legRig:1,hp:30,xp:26,food:32,walk:1.3,run:6,beh:'defend',det:8,dmg:6,type:'defend',spray:1},
  beaver:{name:'Beaver',model:'beaver',len:.85,col:[1,1,1],noFur:1,legRig:1,hp:45,xp:32,food:55,walk:1.2,run:5.5,beh:'flee',det:12,exh:7,type:'prey'},
  frog:{name:'Tree frog',model:'frog',len:.16,col:[1,1,1],noFur:1,hop:1,hp:3,xp:3,food:4,walk:1,run:5,beh:'flee',det:7,exh:5,type:'prey'},
- lynx:{name:'Lynx',model:'lynx',len:1.1,col:[.95,.9,1.6],cat:1,tall:1.12,noFur:1,legRig:1,hp:110,xp:90,food:90,walk:2,run:12,beh:'hostile',det:14,dmg:20,type:'hostile'},
+ lynx:{name:'Lynx',model:'lynx',len:1.1,col:[1.0,.88,1.25],cat:1,tall:1.12,noFur:1,legRig:1,hp:110,xp:90,food:90,walk:2,run:12,beh:'hostile',det:14,dmg:20,type:'hostile'},
  sheep:{name:'Sheep',model:'sheep',len:1.1,hp:40,xp:34,food:70,walk:1.4,run:9,beh:'flee',det:16,exh:8,type:'prey'},
- farmcow:{name:'Farm Cow',model:'bull',len:2.5,col:[2.6,2.4,2.3],hp:130,xp:70,food:170,walk:1.3,run:7,beh:'flee',det:14,exh:8,type:'prey'},
+ farmcow:{name:'Farm Cow',model:'bull',len:2.5,col:[.5,.38,.27],plain:1,hp:130,xp:70,food:170,walk:1.3,run:7,beh:'flee',det:14,exh:8,type:'prey'},
  farmpig:{name:'Farm Pig',model:'pig',len:1.25,col:[1.3,.95,.9],hp:70,xp:50,food:110,walk:1.4,run:8,beh:'flee',det:14,exh:8,type:'prey'},
  horse:{name:'Horse',model:'horse',len:2.1,hp:150,xp:110,food:190,walk:2.2,run:13,beh:'defend',det:12,dmg:20,type:'defend'},
- dog:{name:'Farm Dog',model:'wolf',len:1.05,col:[1.35,1.0,.62],hp:48,xp:70,food:60,walk:2.4,run:11,beh:'hostile',det:24,dmg:9,type:'hostile',flee:.2},
+ dog:{name:'Farm Dog',model:'wolf',len:1.5,col:[1.35,1.0,.62],hp:48,xp:70,food:60,walk:2.4,run:11,beh:'hostile',det:24,dmg:9,type:'hostile',flee:.2},
  farmer:{name:'Farmer',model:'farmer',len:1.45,noFur:1,hp:95,xp:130,food:80,walk:1.8,run:6,beh:'hostile',det:20,dmg:13,type:'hostile',flee:.15},
  villager:{name:'Villager',model:'farmer',len:1.4,col:[.55,.75,1.5],noFur:1,hp:65,xp:90,food:70,walk:1.8,run:6.2,beh:'hostile',det:18,dmg:9,type:'hostile',flee:.3},
  boss_titan:{name:'Titan Bison',model:'bull',len:9.5,col:[2.3,1.6,1.25],scar:1,boss:1,hp:8800,xp:4200,food:900,walk:2.4,run:12,dash:20,beh:'boss',det:70,dmg:170,type:'boss',stomp:1},
@@ -5175,12 +5175,12 @@ function addCatBits(cl,sp){
  let body=null;cl.traverse(o=>{if(o.isMesh&&(!body||o.geometry.attributes.position.count>body.geometry.attributes.position.count))body=o});if(!body)return;
  const g=body.geometry;g.computeBoundingBox();const bb=g.boundingBox,L=bb.max.z-bb.min.z,H=bb.max.y-bb.min.y,pos=g.attributes.position;
  let hy=-1e9,hx0=1e9,hx1=-1e9,hz=-1e9,hyl=1e9;for(let i=0;i<pos.count;i++){if(pos.getZ(i)>bb.max.z-L*.12){hy=Math.max(hy,pos.getY(i));hyl=Math.min(hyl,pos.getY(i));hx0=Math.min(hx0,pos.getX(i));hx1=Math.max(hx1,pos.getX(i))}hz=Math.max(hz,pos.getZ(i))}
- const hw=(hx1-hx0)/2,cx=(hx0+hx1)/2,hh=hy-hyl,blk=new THREE.MeshStandardMaterial({color:0x060606,roughness:.4}),eyeM=new THREE.MeshStandardMaterial({color:0xd8c24a,roughness:.2,emissive:0x2a2200}),pup=blk;
+ const hw=(hx1-hx0)/2,cx=(hx0+hx1)/2,hh=hy-hyl,blk=new THREE.MeshStandardMaterial({color:0x060606,roughness:.4}),eyeM=new THREE.MeshStandardMaterial({color:0x9a7a22,roughness:.3}),pup=blk;
  const add=m=>{m.castShadow=false;cl.add(m)};
- const nose=new THREE.Mesh(new THREE.SphereGeometry(H*.035,10,8),new THREE.MeshStandardMaterial({color:0x4a2a2e,roughness:.4}));nose.position.set(cx,hy-hh*.55,hz-L*.012);nose.scale.set(1.3,.9,1);add(nose);
- for(const sx of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(H*.03,10,8),eyeM);e.position.set(cx+sx*hw*.62,hy-hh*.42,hz-L*.115);add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(H*.016,8,6),pup);p.scale.set(.6,1,.6);p.position.set(e.position.x+sx*H*.004,e.position.y,e.position.z+H*.018);add(p);
-  const ear=new THREE.Mesh(new THREE.ConeGeometry(H*.055,H*.14,6),blk);ear.position.set(cx+sx*hw*.62,hy+H*.01,hz-L*.14);ear.rotation.z=-sx*.18;add(ear)}
- const t=new THREE.Group();t.position.set(cx,bb.min.y+H*.56,bb.min.z+L*.045);const st=new THREE.Mesh(new THREE.CylinderGeometry(H*.035,H*.045,L*.12,8),new THREE.MeshStandardMaterial({color:new THREE.Color(.42,.28,.22),roughness:.9}));st.rotation.x=Math.PI/2-.2;st.position.set(0,-L*.012,-L*.045);t.add(st);
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(H*.02,10,8),new THREE.MeshStandardMaterial({color:0x2a1416,roughness:.4}));nose.position.set(cx,hy-hh*.74,hz-L*.012);nose.scale.set(1.3,.9,1);add(nose);
+ for(const sx of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(H*.018,10,8),eyeM);e.position.set(cx+sx*hw*.7,hy-hh*.5,hz-L*.085);add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(H*.011,8,6),pup);p.scale.set(.6,1,.6);p.position.set(e.position.x+sx*H*.006,e.position.y,e.position.z+H*.009);add(p);
+  const ear=new THREE.Mesh(new THREE.ConeGeometry(H*.032,H*.085,6),blk);ear.position.set(cx+sx*hw*.6,hy+H*.015,hz-L*.15);ear.rotation.z=-sx*.18;add(ear)}
+ const t=new THREE.Group();t.position.set(cx,bb.min.y+H*.64,bb.min.z+L*.14);const st=new THREE.Mesh(new THREE.CylinderGeometry(H*.04,H*.055,L*.13,8),new THREE.MeshStandardMaterial({color:new THREE.Color(.42,.28,.22),roughness:.9}));st.rotation.x=Math.PI/2-.45;st.position.set(0,-L*.012,-L*.045);t.add(st);
  const tip=new THREE.Mesh(new THREE.SphereGeometry(H*.04,8,6),blk);tip.position.set(0,-L*.03,-L*.1);t.add(tip);add(t)}
 function buildModel(id,size){
  const sp=SP[id],T=A.animals[sp.model],cl=skClone(T.scene),obj=new THREE.Group();obj.rotation.order='YXZ';
@@ -5238,7 +5238,7 @@ class Ent{
   if(this.hp<=0)this.die();
  }
  die(){
-  this.alive=false;this.state='dead';this.dead=0;this.speed=0;G.kills++;if(typeof onKill==='function')onKill(this);
+  this.alive=false;this.state='dead';this.dead=0;this.speed=0;{const dx=this.x-PL.x,dz=this.z-PL.z,dl=Math.hypot(dx,dz)||1,big=this.len>3.2||this.sp.boss,mag=big?1.2:clamp(8/(.7+this.len*.7),2,8);this.rg={vx:dx/dl*mag,vz:dz/dl*mag,vy:big?1.2:2.8+mag*.35,h:0,sx:rand(-7,7)*(big?.15:1),sz:rand(-7,7)*(big?.15:1),tp:0,tr:0,rest:false}}G.kills++;if(typeof onKill==='function')onKill(this);
   addXP(this.sp.xp*(this.sp.boss?1:lvlScale(this.sp)));
   if(this.sp.boss)bossDown(this);
   if(this.obj){if(this.acts.death){this.play('death',.1,1);this.acts.death.timeScale=1}}
@@ -5346,11 +5346,15 @@ class Ent{
   if(!this.obj)return;
   if(!this.acts.death){const f=Math.min(1,this.dead/.45);this.roll=f*Math.PI*.5;this.cl.position.y=-A.animals[this.sp.model].bmin*this.ms*(1-f)+(this.sp.model==='snake'?.05:.2)*f*this.len}
   const sh=this.eaten>0?1-this.eaten*.75:1,fade=this.dead>(this.sp.boss?110:40)?Math.max(0,1-(this.dead-(this.sp.boss?110:40))/12):1;
-  this.obj.scale.setScalar(Math.min(sh,fade)||.001);this.place(dt);
+  this.obj.scale.setScalar(Math.min(sh,fade)||.001);this.ragdoll(dt);this.place(dt);{const g=this.rg;if(g){this.obj.rotation.x+=g.tp;this.obj.rotation.z+=g.tr;this.obj.position.y+=g.h}}
   if(this.dead>(this.sp.boss?122:52))this.remove();
  }
+ ragdoll(dt){const g=this.rg;if(!g)return;if(!g.rest){dt=Math.min(dt,.05);this.x+=g.vx*dt;this.z+=g.vz*dt;g.h+=g.vy*dt;g.vy-=15*dt;g.tp+=g.sx*dt;g.tr+=g.sz*dt;
+  if(waterDepth(this.x,this.z)>.4||Math.hypot(this.x,this.z)>WORLDR-45){g.vx=g.vz=0}
+  if(g.h<=0){g.h=0;if(g.vy<-2.2){g.vy=-g.vy*.38;g.vx*=.55;g.vz*=.55;g.sx*=.5;g.sz*=.5;emit(this.x,this.y+.1,this.z,5,1.6,[.7,.65,.5],.7)}else{g.rest=true}}}
+  else{const k=Math.min(1,dt*6);g.tp+=(0-g.tp)*k;g.tr+=(0-g.tr)*k;g.vx*=.9;g.vz*=.9;this.x+=g.vx*dt;this.z+=g.vz*dt}}
  remove(){this.removed=true;this.deactivate();const i=ents.indexOf(this);if(i>=0)ents.splice(i,1);if(!this.sp.boss&&!this.noRespawn)respawnQ.push({id:this.id,area:this.area,t:G.t+rand(70,140),grp:this.grp})}
- wanderIdle(dt){this.tmr-=dt;if(this.tmr<=0){if(this.state==='idle'&&Math.random()<.55){this.state='wander';this.tgt=this.hdg+rand(-1.6,1.6);this.tmr=rand(2,6)}else{this.state='idle';this.tmr=rand(2,7)}}}
+ wanderIdle(dt){this.tmr-=dt;if(this.tmr<=0){if(this.state==='idle'&&Math.random()<.55){this.state='wander';this.tgt=this.hdg+rand(-1.6,1.6);this.tmr=rand(2,6);if(this.leash&&Math.hypot(this.x-this.home.x,this.z-this.home.z)>this.leash*.7){this.tgt=Math.atan2(this.home.z-this.z,this.home.x-this.x)+rand(-.4,.4)}}else{this.state='idle';this.tmr=rand(2,7)}}}
  moveFwd(v,dt){const nx=this.x+Math.sin(this.hdg)*v*dt,nz=this.z+Math.cos(this.hdg)*v*dt;if(areaOf(nx,nz)===this.area&&Hn(nx,nz)[1]>.55&&waterDepth(nx,nz)<.15){this.x=nx;this.z=nz;this.speed=v}else{this.dashT=0}}
  go(ang,spd,dt,turn){
   const dd=angDiff(this.hdg,ang);this.hdg+=clamp(dd,-turn*dt,turn*dt);
@@ -5425,7 +5429,8 @@ function populate(){
    if(pack){const g=1+((Math.random()*1e6)|0),k=2+((Math.random()*2)|0);for(let j=0;j<k;j++){const e=spawnEnt(id,x+rand(-4,4),z+rand(-4,4));e.grp=g}i+=k-1}
    else spawnEnt(id,x,z)}}));
  {const a=Math.atan2(BOSSPOS[4][1],BOSSPOS[4][0])+.55,[cx,cz]=flatSpot(a,RB[4]+11);if(!G.pois.cheater){const e=spawnEnt('cheaterdeer',cx,cz);e.noRespawn=true}}
- {const[vx,vz]=wayPoint(13);const vl=[['sheep',22],['farmcow',10],['farmpig',10],['horse',8],['dog',8],['farmer',9],['villager',10]];for(const[id,n]of vl)for(let i=0;i<n;i++){const a=Math.random()*TAU,r=8+Math.sqrt(Math.random())*(id==='sheep'?55:40);const e=spawnEnt(id,vx+Math.cos(a)*r,vz+Math.sin(a)*r);e.home=[vx,vz]}}
+ {const[vx,vz]=wayPoint(13);const Z={sheep:[60,15,22,14],farmcow:[-62,24,20,6],farmpig:[8,-66,14,6],horse:[52,-50,18,5],dog:[0,0,45,4],farmer:[0,0,45,5],villager:[0,0,45,6]};
+  for(const id in Z){const[ox,oz,lr,n]=Z[id];for(let i=0;i<n;i++){const a=Math.random()*TAU,r=Math.sqrt(Math.random())*(id==='dog'||id==='farmer'||id==='villager'?30:lr*.8)+(id==='dog'||id==='farmer'||id==='villager'?8:0);const x=vx+ox+Math.cos(a)*r,z=vz+oz+Math.sin(a)*r;const e=spawnEnt(id,x,z);e.home={x:vx+ox,z:vz+oz};e.leash=lr}}}
  AREAS.forEach((ar,a)=>{const id=ar.boss;if(G.bosses[id])return;const x=BOSSPOS[a][0],z=BOSSPOS[a][1];const e=spawnEnt(id,x,z);e.state='idle'});
 }
 // a handful of small animals near the den so the first minute has something to hunt
@@ -5580,12 +5585,14 @@ function updatePlayer(dt){
  let sp=(P.sprint?8.4:P.sneak?1.7:3.6)*STATS.speed*(.88+.12*P.size)*sysSpeedMul();if(eating||P.biteT>.12||P.drinking)sp*=.15;
  if(swimming)sp*=.5;else if(wd>.05)sp*=lerp(1,.78,P.wade);
  const nrm=Hn(P.x,P.z);sp*=clamp((nrm[1]-.4)/.4,.3,1);
+ const ox0=P.x,oz0=P.z,on0=nrm[1];
  const tvx=wx*sp,tvz=wz*sp,k=Math.min(1,dt*(mag>0?7:9)*(P.jh>.05?.4:1));P.vx+=(tvx-P.vx)*k;P.vz+=(tvz-P.vz)*k;
  P.vx+=P.push[0]*dt*4;P.vz+=P.push[1]*dt*4;P.push[0]*=1-Math.min(1,dt*5);P.push[1]*=1-Math.min(1,dt*5);
  P.x+=P.vx*dt;P.z+=P.vz*dt;P.speed=Math.hypot(P.vx,P.vz);
  if(mag>0&&!eating)P.hdg+=clamp(angDiff(P.hdg,Math.atan2(wx,wz)),-10*dt,10*dt);
  // bite lunge
  if(P.biteT>0){const f=Math.sin(clamp(1-P.biteT/.32,0,1)*Math.PI);P.x+=Math.sin(P.hdg)*f*5*dt*(P.sprint?1.4:1);P.z+=Math.cos(P.hdg)*f*5*dt*(P.sprint?1.4:1)}
+ {const nn=Hn(P.x,P.z)[1];if(nn<.6&&nn<=on0){P.x=ox0;P.z=oz0;P.vx*=.2;P.vz*=.2;P.push[0]=P.push[1]=0}}
  // each land is walled off by a magic barrier: travel between lands is by teleport (T)
  if(P.area===undefined)P.area=areaOf(P.x,P.z);
  {const A=AREAS[P.area],lo=P.area?A.r0+3:-1,hi=A.r1-3;let rr=wr(P.x,P.z),n=0;
@@ -6065,11 +6072,10 @@ function chRoyalGift(){chInit();const c={id:'gift',x:PL.x+Math.sin(PL.hdg)*4,z:P
 const VL={g:null,tried:0};
 function vlBuild(){const T=A.animals.cottage;if(!T)return;const[vx,vz]=wayPoint(13);const g=new THREE.Group();VL.c=[vx,vz];
  const bb=new THREE.Box3().setFromObject(T.scene),sz=bb.getSize(new THREE.Vector3()),w=Math.max(sz.x,sz.z);
- const spots=[];for(let k=0;k<8;k++){const a=k/8*TAU+.3,r=k%2?30:22;spots.push([vx+Math.cos(a)*r,vz+Math.sin(a)*r,a])}
- spots.push([vx+Math.cos(1.1)*52,vz+Math.sin(1.1)*52,1.1],[vx+Math.cos(4.2)*50,vz+Math.sin(4.2)*50,4.2]);
+ const spots=[];for(let k=0;k<8;k++){const a=k/8*TAU+.2;{let bx=0,bz=0,bv=1e9;for(const r of[36,30,42,24,48]){const x=vx+Math.cos(a)*r,z=vz+Math.sin(a)*r;let mn=1e9,mx=-1e9;for(const[dx,dz]of[[0,0],[6,0],[-6,0],[0,6],[0,-6]]){const y=Hm(x+dx,z+dz);mn=Math.min(mn,y);mx=Math.max(mx,y)}if(mx-mn<bv){bv=mx-mn;bx=x;bz=z}}spots.push([bx,bz,a])}}
  for(const[x,z,a]of spots){const cl=skClone(T.scene),s=(k=>7.5/w)();cl.scale.setScalar(s);cl.position.y=-bb.min.y*s;const h=new THREE.Group();h.add(cl);
-  let y=Hm(x,z);for(const[dx,dz]of[[4,0],[-4,0],[0,4],[0,-4]])y=Math.min(y,Hm(x+dx,z+dz));
-  h.position.set(x,y-.15,z);h.rotation.y=-a+Math.PI/2;cl.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.add(h)}
+  let y=Hm(x,z);for(const[dx,dz]of[[5,0],[-5,0],[0,5],[0,-5],[4,4],[-4,-4],[4,-4],[-4,4]])y=Math.min(y,Hm(x+dx,z+dz));
+  h.position.set(x,y-.35,z);h.rotation.y=-a+Math.PI/2;cl.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.add(h)}
  scene.add(g);VL.g=g}
 function vlTick(dt){if(!VL.g){VL.tried-=dt;if(VL.tried<=0){VL.tried=2;if(A&&A.animals&&A.animals.cottage)vlBuild()}return}
  const d=Math.hypot(PL.x-VL.c[0],PL.z-VL.c[1]);VL.g.visible=d<900}
