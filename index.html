@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="3.7";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="3.8";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.7 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.8 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5127,10 +5127,9 @@ function buildModel(id,size){
  const sp=SP[id],T=A.animals[sp.model],cl=skClone(T.scene),obj=new THREE.Group();obj.rotation.order='YXZ';
  let legU=null;if(sp.bearRig||sp.legRig){let bp=null;cl.traverse(o=>{if(o.userData&&o.userData.bearPts)bp=o.userData.bearPts});if(bp&&bp.feet.length){const F=bp.feet,cx=F.reduce((a,f)=>a+f.x,0)/F.length,cz=F.reduce((a,f)=>a+f.z,0)/F.length,lz=F.reduce((a,f)=>a+Math.abs(f.z-cz),0)/F.length;legU={vec:new THREE.Vector4(cx,cz,F[0].y+bp.H*.42,F[0].y),lz,phase:{value:0},amp:{value:0},hip:F[0].y+bp.H*.42,cx,cz}}}
  const s=sp.len/T.blen*size;if(sp.tall)cl.scale.set(s*.92,s*sp.tall,s*1.12);else cl.scale.setScalar(s);cl.position.y=-T.bmin*s*(sp.tall||1);obj.add(cl);
- if(sp.scar){const bb=new THREE.Box3().setFromObject(T.scene),L=bb.max.z-bb.min.z,H=bb.max.y-bb.min.y,W=bb.max.x-bb.min.x,V=(x,y,z)=>new THREE.Vector3(x,y,z),hm=new THREE.MeshStandardMaterial({color:0xd9cfb4,roughness:.55}),sm=new THREE.MeshStandardMaterial({color:0x8a6a5c,roughness:.9});
-  for(const sx of[-1,1]){const b0=V(sx*W*.11,bb.min.y+H*.80,bb.max.z-L*.1),cv=new THREE.CatmullRomCurve3([b0,b0.clone().add(V(sx*W*.10,.03*H,.0)),b0.clone().add(V(sx*W*.24,.06*H,.03*L)),b0.clone().add(V(sx*W*.34,.17*H,.10*L)),b0.clone().add(V(sx*W*.28,.30*H,.20*L))]);
-   for(let i=0;i<4;i++){const pts=cv.getPoints(24).slice(i*6,i*6+7),sc=new THREE.CatmullRomCurve3(pts);const m=new THREE.Mesh(new THREE.TubeGeometry(sc,8,W*.062*(1-i*.22),8,false),hm);m.castShadow=true;cl.add(m)}
-   for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(W*.012,H*.025,L*(.07+.03*(k%2))),sm);m.position.set(sx*W*.40,bb.min.y+H*(.55+.07*k),bb.min.z+L*(.34+.07*((k*3)%4)));m.rotation.set(.3*k-.4,0,sx*.35);cl.add(m)}}
+ if(sp.scar){const bb=new THREE.Box3().setFromObject(T.scene),L=bb.max.z-bb.min.z,H=bb.max.y-bb.min.y,W=bb.max.x-bb.min.x,V=(x,y,z)=>new THREE.Vector3(x,y,z),hm=new THREE.MeshStandardMaterial({color:0xd9cfb4,roughness:.55}),sm=new THREE.MeshStandardMaterial({color:0x5a0505,roughness:.9});
+  for(const sx of[-1,1]){
+   for(let k=0;k<6;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(W*.012,H*.014,L*(.10+.04*(k%2))),sm);m.position.set(sx*W*.40,bb.min.y+H*(.55+.07*k),bb.min.z+L*(.34+.07*((k*3)%4)));m.rotation.set(.3*k-.4,0,sx*.35);cl.add(m)}}
  }
  const tint=sp.col!=null?(Array.isArray(sp.col)?new THREE.Color(sp.col[0],sp.col[1],sp.col[2]):new THREE.Color(sp.col)):null,mats=[];
  if(sp.map&&!FURTEX)FURTEX=furTexture(31);
