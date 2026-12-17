@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-#pause{max-height:92vh;overflow-y:auto}#regBox{overflow-y:auto}</style><script>(function(){var B="7.2";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+#pause{max-height:92vh;overflow-y:auto}#regBox{overflow-y:auto}</style><script>(function(){var B="7.3";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 7.2 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 7.3 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4460,7 +4460,7 @@ function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf
 function fbm(x,y,o){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=vn(x*f,y*f)*a;n+=a;a*=.5;f*=2.03}return s/n}
 
 // ----- the nine lands (rings around the den; each is walled off, wolves travel by teleport) -----
-const REGNAMES=['Timberfall','Yellowstone','Central Asia','Amazon Rainforest','African Savanna','Siberian Taiga','Himalayas','Scandinavian Fjords','Australian Outback','Japanese Mountains'],REGAVAIL=[1,1,0,0,0,0,0,0,0,0];
+const REGNAMES=['Timberfall','Yellowstone','Central Asia','Amazon Rainforest','African Savanna','Siberian Taiga','Himalayas','Scandinavian Fjords','Australian Outback','Japanese Mountains'],REGAVAIL=[1,1,1,0,0,0,0,0,0,0],REGLVL=[1,40,42,44,46,48,50,52,54,56];
 const REGION=(()=>{try{const q=new URLSearchParams(location.search).get('region');if(q){localStorage.setItem('fangreg',q);return +q||1}return +localStorage.getItem('fangreg')||1}catch(e){return 1}})();
 // ----- regions: each region is its own world (own lands, animals, bosses); region 1 is Timberfall -----
 const REGS={2:{
@@ -4483,6 +4483,26 @@ const REGS={2:{
   [['bighorn',50],['goat',50],['packrat',30],['coyote',16],['bear',10],['oldbear',6],['owl',12],['crow',20],['elk',14],['lynx',8],['rival',14],['mouse',30]],
   [['moose',30],['elk',55],['packrat',30],['ysbison',10],['goat',14],['bighorn',16],['bear',14],['oldbear',8],['lynx',10],['marten',12],['rival',24],['owl',14],['deer',40],['beaver',14],['squirrel',60],['wildcat',8],['lonewolf',3],['mouse',40],['crow',20],['fawn',20]]]
 }};
+REGS[3]={
+ RB:[0,260,520,780,1040,1300],TSZ:3000,TN:430,cliff:1,peak:2,frost:5,
+ AREAS:[{name:'Kazakh Steppe',lvl:41,col:[.52,.50,.22],fog:[.80,.82,.66],boss:'boss_ca0'},{name:'Altai Foothills',lvl:43,col:[.28,.40,.15],fog:[.66,.76,.68],boss:'boss_ca1'},{name:'Tian Shan Peaks',lvl:45,col:[.82,.86,.94],fog:[.80,.86,.92],boss:'boss_ca2'},{name:'Gobi Desert',lvl:47,col:[.72,.58,.34],fog:[.88,.78,.60],boss:'boss_ca3'},{name:'Silk Road Oasis',lvl:49,col:[.24,.40,.15],fog:[.70,.80,.70],boss:'boss_ca4'}],
+ AMP:[4,12,28,8,5],DET:[1,1.3,1.6,1,.9],DRYA:[.7,.3,0,1,.2],
+ BP:[[.8,130],[3.9,390],[2.2,650],[5.4,910],[1.3,1170]],WAYA:[0,.9,4.1,2.4,5.6],
+ LN:[[],['Aral Pond','Steppe Mere'],['Altai Lake','Glacier Tarn'],['Salt Pool','Heaven Lake'],['Oasis Pool','Silk Pond']],
+ lake:[[-120,95,50,{name:'Lake Balkhash'}]],
+ barn:['Rock_4','Rock_6','Rock_2','CommonTree_Dead_1'],
+ LEAF:[[[.55,.5,.2],[.6,.55,.25],[.45,.4,.15]],[[.4,.5,.15],[.5,.45,.12],[.35,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]],[[.7,.55,.3],[.6,.5,.25],[.5,.4,.2]],[[.3,.5,.15],[.45,.55,.2],[.6,.5,.15]]],
+ scat:[[[['GrassTuft','Wheat','Grass_Short','Flowers','Plant_1'],[10,5,3,2,1],.15],[['Rock_2','Rock_5'],[1,1],.0003],[['Bush_2'],[1],.0002]],
+  [[['PineTree_1','PineTree_2','BirchTree_1','BirchTree_3'],[3,3,2,2],.0009],[['Rock_Moss_1','Rock_2','Rock_5'],[1,1,1],.0005],[['GrassTuft','Plant_1','Flowers'],[6,2,2],.08]],
+  [[['PineTree_Snow_1','PineTree_Snow_2','PineTree_Snow_4','BirchTree_Snow_1'],[4,4,3,1],.0012],[['Rock_Snow_1','Rock_Snow_3','Rock_Snow_5'],[1,1,1],.0009],[['Bush_Snow_1'],[1],.0003]],
+  [[['Rock_4','Rock_6','Rock_7','Rock_1'],[3,3,3,1],.0012],[['CommonTree_Dead_1','CommonTree_Dead_3'],[1,1],.0002],[['Grass_Short'],[1],.012]],
+  [[['Willow_1','Willow_3','BirchTree_1','CommonTree_1'],[2,2,2,1],.0008],[['Flowers','Plant_1','Plant_3','GrassTuft','Wheat'],[3,2,2,6,2],.12],[['Bush_1','BushBerries_1'],[1,1],.0006]]],
+ POP:[[['wildhorse',60],['saiga',90],['kulan',40],['marmot',70],['rival',30],['fox',24],['hare',90],['argali',10],['mouse',60],['crow',30],['coyote',8],['snake',16],['lonewolf',3],['goat',8],['rabbit',50]],
+  [['wildhorse',30],['argali',40],['goat',50],['marmot',60],['rival',30],['snowleopard',10],['bear',10],['oldbear',4],['fox',20],['hare',60],['crow',24],['mouse',40],['owl',10],['lynx',8],['saiga',20]],
+  [['argali',50],['goat',70],['snowleopard',24],['marmot',40],['ibex',60],['rival',20],['snowfox',20],['snowhare',60],['bear',6],['crow',20],['owl',8]],
+  [['kulan',50],['saiga',50],['snake',40],['marmot',30],['bear',14],['rival',30],['fox',30],['hare',60],['crow',24],['mouse',60],['snowleopard',8],['goat',20]],
+  [['saiga',40],['kulan',30],['wildhorse',30],['sheep',60],['goat',30],['marmot',40],['fox',24],['rival',16],['hare',50],['crow',30],['owl',10],['mouse',50],['frog',60],['lonewolf',3],['rabbit',60]]]
+};
 const REG=REGS[REGION]||null;
 const RB=REG?REG.RB:[0,220,410,600,790,980,1170,1360,1550,1740,1930,2120,2310,2500,2690,2880,3500];
 const WORLDR=REG?REG.RB[REG.RB.length-1]:3500;
@@ -5194,6 +5214,17 @@ const SP={
  boss_ys4:{name:'Absaroka Great Bear',model:'bear',bearRig:1,len:8,col:[.03,.025,.02],boss:1,hp:9000,xp:8000,food:600,walk:2.3,run:11.5,dash:19,beh:'boss',det:60,dmg:120,type:'boss',stomp:1,bear:1},
  ysbison:{name:'Plains Bison',model:'ysbison',len:3.3,col:[1,1,1],noFur:1,legRig:1,hp:300,xp:150,food:260,walk:1.8,run:10,beh:'defend',det:12,dmg:28,type:'defend'},
  packrat:{name:'Packrat',model:'packrat',len:.3,col:[1,1,1],noFur:1,legRig:1,hp:6,xp:8,food:12,walk:1.2,run:6,beh:'flee',det:10,exh:5,type:'prey'},
+ wildhorse:{name:'Wild Horse',model:'horse',len:2.0,col:[1.35,1.05,.75],hp:150,xp:110,food:190,walk:2.2,run:13,beh:'flee',det:26,exh:9,type:'prey'},
+ kulan:{name:'Kulan',model:'horse',len:1.8,col:[1.5,1.25,.9],hp:110,xp:90,food:150,walk:2.2,run:14,beh:'flee',det:28,exh:9,type:'prey'},
+ saiga:{name:'Saiga Antelope',model:'deer',len:1.3,col:[1.3,1.1,.8],hp:55,xp:40,food:70,walk:2.2,run:14,beh:'flee',det:30,exh:9,type:'prey'},
+ marmot:{name:'Marmot',model:'packrat',len:.5,col:[1.5,1.2,.8],hp:14,xp:14,food:22,walk:1.2,run:6,beh:'flee',det:12,exh:5,type:'prey'},
+ argali:{name:'Argali',model:'bighorn',len:2.0,col:[1.1,1,.95],hp:160,xp:100,food:130,walk:1.7,run:11,beh:'defend',det:11,dmg:20,type:'defend'},
+ snowleopard:{name:'Snow Leopard',model:'wildcat',len:1.9,col:[1.3,1.3,1.35],noFur:1,legRig:1,hp:150,xp:160,food:80,walk:2.2,run:13,beh:'hostile',det:22,dmg:20,type:'hostile',flee:.3},
+ boss_ca0:{name:'Steppe Khan',model:'horse',len:5,col:[1.5,1.2,.8],boss:1,hp:6000,xp:5000,food:500,walk:2.5,run:13,dash:21,beh:'boss',det:56,dmg:90,type:'boss',stomp:1},
+ boss_ca1:{name:'Altai Wolf Mother',model:'wolf',len:5,col:[.6,.6,.72],boss:1,hp:6800,xp:5600,food:500,walk:2.7,run:13,dash:21,beh:'boss',det:58,dmg:96,type:'boss',minions:'rival'},
+ boss_ca2:{name:'Tian Shan Snow Queen',model:'wildcat',len:5,col:[1.5,1.5,1.6],noFur:1,legRig:1,boss:1,hp:7600,xp:6200,food:500,walk:2.6,run:13,dash:22,beh:'boss',det:58,dmg:106,type:'boss'},
+ boss_ca3:{name:'Gobi Sandbear',model:'bear',bearRig:1,len:6,col:[.7,.55,.3],boss:1,hp:8200,xp:6800,food:500,walk:2.3,run:11.5,dash:19,beh:'boss',det:56,dmg:112,type:'boss',stomp:1,bear:1},
+ boss_ca4:{name:'Argali King',model:'bighorn',len:4.6,col:[1.2,1.1,1],noFur:1,legRig:1,boss:1,hp:9000,xp:7600,food:600,walk:2.4,run:12,dash:20,beh:'boss',det:56,dmg:118,type:'boss',stomp:1},
  ghostdeer:{name:'Pale Deer',model:'deer',len:1.95,col:[2.2,2.2,2.4],hp:70,xp:60,food:60,walk:2.2,run:14,beh:'flee',det:30,exh:9,type:'prey'},
  mossbear:{name:'Moss Bear',model:'bear',bearRig:1,len:2.3,col:[.05,.12,.03],hp:620,xp:380,food:200,walk:1.8,run:9.5,beh:'hostile',det:16,dmg:40,type:'hostile',bear:1},
  sporefox:{name:'Spore Fox',model:'fox',len:1.0,col:[.9,.5,1.4],hp:48,xp:50,food:30,walk:2.2,run:10.5,beh:'hostile',det:18,dmg:9,type:'hostile',flee:.3},
@@ -5229,7 +5260,7 @@ const SP={
  boss_ember:{name:'Ashhorn',model:'bull',len:4.4,col:[7,1.4,.7],boss:1,hp:5200,xp:4800,food:340,walk:2.3,run:11.5,dash:19,beh:'boss',det:48,dmg:68,type:'boss',stomp:1},
  boss_alpha:{name:'Winter Alpha',model:'wolf',len:2.8,col:0xf2f4ff,boss:1,hp:3000,xp:2400,food:340,walk:2.8,run:12.5,dash:17,beh:'boss',det:50,dmg:46,type:'boss',alpha:1}};
 const STRIDE={wolf:{walk:1.59,run:6.84},deer:{walk:1.9,run:12.4},fox:{walk:1.39,run:5.8},stag:{walk:1.61,run:10.7},bull:{walk:1.94,run:10.5},pig:{walk:.99,run:.99},rabbit:{walk:.45,run:1.4},squirrel:{walk:.6,run:1.4}};
-const CALLK={sheep:'deer',farmcow:'bison',farmpig:'boar',horse:'deer',dog:'wolf',farmer:'fox',villager:'fox',boss_titan:'bison',boss_ys0:'bison',ysbison:'bison',packrat:'rabbit',boss_ys1:'stag',boss_ys2:'bear',boss_ys3:'wolf',boss_ys4:'bear',elk:'deer',bighorn:'deer',goat:'deer',mouse:'rabbit',crow:'rabbit',owl:'rabbit',coyote:'wolf',ghostdeer:'deer',mossbear:'bear',sporefox:'fox',elite_redwood:'bear',elite_spore:'boar',elite_fern:'stag',elite_bog:'bison',elite_dell:'fox',elite_bone:'wolf',elite_falls:'deer',elite_frost:'bear',elite_hollow:'bison',boss_heartwood:'wolf',boss_storm:'deer',ibex:'deer',marten:'fox',stoat:'fox',weasel:'fox',boss_legend:'bear',boss_marsh:'boar',boss_ember:'bison',boss_ancient:'stag',behemoth:'bison',pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
+const CALLK={sheep:'deer',farmcow:'bison',farmpig:'boar',horse:'deer',dog:'wolf',farmer:'fox',villager:'fox',boss_titan:'bison',boss_ys0:'bison',wildhorse:'deer',kulan:'deer',saiga:'deer',marmot:'rabbit',argali:'deer',snowleopard:'fox',boss_ca0:'bison',boss_ca1:'wolf',boss_ca2:'bison',boss_ca3:'bear',boss_ca4:'bison',ysbison:'bison',packrat:'rabbit',boss_ys1:'stag',boss_ys2:'bear',boss_ys3:'wolf',boss_ys4:'bear',elk:'deer',bighorn:'deer',goat:'deer',mouse:'rabbit',crow:'rabbit',owl:'rabbit',coyote:'wolf',ghostdeer:'deer',mossbear:'bear',sporefox:'fox',elite_redwood:'bear',elite_spore:'boar',elite_fern:'stag',elite_bog:'bison',elite_dell:'fox',elite_bone:'wolf',elite_falls:'deer',elite_frost:'bear',elite_hollow:'bison',boss_heartwood:'wolf',boss_storm:'deer',ibex:'deer',marten:'fox',stoat:'fox',weasel:'fox',boss_legend:'bear',boss_marsh:'boar',boss_ember:'bison',boss_ancient:'stag',behemoth:'bison',pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
 function animalCall(e,mode){const k=CALLK[e.id];if(k)sfx('call_'+k,e.x,e.y+e.len*.4,e.z,e.len,mode)}
 const ents=[],respawnQ=[];let activeCount=0;
 let FURTEX=null;
@@ -5495,7 +5526,7 @@ function randomSpot(area,minFromPlayer){
   if(areaOf(x,z)!==area||Hn(x,z)[1]<.8||lakeAt(x,z,1.3))continue;{const t={x,z};if(collideProps(t,1.6))continue}if(Math.hypot(x,z)<22)continue;if(PL&&Math.hypot(x-PL.x,z-PL.z)<minFromPlayer)continue;return[x,z]}
  return[(a.r0+a.r1)/2,0];
 }
-const CARN=new Set(['coyote','dog','farmer','villager','marten','stoat','weasel','boss_fox','boss_bramble','boss_frost','boss_alpha','boss_legend','fox','snowfox','lynx','wildcat','badger','skunk','snake','rival','rivalwhite','bear','oldbear','polarbear','lonewolf']);
+const CARN=new Set(['snowleopard','boss_ca1','boss_ca2','coyote','dog','farmer','villager','marten','stoat','weasel','boss_fox','boss_bramble','boss_frost','boss_alpha','boss_legend','fox','snowfox','lynx','wildcat','badger','skunk','snake','rival','rivalwhite','bear','oldbear','polarbear','lonewolf']);
 function isSick(){return(G.sick||0)>0||G.poison>0||G.injury>0}
 function canEat(c){return !CARN.has(c.id)||isSick()}
 let POP=[ // area: [species, count]
@@ -6440,8 +6471,8 @@ function showLore(){if(document.getElementById('loreBox'))return;const d=documen
 
 function showRegions(){if(document.getElementById('regBox'))return;const d=document.createElement('div');d.id='regBox';d.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(5,8,6,.92);color:#e8dcc0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;font:16px system-ui;gap:8px';
  d.innerHTML='<h2 style="margin:0 0 8px">Regions</h2><div id="regList" style="display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:8px;max-width:640px;width:100%"></div><button class="btn alt" id="regX" style="margin-top:10px">Close</button>';document.body.appendChild(d);
- const L=document.getElementById('regList');REGNAMES.forEach((n,i)=>{const c=document.createElement('div'),here=i+1===REGION,ok=REGAVAIL[i];c.className='card'+(ok?'':' locked');c.innerHTML='<b>'+(i+1)+'. '+n+'</b><small>'+(here?'You are here':ok?(G.level>=40||ADM.unl?'Travel here':'Needs level 40'):'Coming soon')+'</small>';
-  c.onclick=()=>{if(here||!ok)return;if(G.level<40&&!ADM.unl){toast('Reach level 40 to travel to another region.');return}save();try{localStorage.setItem('fangreg',String(i+1))}catch(e){}location.reload()};L.appendChild(c)});
+ const L=document.getElementById('regList');REGNAMES.forEach((n,i)=>{const c=document.createElement('div'),here=i+1===REGION,ok=REGAVAIL[i];c.className='card'+(ok?'':' locked');c.innerHTML='<b>'+(i+1)+'. '+n+'</b><small>'+(here?'You are here':ok?(G.level>=REGLVL[i]||ADM.unl?'Travel here':'Needs level '+REGLVL[i]):'Coming soon')+'</small>';
+  c.onclick=()=>{if(here||!ok)return;if(G.level<REGLVL[i]&&!ADM.unl){toast('Reach level '+REGLVL[i]+' to unlock '+n+'.');return}save();try{localStorage.setItem('fangreg',String(i+1))}catch(e){}location.reload()};L.appendChild(c)});
  document.getElementById('regX').onclick=()=>d.remove()}
 document.getElementById('bReg').onclick=showRegions;
 
