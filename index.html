@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="3.8";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="3.9";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.8 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.9 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -4459,8 +4459,8 @@ function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf
 function fbm(x,y,o){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=vn(x*f,y*f)*a;n+=a;a*=.5;f*=2.03}return s/n}
 
 // ----- the nine lands (rings around the den; each is walled off, wolves travel by teleport) -----
-const RB=[0,220,410,600,790,980,1170,1360,1550,1740];
-const WORLDR=1740;
+const RB=[0,220,410,600,790,980,1170,1360,1550,1740,1930];
+const WORLDR=1930;
 const AREAS=[
  {name:'Whispering Wood',lvl:1,col:[.17,.30,.10],fog:[.56,.68,.61],boss:'boss_boar'},
  {name:'Golden Meadow',lvl:2,col:[.34,.42,.15],fog:[.70,.78,.66],boss:'boss_bison'},
@@ -4470,13 +4470,14 @@ const AREAS=[
  {name:'The Yellow Plain',lvl:10,col:[.40,.34,.12],fog:[.83,.79,.58],boss:'boss_plain'},
  {name:'Epic Cliff',lvl:12,col:[.36,.14,.07],fog:[.78,.66,.58],boss:'boss_cliff'},
  {name:'Frostpeak',lvl:14,col:[.86,.90,.95],fog:[.80,.86,.92],boss:'boss_frost'},
- {name:'Legend Mountain',lvl:16,col:[.80,.84,.92],fog:[.76,.82,.90],boss:'boss_alpha'}];
+ {name:'Legend Mountain',lvl:16,col:[.80,.84,.92],fog:[.76,.82,.90],boss:'boss_alpha'},
+ {name:'Ancient Forest',lvl:20,col:[.05,.15,.07],fog:[.27,.40,.34],boss:'boss_ancient'}];
 AREAS.forEach((a,i)=>{a.r0=RB[i];a.r1=RB[i+1]});
 const NA=AREAS.length,A_CLIFF=6,A_FROST=7,A_PEAK=8;
 function wr(x,z){return Math.hypot(x,z)+30*(fbm(x*.0045+9,z*.0045+3,3)-.5)}
 function areaOfR(r){for(let i=1;i<NA;i++)if(r<RB[i])return i-1;return NA-1}
 function areaOf(x,z){return areaOfR(wr(x,z))}
-const AMP=[8,9,7,10,18,4.5,12,16,30],DET=[1.5,1.4,1.2,1.3,1.4,.6,1.2,1.2,1.6];
+const AMP=[8,9,7,10,18,4.5,12,16,30,9],DET=[1.5,1.4,1.2,1.3,1.4,.6,1.2,1.2,1.6,1.3];
 
 function Hraw(x,z){
  const r=Math.hypot(x,z);
@@ -4487,7 +4488,7 @@ function Hraw(x,z){
  const wc=smooth(RB[A_CLIFF]-30,RB[A_CLIFF]+30,r)*(1-smooth(RB[A_CLIFF+1]-30,RB[A_CLIFF+1]+30,r));
  if(wc>0){const q=(fbm(x*.0085+70,z*.0085+10,4)-.5)*13+2.2,f=Math.floor(q),t=q-f,st=f+smooth(.36,.64,t);h=lerp(h,st*10-10+det*.8,wc)}
  // Legend Mountain: sharp ridges and peaks
- const wm=smooth(RB[A_PEAK]-40,RB[A_PEAK]+40,r);
+ const wm=smooth(RB[A_PEAK]-40,RB[A_PEAK]+40,r)*(1-smooth(RB[A_PEAK+1]-60,RB[A_PEAK+1]+40,r));
  h+=wm*Math.abs(fbm(x*.008,z*.008+7,4)-.5)*95;
  h=lerp(0,h,smooth(8,70,r));
  h+=smooth(WORLDR-70,WORLDR+30,r)*280;
@@ -4499,14 +4500,14 @@ function mkWater(x,z,R,o){o=o||{};const y=o.y!==undefined?o.y:Hraw(x,z)-.35;cons
 (function(){
  const rnd=mulberry(4242);
  // reserved spots (boss lairs) so water never covers them
- const AVOID=[[.8,160],[3.9,315],[2.2,505],[5.4,695],[1.3,885],[4.4,1075],[2.9,1265],[.4,1455],[3.6,1645],[0,0]];
+ const AVOID=[[.8,160],[3.9,315],[2.2,505],[5.4,695],[1.3,885],[4.4,1075],[2.9,1265],[.4,1455],[3.6,1645],[5.1,1835],[0,0]];
  const clear=(x,z,m)=>{for(const[a,r]of AVOID){if(Math.hypot(x-Math.cos(a)*r,z-Math.sin(a)*r)<m)return false}return true};
  const okSpot=(x,z,R)=>{const r=Math.hypot(x,z);for(let b=1;b<NA;b++)if(Math.abs(r-RB[b])<R*1.6+22)return false;if(!clear(x,z,R*1.8+60))return false;for(const L of LAKES)if(Math.hypot(x-L.x,z-L.z)<L.R+R+40)return false;return true};
  const place=(area,R,o)=>{for(let k=0;k<400;k++){const rr=lerp(RB[area]+R*1.7+26,RB[area+1]-R*1.7-26,rnd()),a=rnd()*TAU,x=Math.cos(a)*rr,z=Math.sin(a)*rr;if(okSpot(x,z,R))return mkWater(x,z,R,o)}return null};
  // area 0: pond and lakes (the first two are close to the den)
  mkWater(-70,62,28,{name:'Whisper Pond'});mkWater(110,-125,34,{name:'Mossy Lake'});
  mkWater(Math.cos(2.3)*505,Math.sin(2.3)*505,44,{kind:'swamp',dp:.42,name:'Murkwater Swamp'});
- const LN=[[],['Sunny Pond','Buttercup Lake'],['Shadow Pool','Raven Lake'],['Heartstone Lake','Sunrise Pond'],['Antler Mere','Elk Pond'],['Golden Spring','Dry Reed Pond'],['Redrock Tarn','Canyon Pool'],['Frozen Lake','Glacier Pool'],['Sky Mirror','']];
+ const LN=[[],['Sunny Pond','Buttercup Lake'],['Shadow Pool','Raven Lake'],['Heartstone Lake','Sunrise Pond'],['Antler Mere','Elk Pond'],['Golden Spring','Dry Reed Pond'],['Redrock Tarn','Canyon Pool'],['Frozen Lake','Glacier Pool'],['Sky Mirror',''],['Elder Pool','Mossback Lake']];
  for(let a=1;a<NA;a++){place(a,a===A_PEAK?26:32,{name:LN[a][0]});place(a,24,{name:LN[a][1]})}
  // rivers: chains of overlapping basins that run downhill into a lake
  const river=(area,a0,len,name)=>{
@@ -4533,7 +4534,7 @@ function H(x,z){
  return h;
 }
 // height of the drawn terrain mesh (7 m grid, triangles) so feet match what is on screen
-const TSZ=3800,TN=540,TSEG=TSZ/TN;
+const TSZ=4200,TN=600,TSEG=TSZ/TN;
 function Hm(x,z){const gx=(x+TSZ/2)/TSEG,gz=(z+TSZ/2)/TSEG,ix=Math.floor(gx),iz=Math.floor(gz);
  if(ix<0||iz<0||ix>=TN||iz>=TN)return H(x,z);
  const u=gx-ix,v=gz-iz,x0=ix*TSEG-TSZ/2,z0=iz*TSEG-TSZ/2;
@@ -4856,8 +4857,8 @@ function updateSky(dt,px,py,pz,areaF){
 
 // ----- terrain -----
 function buildTerrain(){
- const SIZE=3800,N=540,g=new THREE.PlaneGeometry(SIZE,SIZE,N,N);g.rotateX(-Math.PI/2);
- const pos=g.attributes.position,col=new Float32Array(pos.count*3),uv=g.attributes.uv,dry=new Float32Array(pos.count);const DRYA=[.05,.45,0,.1,.3,1,.05,0,.1];
+ const SIZE=4200,N=600,g=new THREE.PlaneGeometry(SIZE,SIZE,N,N);g.rotateX(-Math.PI/2);
+ const pos=g.attributes.position,col=new Float32Array(pos.count*3),uv=g.attributes.uv,dry=new Float32Array(pos.count);const DRYA=[.05,.45,0,.1,.3,1,.05,0,.1,0];
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),h=H(x,z);pos.setY(i,h);uv.setXY(i,x/5,z/5)}
  g.computeVertexNormals();const nor=g.attributes.normal;
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),h=pos.getY(i),r=wr(x,z);
@@ -4959,6 +4960,9 @@ function buildProps(){
  // The Yellow Plain: waving gold grass, a few lonely trees
  S(5,D(5,.14),['GrassTuft','Wheat','Grass_Short','Grass','Plant_1'],[8,5,2,1,1]);
  S(5,D(5,.0001),['CommonTree_Autumn_1','CommonTree_Autumn_3','CommonTree_Dead_1','Willow_Autumn_1','BirchTree_Autumn_1'],[3,3,2,1,1]);S(5,D(5,.00015),['Rock_1','Rock_2','Rock_4'],[1,1,1]);S(5,D(5,.00015),['Bush_2'],[1]);S(5,30,['WoodLog','TreeStump'],[1,1]);
+ // Ancient Forest: huge dense old trees, moss rock, fallen logs
+ S(9,D(9,.0105),['CommonTree_1','CommonTree_3','CommonTree_4','PineTree_1','PineTree_2','PineTree_3','Willow_1','BirchTree_1'],[3,3,3,3,3,2,2,1]);
+ S(9,D(9,.0009),['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5','Rock_2'],[3,3,3,1]);S(9,240,['WoodLog_Moss','WoodLog','TreeStump'],[3,2,2]);S(9,D(9,.002),['Bush_1','Bush_2'],[1,1]);S(9,D(9,.07),['GrassTuft','Grass_2','Plant_1','Plant_3','Grass'],[10,2,3,2,1]);
  // Epic Cliff: red rock, dry pines
  S(6,D(6,.0014),['Rock_4','Rock_6','Rock_7','Rock_1','Rock_3'],[3,3,3,1,1]);S(6,D(6,.0003),['PineTree_Autumn_1','CommonTree_Dead_1','CommonTree_Dead_3','CommonTree_Dead_4','CommonTree_Autumn_1'],[3,2,2,2,1]);
  S(6,D(6,.02),['Grass_Short','Plant_3','Grass'],[3,2,2]);S(6,D(6,.0002),['Bush_2'],[1]);
@@ -4969,7 +4973,7 @@ function buildProps(){
  for(let b=1;b<NA;b++){const R=RB[b],step=5;for(let a=0;a<TAU;a+=step/R){for(let row=0;row<3;row++){
    let lo=R-40,hi=R+40;for(let k=0;k<12;k++){const m=(lo+hi)/2;if(wr(Math.cos(a)*m,Math.sin(a)*m)<R)lo=m;else hi=m}
    const rr=(lo+hi)/2+(row-1)*3.2+rand(-1.2,1.2),x=Math.cos(a+row*.02)*rr,z=Math.sin(a+row*.02)*rr;
-   const names=['CommonTree_Dead_1','CommonTree_Dead_3','CommonTree_Dead_4','Rock_4','Rock_6'];if(b>=A_FROST)names.splice(0,3,'CommonTree_Dead_Snow_3','BirchTree_Dead_Snow_1','Rock_Snow_1');
+   const names=['CommonTree_Dead_1','CommonTree_Dead_3','CommonTree_Dead_4','Rock_4','Rock_6'];if(b>=A_FROST&&b<=A_PEAK)names.splice(0,3,'CommonTree_Dead_Snow_3','BirchTree_Dead_Snow_1','Rock_Snow_1');
    if(lakeAt(x,z,1.3))continue;const nm=pick(names);addProp(nm,x,z,rand(PD[nm][2],PD[nm][3])*1.5,0);}}}
  // lakes: lily pads on the water, reeds on the shore
  for(const L of LAKES){if(L.kind==='river'){if(Math.random()<.45){const a=Math.random()*TAU,d=L.R*rand(1.05,1.5),x=L.x+Math.cos(a)*d,z=L.z+Math.sin(a)*d;if(H(x,z)>L.y-.05)addProp(Math.random()<.6?'Wheat':'Plant_1',x,z,rand(.9,1.4))}continue}
@@ -5089,9 +5093,10 @@ const SP={
  boss_plain:{name:'Dustmane',model:'bull',len:3.9,col:[8,6.2,2.6],boss:1,hp:1800,xp:1100,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:36,type:'boss',stomp:1},
  boss_cliff:{name:'Stonehorn',model:'bull',len:4.0,col:[2.2,1.9,1.8],boss:1,hp:2100,xp:1400,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:38,type:'boss',stomp:1,minions:'rival'},
  boss_frost:{name:'Frostmaw',model:'bear',bearRig:1,len:3.2,col:[.9,.92,1],boss:1,hp:2500,xp:1700,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:42,type:'boss',stomp:1,minions:'snowfox'},
+ boss_ancient:{name:'Elderhorn',model:'stag',len:4.5,col:0x7d8a6c,boss:1,hp:3300,xp:2900,food:320,walk:2.3,run:11.5,dash:19,beh:'boss',det:46,dmg:52,type:'boss',stomp:1},
  boss_alpha:{name:'Winter Alpha',model:'wolf',len:2.8,col:0xf2f4ff,boss:1,hp:3000,xp:2400,food:340,walk:2.8,run:12.5,dash:17,beh:'boss',det:50,dmg:46,type:'boss',alpha:1}};
 const STRIDE={wolf:{walk:1.59,run:6.84},deer:{walk:1.9,run:12.4},fox:{walk:1.39,run:5.8},stag:{walk:1.61,run:10.7},bull:{walk:1.94,run:10.5},pig:{walk:.99,run:.99},rabbit:{walk:.45,run:1.4},squirrel:{walk:.6,run:1.4}};
-const CALLK={behemoth:'bison',pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
+const CALLK={boss_ancient:'stag',behemoth:'bison',pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
 function animalCall(e,mode){const k=CALLK[e.id];if(k)sfx('call_'+k,e.x,e.y+e.len*.4,e.z,e.len,mode)}
 const ents=[],respawnQ=[];let activeCount=0;
 let FURTEX=null;
@@ -5354,8 +5359,9 @@ const POP=[ // area: [species, count]
  [['lonewolf',3],['rabbit',100],['fox',34],['deer',70],['bison',90],['stag',22],['rival',16],['snake',40],['hare',90]],
  [['deer',40],['fox',34],['stag',56],['bison',26],['rival',30],['snake',30],['bear',8],['oldbear',5]],
  [['snowhare',150],['snowfox',45],['stag',30],['rivalwhite',24],['polarbear',5]],
- [['snowhare',170],['snowfox',50],['stag',32],['rivalwhite',36],['polarbear',8]]];
-const BOSSPOS=[[.8,160],[3.9,315],[2.2,505],[5.4,695],[1.3,885],[4.4,1075],[2.9,1265],[.4,1455],[3.6,1645]].map(([a,r])=>flatSpot(a,r));
+ [['snowhare',170],['snowfox',50],['stag',32],['rivalwhite',36],['polarbear',8]],
+ [['behemoth',7],['stag',60],['deer',60],['moose',30],['boar',40],['bison',14],['bear',8],['oldbear',8],['rival',26],['fox',40],['lynx',12],['wildcat',14],['badger',14],['hare',60],['squirrel',90],['rabbit',70],['snake',20],['frog',30],['lonewolf',3]]];
+const BOSSPOS=[[.8,160],[3.9,315],[2.2,505],[5.4,695],[1.3,885],[4.4,1075],[2.9,1265],[.4,1455],[3.6,1645],[5.1,1835]].map(([a,r])=>flatSpot(a,r));
 function populate(){
  ents.length=0;
  POP.forEach((list,a)=>list.forEach(([id,n])=>{
@@ -5461,7 +5467,7 @@ function respawn(){
  document.getElementById('dead').classList.add('hide');save();
 }
 const WAY=[];
-function wayPoint(i){if(!WAY[i]){if(i===0)WAY[i]=[0,8];else WAY[i]=flatSpot([.8,3.9,2.2,5.4,1.3,4.4,2.9,.4,3.6][i]+.22,(AREAS[i].r0+AREAS[i].r1)/2)}return WAY[i]}
+function wayPoint(i){if(!WAY[i]){if(i===0)WAY[i]=[0,8];else WAY[i]=flatSpot([.8,3.9,2.2,5.4,1.3,4.4,2.9,.4,3.6,5.1][i]+.22,(AREAS[i].r0+AREAS[i].r1)/2)}return WAY[i]}
 function teleportTo(i){
  if(!PL.alive||!G.unlocked[i])return false;
  if(G.bossFight&&G.bossFight.alive){toast('You cannot teleport during a boss fight.');return false}
@@ -5767,8 +5773,8 @@ function sfx(type,x,y,z,sz,opt){
 }
 // nearest water edge distance (for the babbling-water ambience)
 function waterNear(x,z){let best=1e9,kind='';for(const L of LAKES){const dx=x-L.x,dz=z-L.z;if(Math.abs(dx)>L.R+90||Math.abs(dz)>L.R+90)continue;const d=Math.hypot(dx,dz)-L.R;if(d<best){best=d;kind=L.kind}}return[best,kind]}
-const MODES=[[0,2,4,7,9],[0,2,4,7,9],[0,2,3,7,8],[0,2,4,7,9],[0,2,4,7,9],[0,2,4,7,9],[0,3,5,7,10],[0,2,3,5,7],[0,2,3,5,7]];
-const PADROOT=[57,60,52,60,55,55,53,50,48];
+const MODES=[[0,2,4,7,9],[0,2,4,7,9],[0,2,3,7,8],[0,2,4,7,9],[0,2,4,7,9],[0,2,4,7,9],[0,3,5,7,10],[0,2,3,5,7],[0,2,3,5,7],[0,2,3,7,8]];
+const PADROOT=[57,60,52,60,55,55,53,50,48,50];
 function updateAudio(dt,area,day,speed){
  if(!AC)return;sfxN=0;const t=AC.currentTime,l=AC.listener;
  const fx=Math.sin(CAM.yaw),fz=Math.cos(CAM.yaw);
@@ -5777,9 +5783,9 @@ function updateAudio(dt,area,day,speed){
  const alive=PL&&PL.alive,night=1-day;
  // wind that swells and fades in gusts
  const gust=Math.max(0,Math.sin(G.t*.23)*Math.sin(G.t*.071+1.3))*.5+.5*Math.max(0,Math.sin(G.t*.5+2));
- const wb=[.03,.03,.026,.03,.038,.045,.06,.09,.11][area];
+ const wb=[.03,.03,.026,.03,.038,.045,.06,.09,.11,.03][area];
  windG.gain.setTargetAtTime(wb+gust*(.02+area*.012)+Math.min(speed,9)*.0025,t,.5);windF.frequency.setTargetAtTime(330+gust*260+(area>=6?260:0),t,.4);
- const trees=[1,.7,1.4,.7,.9,.1,.2,.2,.1][area];rustG.gain.setTargetAtTime((.004+gust*.02)*trees,t,.4);
+ const trees=[1,.7,1.4,.7,.9,.1,.2,.2,.1,1.5][area];rustG.gain.setTargetAtTime((.004+gust*.02)*trees,t,.4);
  // water
  const[wd,wk]=alive?waterNear(PL.x,PL.z):[1e9,''];const wv=wd<60?(1-wd/60)*(wk==='river'?.1:wk==='swamp'?.03:.045):0;waterG.gain.setTargetAtTime(wv,t,.4);
  if(ambF){const inC=alive&&G.inCave;ambF.gain.setTargetAtTime((area<=5?.42:area===6?.12:.05)*(.25+.75*day)*(inC?0:1),t,1.2);ambN.gain.setTargetAtTime((area<7?.35:.15)*night*(inC?0:1),t,1.5);ambL.gain.setTargetAtTime(wd<70?(1-wd/70)*(wk==='river'?.5:.3):0,t,.6);if(ambC)ambC.gain.setTargetAtTime(area<6&&!inC?.5*night*night:0,t,1.5);if(ambW)ambW.gain.setTargetAtTime(inC?0:.1+.5*(wb*8+gust*.3+(area>=6?.25:0)),t,.8);if(ambS)ambS.gain.setTargetAtTime(wk==='swamp'&&wd<50?.7*(1-wd/50):0,t,.8)}
@@ -5811,7 +5817,7 @@ const POIS=[];let poiT=0;
 function discover(id,name,xp){if(G.pois[id])return;G.pois[id]=1;toast('Discovered: '+name+'   +'+xp+' xp');sfx('pickup');addXP(xp)}
 function initPOIs(){
  POIS.length=0;
- const rocksFor=a=>a>=7?['Rock_Snow_1','Rock_Snow_3','Rock_Snow_5']:a===2?['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5']:['Rock_4','Rock_6','Rock_7'];
+ const rocksFor=a=>(a===7||a===8)?['Rock_Snow_1','Rock_Snow_3','Rock_Snow_5']:a===2?['Rock_Moss_1','Rock_Moss_4','Rock_Moss_5']:['Rock_4','Rock_6','Rock_7'];
  const cave=(id,name,area,ang,rad)=>{
   const[cx,cz]=flatSpot(ang,rad),open=Math.atan2(-cz,-cx),names=rocksFor(area),n=11,gy=Hm(cx,cz);
   for(let i=0;i<n;i++){const a=i/n*TAU;if(Math.abs(angDiff(a,open))<.56)continue;const rr=5.6+rand(-.4,.4);addProp(pick(names),cx+Math.cos(a)*rr,cz+Math.sin(a)*rr,rand(5.2,6.6),0,gy-.6)}
@@ -5830,7 +5836,7 @@ function initPOIs(){
  ring('s6','Eagle Perch',6,5.2,1265,6,['Rock_4','Rock_7','Rock_6'],6,3.4,4.6,['Rock_7',9]);
  ring('s8','Wolf Shrine',8,5.9,1645,8,['Rock_Snow_1','Rock_Snow_3','Rock_Snow_5'],7,3.8,5,['CommonTree_Dead_Snow_3',7]);
  // waystones: where the teleport sets you down in each land
- for(let i=1;i<NA;i++){const[wx,wz]=wayPoint(i),nm=i>=7?['Rock_Snow_1','Rock_Snow_3']:['Rock_3','Rock_5'];for(let k=0;k<5;k++){const a=k/5*TAU;addProp(pick(nm),wx+Math.cos(a)*4.2,wz+Math.sin(a)*4.2,rand(2.6,3.2))}}
+ for(let i=1;i<NA;i++){const[wx,wz]=wayPoint(i),nm=(i===7||i===8)?['Rock_Snow_1','Rock_Snow_3']:['Rock_3','Rock_5'];for(let k=0;k<5;k++){const a=k/5*TAU;addProp(pick(nm),wx+Math.cos(a)*4.2,wz+Math.sin(a)*4.2,rand(2.6,3.2))}}
  props_dirty=true;
 }
 function updatePOIs(dt){
@@ -5992,7 +5998,7 @@ function chRoyalGift(){chInit();const c={id:'gift',x:PL.x+Math.sin(PL.hdg)*4,z:P
 
 // ===== falling leaves, snow flakes and night fireflies around the wolf =====
 const WX={leaf:null,flake:null,fly:null,area:-1,NL:130,NF:260,NY:46,ld:[],fd:[],yd:[],dummy:null,mat:null};
-const LEAFPAL=[[[.30,.46,.08],[.5,.46,.09],[.46,.26,.08]],[[.62,.55,.15],[.7,.4,.1],[.45,.5,.12]],[[.15,.26,.08],[.3,.24,.08],[.2,.17,.07]],[[.42,.62,.16],[.85,.55,.65],[.6,.72,.24]],[[.35,.5,.12],[.5,.38,.12],[.4,.3,.1]],[[.78,.68,.28],[.88,.78,.5],[.68,.58,.22]],[[.65,.22,.08],[.58,.33,.13],[.7,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]],[[1,1,1],[1,1,1],[1,1,1]]];const LEAFPAL_OLD=[[[.30,.46,.08],[.5,.46,.09],[.46,.26,.08]],[[.15,.26,.08],[.3,.24,.08],[.2,.17,.07]],[[.42,.62,.16],[.85,.55,.65],[.6,.72,.24]],[[.78,.68,.28],[.88,.78,.5],[.68,.58,.22]],[[.65,.22,.08],[.58,.33,.13],[.7,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]]];
+const LEAFPAL=[[[.30,.46,.08],[.5,.46,.09],[.46,.26,.08]],[[.62,.55,.15],[.7,.4,.1],[.45,.5,.12]],[[.15,.26,.08],[.3,.24,.08],[.2,.17,.07]],[[.42,.62,.16],[.85,.55,.65],[.6,.72,.24]],[[.35,.5,.12],[.5,.38,.12],[.4,.3,.1]],[[.78,.68,.28],[.88,.78,.5],[.68,.58,.22]],[[.65,.22,.08],[.58,.33,.13],[.7,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]],[[1,1,1],[1,1,1],[1,1,1]],[[.12,.22,.07],[.22,.3,.1],[.3,.24,.08]]];const LEAFPAL_OLD=[[[.30,.46,.08],[.5,.46,.09],[.46,.26,.08]],[[.15,.26,.08],[.3,.24,.08],[.2,.17,.07]],[[.42,.62,.16],[.85,.55,.65],[.6,.72,.24]],[[.78,.68,.28],[.88,.78,.5],[.68,.58,.22]],[[.65,.22,.08],[.58,.33,.13],[.7,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]]];
 function leafTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.translate(32,32);
  const gr=g.createLinearGradient(-26,0,26,0);gr.addColorStop(0,'#d8d8d0');gr.addColorStop(.5,'#ffffff');gr.addColorStop(1,'#c8c8c0');g.fillStyle=gr;
  g.beginPath();g.moveTo(-27,0);g.bezierCurveTo(-14,-22,12,-22,27,0);g.bezierCurveTo(12,22,-14,22,-27,0);g.fill();
@@ -6025,7 +6031,7 @@ function seasonTick(dt){
 function updateWeather(dt,area,day){
  seasonTick(dt);
  if(!WX.leaf||!PL)return;const si=seasonIdx();if(WX.area!==area)recolorLeaves(si===2&&area<7?6:area);
- const px=PL.x,pz=PL.z,gy=PL.y,t=G.t,d=WX.dummy,snow=area>=7||si===3,rain=!snow&&rainK>.04,q=qName==='potato'?.25:qName==='low'?.55:1;
+ const px=PL.x,pz=PL.z,gy=PL.y,t=G.t,d=WX.dummy,snow=(area===7||area===8)||si===3,rain=!snow&&rainK>.04,q=qName==='potato'?.25:qName==='low'?.55:1;
  WX.mat.color.setScalar(.35+.65*day);
  WX.leaf.visible=!snow&&!rain;WX.flake.visible=snow||rain;WX.flake.material.color.setHex(rain?0x9fbce0:0xffffff);WX.flake.material.opacity=rain?.55:1;
  if(!snow){const n=Math.round(WX.NL*q*(area===6?.5:area===5?.6:1));WX.leaf.count=n;
