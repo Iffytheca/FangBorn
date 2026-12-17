@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="4.8";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="4.9";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 4.8 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 4.9 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5109,7 +5109,7 @@ const SP={
  skunk:{name:'Skunk',model:'skunk',len:.55,col:[1,1,1],noFur:1,legRig:1,hp:30,xp:26,food:32,walk:1.3,run:6,beh:'defend',det:8,dmg:6,type:'defend',spray:1},
  beaver:{name:'Beaver',model:'beaver',len:.85,col:[1,1,1],noFur:1,legRig:1,hp:45,xp:32,food:55,walk:1.2,run:5.5,beh:'flee',det:12,exh:7,type:'prey'},
  frog:{name:'Tree frog',model:'frog',len:.16,col:[1,1,1],noFur:1,hop:1,hp:3,xp:3,food:4,walk:1,run:5,beh:'flee',det:7,exh:5,type:'prey'},
- lynx:{name:'Lynx',model:'lynx',len:1.1,col:[.2,.16,.115],plain:1,tall:1.12,noFur:1,legRig:1,hp:110,xp:90,food:90,walk:2,run:12,beh:'hostile',det:14,dmg:20,type:'hostile'},
+ lynx:{name:'Lynx',model:'lynx',len:1.1,col:[.95,.9,1.6],cat:1,tall:1.12,noFur:1,legRig:1,hp:110,xp:90,food:90,walk:2,run:12,beh:'hostile',det:14,dmg:20,type:'hostile'},
  sheep:{name:'Sheep',model:'sheep',len:1.1,hp:40,xp:34,food:70,walk:1.4,run:9,beh:'flee',det:16,exh:8,type:'prey'},
  farmcow:{name:'Farm Cow',model:'bull',len:2.5,col:[2.6,2.4,2.3],hp:130,xp:70,food:170,walk:1.3,run:7,beh:'flee',det:14,exh:8,type:'prey'},
  farmpig:{name:'Farm Pig',model:'pig',len:1.25,col:[1.3,.95,.9],hp:70,xp:50,food:110,walk:1.4,run:8,beh:'flee',det:14,exh:8,type:'prey'},
@@ -5171,6 +5171,17 @@ function addBearBits(cl,sp){
   {const tail=new THREE.Group();tail.position.set(P.rumpX,P.rumpY-H*.1,P.rumpZ+H*.03);for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(H*(.095-i*.015),12,10),fur);b.position.set(0,i*H*.02,-i*H*.06);b.scale.set(1,1.15,1.1);tail.add(b)}o.add(tail);o.userData.tail=tail}
  });
 }
+function addCatBits(cl,sp){
+ let body=null;cl.traverse(o=>{if(o.isMesh&&(!body||o.geometry.attributes.position.count>body.geometry.attributes.position.count))body=o});if(!body)return;
+ const g=body.geometry;g.computeBoundingBox();const bb=g.boundingBox,L=bb.max.z-bb.min.z,H=bb.max.y-bb.min.y,pos=g.attributes.position;
+ let hy=-1e9,hx0=1e9,hx1=-1e9,hz=-1e9,hyl=1e9;for(let i=0;i<pos.count;i++){if(pos.getZ(i)>bb.max.z-L*.12){hy=Math.max(hy,pos.getY(i));hyl=Math.min(hyl,pos.getY(i));hx0=Math.min(hx0,pos.getX(i));hx1=Math.max(hx1,pos.getX(i))}hz=Math.max(hz,pos.getZ(i))}
+ const hw=(hx1-hx0)/2,cx=(hx0+hx1)/2,hh=hy-hyl,blk=new THREE.MeshStandardMaterial({color:0x060606,roughness:.4}),eyeM=new THREE.MeshStandardMaterial({color:0xd8c24a,roughness:.2,emissive:0x2a2200}),pup=blk;
+ const add=m=>{m.castShadow=false;cl.add(m)};
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(H*.035,10,8),new THREE.MeshStandardMaterial({color:0x4a2a2e,roughness:.4}));nose.position.set(cx,hy-hh*.55,hz-L*.012);nose.scale.set(1.3,.9,1);add(nose);
+ for(const sx of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(H*.03,10,8),eyeM);e.position.set(cx+sx*hw*.62,hy-hh*.42,hz-L*.115);add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(H*.016,8,6),pup);p.scale.set(.6,1,.6);p.position.set(e.position.x+sx*H*.004,e.position.y,e.position.z+H*.018);add(p);
+  const ear=new THREE.Mesh(new THREE.ConeGeometry(H*.055,H*.14,6),blk);ear.position.set(cx+sx*hw*.62,hy+H*.01,hz-L*.14);ear.rotation.z=-sx*.18;add(ear)}
+ const t=new THREE.Group();t.position.set(cx,bb.min.y+H*.56,bb.min.z+L*.045);const st=new THREE.Mesh(new THREE.CylinderGeometry(H*.035,H*.045,L*.12,8),new THREE.MeshStandardMaterial({color:new THREE.Color(.42,.28,.22),roughness:.9}));st.rotation.x=Math.PI/2-.2;st.position.set(0,-L*.012,-L*.045);t.add(st);
+ const tip=new THREE.Mesh(new THREE.SphereGeometry(H*.04,8,6),blk);tip.position.set(0,-L*.03,-L*.1);t.add(tip);add(t)}
 function buildModel(id,size){
  const sp=SP[id],T=A.animals[sp.model],cl=skClone(T.scene),obj=new THREE.Group();obj.rotation.order='YXZ';
  let legU=null;if(sp.bearRig||sp.legRig){let bp=null;cl.traverse(o=>{if(o.userData&&o.userData.bearPts)bp=o.userData.bearPts});if(bp&&bp.feet.length){const F=bp.feet,cx=F.reduce((a,f)=>a+f.x,0)/F.length,cz=F.reduce((a,f)=>a+f.z,0)/F.length,lz=F.reduce((a,f)=>a+Math.abs(f.z-cz),0)/F.length;legU={vec:new THREE.Vector4(cx,cz,F[0].y+bp.H*.42,F[0].y),lz,phase:{value:0},amp:{value:0},hip:F[0].y+bp.H*.42,cx,cz}}}
@@ -5192,7 +5203,7 @@ function buildModel(id,size){
    m.roughness=.9;m.metalness=0;hookMat(m,{kind:sp.bearRig&&!skip?7:0,belly:sp.bearRig&&!skip?[o.geometry.boundingBox.min.y,bs.y]:null,bellyC:sp.bearRig?(sp.col[2]>.5?[.85,.85,.9]:[.9,.84,.7]):null,f:skip||sp.noFur?0:(sp.bearRig?0:sp.map?26:38)/gm,spots:sp.spots?1:0,legs:(sp.bearRig&&!skip)||sp.legRig?legU:null,scar:(sp.scar&&o===bodyM&&!skip)?[o.geometry.boundingBox.min.y,bs.y,o.geometry.boundingBox.min.z,bs.z]:null});mats.push(m);return m});
   o.material=Array.isArray(o.material)?nm:nm[0];});
  if(sp.tusks)addTusks(cl,sp);
- if(sp.bearRig)addBearBits(cl,sp);
+ if(sp.bearRig)addBearBits(cl,sp);if(sp.cat)addCatBits(cl,sp);
  if(sp.model==='moose'){const bl=new THREE.MeshStandardMaterial({color:0x050505,roughness:.3});for(const sx of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),bl);e.scale.set(.7,1,1.1);e.position.set(sx*.375,1.58,-.86);cl.add(e)}}
 if(sp.model==='rabbit'){const r=sp.len*.03;eyeBlobs(cl,'L_eye_joint',null,0,0,r,[0]);eyeBlobs(cl,'R_eye_joint',null,0,0,r,[0])}
  if(sp.model==='squirrel')eyeBlobs(cl,'Head_M','HeadEnd_M',sp.len*.04,sp.len*.02,sp.len*.022,[-1,1]);
@@ -5469,7 +5480,7 @@ function initPlayer(){
   ms:m.s,jh:0,vy:0,swim:0,wade:0,drinking:false,canDrink:false,wasWet:false,swimT:0,splT:0,biteCd:0,biteT:0,howlT:0,howlCd:0,eating:null,eatT:0,cur:null,stepT:0,pitch:0,push:[0,0],lastHurt:99,regen:0,rushT:0,lock:0,
   senseMul(){let m=this.hid||1;if(this.sneak)m*=.5;else if(this.sprint&&this.speed>3)m*=1.5;if(this.speed<.6)m*=.65;m*=1-.22*(1-(G.day||1));return m*(.92+.08*this.size)},
   hurt(dmg,from,push){
-   if(!this.alive||this.inv>0)return;dmg*=1.25;G.hp-=dmg;this.inv=.55;this.lastHurt=0;hurtFlash();sfx('hit',this.x,this.y,this.z,2);
+   if(!this.alive||this.inv>0||ADM.god)return;dmg*=1.25;G.hp-=dmg;this.inv=.55;this.lastHurt=0;hurtFlash();sfx('hit',this.x,this.y,this.z,2);
    const dx=this.x-from.x,dz=this.z-from.z,d=Math.hypot(dx,dz)||1,p=push||3;this.push=[dx/d*p*3,dz/d*p*3];
    emit(this.x,this.y+.5*this.size,this.z,5,2,[.9,.88,.8],.8);
    if(G.hp<=0){G.hp=0;die(from&&from.sp?from.sp.name:'hunger')}
@@ -5487,7 +5498,7 @@ function addXP(n){
  if(G.level>=MAXLVL)G.xp=Math.min(G.xp,xpNeed(MAXLVL)-1);
  if(up){const o=STATS;STATS=statsFor(G.level);G.maxHp=STATS.maxHp;G.hp=Math.min(G.maxHp,G.hp+(G.maxHp-G.hp)*.6+10);PL.size=STATS.size;PL.r=.42*PL.size;
   let msg='Level '+G.level+' - stronger and bigger! +5 stat points (U)';
-  AREAS.forEach((a,i)=>{if(!G.unlocked[i]&&G.level>=a.lvl){G.unlocked[i]=true;props_dirty=true;msg='Level '+G.level+' - '+a.name+' is open! Press T to teleport.'}});
+  AREAS.forEach((a,i)=>{if(!G.unlocked[i]&&(G.level>=a.lvl||ADM.unl)){G.unlocked[i]=true;props_dirty=true;msg='Level '+G.level+' - '+a.name+' is open! Press T to teleport.'}});
   toast(msg);sfx('level');save()}
 }
 function upgradeStat(k,n){n=Math.max(1,Math.min(n||1,G.sp,UPMAX-G.up[k]));if(G.sp<1||G.up[k]>=UPMAX)return false;G.up[k]+=n;G.sp-=n;const oh=G.maxHp;STATS=statsFor(G.level);G.maxHp=STATS.maxHp;G.hp=Math.min(G.maxHp,G.hp+(G.maxHp-oh));sfx('level');save();return true}
@@ -5636,7 +5647,7 @@ function bite(){
   const reach=1.0*P.size+.7,fx=Math.sin(P.hdg),fz=Math.cos(P.hdg);let best=null,bd=1e9;
   for(const e of ents){if(!e.alive||e.removed||e.sp.type==='ally'||e.sp.type==='lone')continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz)-e.len*.4;if(d>reach+(P.sprint?.9:0))continue;
    const ang=Math.abs(angDiff(P.hdg,Math.atan2(dx,dz)));if(ang>1.15&&d>.6)continue;if(d<bd){bd=d;best=e}}
-  if(best){let dmg=STATS.bite*rand(.9,1.12)*(P.sprint?1.3:1);if(best.state==='recover')dmg*=1.35;const crit=Math.random()<Math.min(.25,.1+.002*G.level)+(PL.hid>0?.1:0);if(crit)dmg*=2;best.hit(dmg,P);PL.hitE=best;PL.hitT=performance.now();
+  if(best){let dmg=STATS.bite*rand(.9,1.12)*(P.sprint?1.3:1)*(ADM.one?999:1);if(best.state==='recover')dmg*=1.35;const crit=Math.random()<Math.min(.25,.1+.002*G.level)+(PL.hid>0?.1:0);if(crit)dmg*=2;best.hit(dmg,P);PL.hitE=best;PL.hitT=performance.now();
    if(crit){emit(best.x,best.y+best.len*.4,best.z,14,3.5,[1,.78,.25],1.1);critFlash();sfx('bite',best.x,best.y,best.z,1.3)}else emit(best.x,best.y+best.len*.35,best.z,4,2,[.95,.92,.85],.8)}
  },90);
 }
@@ -5648,7 +5659,7 @@ function howl(){
 function save(){try{localStorage.setItem('fangborn2',JSON.stringify({pack:G.packN||0,sp:G.sp,up:G.up,lvl:G.level,xp:G.xp,bosses:G.bosses,x:PL.x,z:PL.z,hunger:G.hunger,thirst:G.thirst,pois:G.pois,area:PL.area,tod:G.tod,ex:G.explored?Array.from(G.explored):null,sys:sysSave()}))}catch(e){if(!save.warned){save.warned=1;toast('Saving is blocked in this browser window.')}}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('fangborn2')||'null');return s}catch(e){return null}}
 function applySave(s){G.level=s.lvl;G.packN=s.pack||0;G.up=s.up||{hp:0,dmg:0,spd:0};G.sp=s.sp!==undefined?s.sp:5*(s.lvl-1);G.xp=s.xp;G.bosses=s.bosses||{};G.hunger=s.hunger??80;G.thirst=s.thirst??80;G.pois=s.pois||{};G.tod=s.tod??.34;PL.x=s.x;PL.z=s.z;if(s.ex&&G.explored)s.ex.forEach((v,i)=>G.explored[i]=v);
- AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl);const st=statsFor(G.level);G.maxHp=st.maxHp;G.hp=st.maxHp;applyLevel(false);PL.area=s.area!==undefined?s.area:areaOf(PL.x,PL.z);sysLoad(s.sys)}
+ AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl||ADM.unl);const st=statsFor(G.level);G.maxHp=st.maxHp;G.hp=st.maxHp;applyLevel(false);PL.area=s.area!==undefined?s.area:areaOf(PL.x,PL.z);sysLoad(s.sys)}
 
 // ===== audio: live-synthesized, positional (HRTF) sounds, ambience, generative music =====
 let AC=null,AM=null,AREV=null,ANB=null,SB=null,AB=null,MB=null,ALP=null,windG=null,windF=null,rustG=null,waterG=null,cricketG=null,caveG=null;
@@ -6063,6 +6074,29 @@ function vlBuild(){const T=A.animals.cottage;if(!T)return;const[vx,vz]=wayPoint(
 function vlTick(dt){if(!VL.g){VL.tried-=dt;if(VL.tried<=0){VL.tried=2;if(A&&A.animals&&A.animals.cottage)vlBuild()}return}
  const d=Math.hypot(PL.x-VL.c[0],PL.z-VL.c[1]);VL.g.visible=d<900}
 
+// ===== admin.js: developer test mode. Type the secret code in the game to open the panel =====
+const ADM={on:false,unl:false,god:false,food:false,one:false,code:'91837',buf:'',open:false,spawnI:0};
+try{ADM.on=localStorage.getItem('fangadm')==='1';ADM.unl=ADM.on&&localStorage.getItem('fangadmunl')!=='0'}catch(e){}
+function admSave(){try{localStorage.setItem('fangadm',ADM.on?'1':'0');localStorage.setItem('fangadmunl',ADM.unl?'1':'0')}catch(e){}}
+function admUnlockAll(){if(!ADM.unl)return;AREAS.forEach((a,i)=>{G.unlocked[i]=true});props_dirty=true}
+function admBuild(){let p=document.getElementById('admPanel');if(!p){p=document.createElement('div');p.id='admPanel';p.className='panel hide';p.style.cssText='z-index:9;max-width:640px;max-height:90vh;overflow-y:auto';document.body.appendChild(p)}
+ const ids=Object.keys(SP).filter(k=>!/^(pup|mate|packwolf|cheater)/.test(k));
+ const b=(t,f)=>{const x=document.createElement('button');x.className='btn alt';x.style.cssText='margin:3px;padding:8px 12px;font-size:14px';x.textContent=t;x.onclick=()=>{f();admBuild()};return x};
+ p.innerHTML='<h2>Developer Mode</h2><div style="opacity:.75;font-size:13px">Only for the developer. Type the code again to close.</div>';
+ const row=(label,btns)=>{const d=document.createElement('div');d.style.margin='8px 0';const l=document.createElement('div');l.textContent=label;l.style.cssText='opacity:.8;font-size:13px;margin-bottom:2px';d.appendChild(l);btns.forEach(x=>d.appendChild(x));p.appendChild(d)};
+ row('Lands',[b('Unlock all lands: '+(ADM.unl?'ON':'OFF'),()=>{ADM.unl=!ADM.unl;admSave();if(ADM.unl)admUnlockAll()})]);
+ row('Powers',[b('God mode: '+(ADM.god?'ON':'OFF'),()=>{ADM.god=!ADM.god}),b('Never hungry/thirsty: '+(ADM.food?'ON':'OFF'),()=>{ADM.food=!ADM.food}),b('One-hit kills: '+(ADM.one?'ON':'OFF'),()=>{ADM.one=!ADM.one}),b('Full heal',()=>{G.hp=G.maxHp;G.hunger=100;G.thirst=100;G.sick=0;G.poison=0;G.injury=0})]);
+ row('Level ('+G.level+')',[b('+1',()=>admLevel(G.level+1)),b('+5',()=>admLevel(G.level+5)),b('Level 20',()=>admLevel(20)),b('Level 36',()=>admLevel(36)),b('Max 60',()=>admLevel(60)),b('+2000 XP',()=>addXP(2000)),b('+10 stat points',()=>{G.sp+=10})]);
+ row('Teleport',AREAS.map((a,i)=>b((i+1)+' '+a.name,()=>{admUnlockAll();G.unlocked[i]=true;teleportTo(i);admToggle(false)})));
+ const sel=document.createElement('select');sel.style.cssText='margin:3px;padding:8px;font-size:14px;background:#10162a;color:#fff;border-radius:8px';ids.forEach((k,i)=>{const o=document.createElement('option');o.value=k;o.textContent=SP[k].name+' ('+k+')';sel.appendChild(o)});sel.value=ids[Math.min(ADM.spawnI,ids.length-1)];sel.onchange=()=>{ADM.spawnI=sel.selectedIndex};
+ row('Spawn next to you',[sel,b('Spawn 1',()=>{const e=spawnEnt(sel.value,PL.x+Math.cos(PL.hdg)*6,PL.z+Math.sin(PL.hdg)*6);e.activate&&e.activate()}),b('Spawn 5',()=>{for(let i=0;i<5;i++){const a=Math.random()*TAU,e=spawnEnt(sel.value,PL.x+Math.cos(a)*8,PL.z+Math.sin(a)*8);e.activate&&e.activate()}})]);
+ row('World',[b('Day',()=>{G.tod=.34}),b('Night',()=>{G.tod=.85}),b('Next season',()=>{G.sys.st=(G.sys.st||0)+420}),b('Kill all nearby',()=>{for(const e of ents)if(e.alive&&!e.removed&&e.sp.type!=='ally'&&Math.hypot(e.x-PL.x,e.z-PL.z)<60&&e.hit)e.hit(1e7,PL)})]);
+ const c=document.createElement('button');c.className='btn';c.textContent='Close';c.onclick=()=>admToggle(false);p.appendChild(c)}
+function admLevel(n){n=Math.max(1,Math.min(60,n));while(G.level<n){G.xp=0;G.level++;G.sp=(G.sp||0)+2}if(G.level>n){G.level=n}applyLevel(true);AREAS.forEach((a,i)=>{if(G.level>=a.lvl)G.unlocked[i]=true});admUnlockAll();G.hp=G.maxHp;props_dirty=true}
+function admToggle(on){const p=document.getElementById('admPanel')||(admBuild(),document.getElementById('admPanel'));ADM.open=on===undefined?!ADM.open:on;if(ADM.open){admBuild();p.classList.remove('hide');G.panel='admPanel';G.paused=true;if(document.pointerLockElement)document.exitPointerLock()}else{p.classList.add('hide');G.panel=null;G.paused=false}}
+addEventListener('keydown',e=>{if(!G.started||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;if(e.key.length!==1)return;ADM.buf=(ADM.buf+e.key.toLowerCase()).slice(-ADM.code.length);if(ADM.buf===ADM.code){ADM.buf='';if(!ADM.on){ADM.on=true;ADM.unl=true;admSave();toast('Developer mode on. All lands unlocked.')}admUnlockAll();admToggle()}},true);
+function admTick(dt){if(!ADM.on)return;if(ADM.unl&&!ADM.did){ADM.did=1;admUnlockAll()}if(ADM.food){G.hunger=100;G.thirst=100}if(ADM.god&&PL.alive){G.hp=G.maxHp}}
+
 // ===== falling leaves, snow flakes and night fireflies around the wolf =====
 const WX={leaf:null,flake:null,fly:null,area:-1,NL:130,NF:260,NY:46,ld:[],fd:[],yd:[],dummy:null,mat:null};
 const LEAFPAL=[[[.30,.46,.08],[.5,.46,.09],[.46,.26,.08]],[[.62,.55,.15],[.7,.4,.1],[.45,.5,.12]],[[.15,.26,.08],[.3,.24,.08],[.2,.17,.07]],[[.42,.62,.16],[.85,.55,.65],[.6,.72,.24]],[[.35,.5,.12],[.5,.38,.12],[.4,.3,.1]],[[.78,.68,.28],[.88,.78,.5],[.68,.58,.22]],[[.65,.22,.08],[.58,.33,.13],[.7,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]],[[1,1,1],[1,1,1],[1,1,1]],[[.12,.22,.07],[.22,.3,.1],[.3,.24,.08]],[[.8,.65,.2],[.9,.75,.35],[.6,.5,.15]],[[.3,.4,.15],[.35,.35,.2],[.25,.3,.12]],[[.5,.12,.05],[.3,.3,.3],[.6,.3,.08]],[[.45,.55,.16],[.6,.6,.2],[.38,.5,.14]]];const LEAFPAL_OLD=[[[.30,.46,.08],[.5,.46,.09],[.46,.26,.08]],[[.15,.26,.08],[.3,.24,.08],[.2,.17,.07]],[[.42,.62,.16],[.85,.55,.65],[.6,.72,.24]],[[.78,.68,.28],[.88,.78,.5],[.68,.58,.22]],[[.65,.22,.08],[.58,.33,.13],[.7,.4,.12]],[[1,1,1],[1,1,1],[1,1,1]]];
@@ -6299,7 +6333,7 @@ function startGame(cont){
  G.sys=null;G.sick=0;G.level=1;G.xp=0;G.bosses={};G.hunger=100;G.thirst=100;G.pois={};G.inCave=false;G.unlocked=AREAS.map((q,i)=>i===0);G.explored.fill(0);fogInit();G.tod=.34;G.won=false;G.kills=0;G.discovered={};
  PL.x=0;PL.z=8;PL.alive=true;PL.jh=0;PL.vy=0;PL.area=0;G.poison=0;G.sp=0;G.packN=0;G.up={hp:0,dmg:0,spd:0};G.bossFight=null;G.howlT=0;PL.eating=null;PL.biteCd=PL.howlCd=0;PL.lastHurt=99;PL.push=[0,0];respawnQ.length=0;document.getElementById('dead').classList.add('hide');document.getElementById('win').classList.add('hide');
  const sv=cont?loadSave():null;if(sv)applySave(sv);else{const st=statsFor(1);G.maxHp=st.maxHp;G.hp=st.maxHp;applyLevel(false)}
- AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl);props_dirty=true;if(sv)rebuildFog();
+ AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl||ADM.unl);props_dirty=true;if(sv)rebuildFog();
  ents.forEach(e=>e.deactivate());populate();if(!sv)seedNearDen();spawnAllies();
  CAM.yaw=PL.hdg=Math.PI*.15;PL.hdg=0;CAM.yaw=0;
  $('title').classList.add('hide');$('hud').classList.remove('hide');G.started=true;G.paused=false;G.stam=100;
@@ -6320,7 +6354,7 @@ function step(dt){
  updatePlayer(dt);updateEnts(dt);updateFX(dt);updateCamera(dt);
  const r=wr(PL.x,PL.z);let af=0;for(let b=1;b<NA;b++)af+=smooth(RB[b]-30,RB[b]+30,r);
  updateSky(dt,PL.x,PL.y,PL.z,af);refreshProps(PL.x,PL.z);updateSunGlow();
- updateAudio(dt,areaOf(PL.x,PL.z),G.day||1,PL.speed);sysTick(dt);updatePOIs(dt);updateWeather(dt,areaOf(PL.x,PL.z),G.day||1);birdsTick(dt);vlTick(dt);
+ updateAudio(dt,areaOf(PL.x,PL.z),G.day||1,PL.speed);sysTick(dt);updatePOIs(dt);updateWeather(dt,areaOf(PL.x,PL.z),G.day||1);birdsTick(dt);vlTick(dt);admTick(dt);
  saveT+=dt;if(saveT>5){saveT=0;save()}
  expT+=dt;if(expT>.6){expT=0;updateExplored();
   for(const e of ents)if(e.sp.boss&&e.alive&&!G.discovered[e.id]&&Math.hypot(e.x-PL.x,e.z-PL.z)<140){G.discovered[e.id]=1}}
