@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-</style><script>(function(){var B="3.4";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+</style><script>(function(){var B="3.5";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.4 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 3.5 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5065,6 +5065,7 @@ const SP={
  rivalwhite:{name:'Frost wolf',model:'wolf',len:1.9,col:0xe6e9f0,hp:150,xp:130,food:80,walk:2.3,run:11,beh:'hostile',det:28,dmg:16,type:'hostile',pack:1},
  snake:{name:'Viper',model:'snake',len:1.7,noFur:1,hp:32,xp:46,food:16,walk:1.5,run:5.8,beh:'hostile',det:6.5,dmg:7,type:'hostile',poison:1,flee:.18,act:70},
  lonewolf:{name:'Lone wolf',model:'wolf',len:1.15,col:0x9a9288,hp:200,xp:0,food:0,walk:1.8,run:8,beh:'lone',det:12,type:'lone',act:110},
+ mate:{name:'Your mate',model:'wolf',len:1.15,col:0x7a6f66,hp:200,xp:0,food:0,walk:2.4,run:8.5,beh:'pup',det:0,type:'lone',act:140,pup:1,mate:1},
  pup:{name:'Wolf pup',model:'wolf',len:.55,col:0xcfc6b8,hp:60,xp:0,food:0,walk:2.2,run:7,beh:'pup',det:0,type:'lone',act:140,pup:1},
  packwolf0:{name:'Pack wolf',model:'wolf',len:1.15,col:0xb0793f,hp:300,xp:0,food:0,walk:3.2,run:9.5,beh:'ally',det:20,type:'ally',act:200},
  packwolf1:{name:'Pack wolf',model:'wolf',len:1.15,col:0x35353d,hp:300,xp:0,food:0,walk:3.2,run:9.5,beh:'ally',det:20,type:'ally',act:200},
@@ -5089,7 +5090,7 @@ const SP={
  boss_frost:{name:'Frostmaw',model:'bear',bearRig:1,len:3.2,col:[.9,.92,1],boss:1,hp:2500,xp:1700,food:300,walk:2.3,run:11,dash:18,beh:'boss',det:44,dmg:42,type:'boss',stomp:1,minions:'snowfox'},
  boss_alpha:{name:'Winter Alpha',model:'wolf',len:2.8,col:0xf2f4ff,boss:1,hp:3000,xp:2400,food:340,walk:2.8,run:12.5,dash:17,beh:'boss',det:50,dmg:46,type:'boss',alpha:1}};
 const STRIDE={wolf:{walk:1.59,run:6.84},deer:{walk:1.9,run:12.4},fox:{walk:1.39,run:5.8},stag:{walk:1.61,run:10.7},bull:{walk:1.94,run:10.5},pig:{walk:.99,run:.99},rabbit:{walk:.45,run:1.4},squirrel:{walk:.6,run:1.4}};
-const CALLK={pup:'fox',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
+const CALLK={pup:'fox',mate:'wolf',lonewolf:'wolf',packwolf0:'wolf',packwolf1:'wolf',packwolf2:'wolf',packwolf3:'wolf',rabbit:'rabbit',hare:'rabbit',snowhare:'rabbit',squirrel:'squirrel',shrew:'shrew',fawn:'fawn',deer:'deer',fox:'fox',snowfox:'fox',boar:'boar',boss_boar:'boar',boss_fox:'fox',boss_cliff:'bison',boss_bramble:'bear',boss_frost:'bear',boss_plain:'bison',bear:'bear',oldbear:'bear',polarbear:'bear',snake:'snake',bison:'bison',boss_bison:'bison',stag:'stag',moose:'stag',badger:'fox',skunk:'fox',beaver:'squirrel',frog:'shrew',lynx:'fox',wildcat:'fox',boss_stag:'stag',rival:'wolf',rivalwhite:'wolf',boss_alpha:'wolf'};
 function animalCall(e,mode){const k=CALLK[e.id];if(k)sfx('call_'+k,e.x,e.y+e.len*.4,e.z,e.len,mode)}
 const ents=[],respawnQ=[];let activeCount=0;
 let FURTEX=null;
@@ -5159,7 +5160,7 @@ class Ent{
   this.callT=rand(2,25);this.len=sp.len*this.size;this.r=this.len*.3;this.reach=this.len*.55;}
  activate(){if(this.obj||this.removed)return;const m=buildModel(this.id,this.size);this.neck=null;Object.assign(this,{legU:m.legU,bb:m.bb,obj:m.obj,cl:m.cl,mixer:m.mixer,acts:m.acts,head:m.head,mats:m.mats,tails:m.tails,ms:m.s});
   this.cur=null;scene.add(this.obj);activeCount++;this.play(this.alive?'idle':'death',0);if(!this.alive&&this.acts.death){this.acts.death.time=this.acts.death.getClip().duration}this.place(0);}
- deactivate(){if(!this.obj)return;scene.remove(this.obj);this.mixer.stopAllAction();this.cl.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose()});this.mats.forEach(m=>m.dispose());this.obj=null;this.mixer=null;this.cur=null;activeCount--;}
+ deactivate(){if(!this.obj)return;this.thr=null;scene.remove(this.obj);this.mixer.stopAllAction();this.cl.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose()});this.mats.forEach(m=>m.dispose());this.obj=null;this.mixer=null;this.cur=null;activeCount--;}
  play(n,fade,ts){const a=this.acts[n]||this.acts.idle;if(!a)return;if(ts!==undefined)a.timeScale=ts;if(this.cur===a)return;a.reset();a.fadeIn(fade===undefined?.22:fade).play();if(this.cur)this.cur.fadeOut(fade===undefined?.22:fade);this.cur=a}
  place(dt){
   const o=this.obj;if(!o)return;if(this.alive&&!this.sp.boss&&this.sp.type!=='ally')collideProps(this,this.r*.6);this.y=Hm(this.x,this.z);o.position.set(this.x,this.y,this.z);
@@ -5227,7 +5228,7 @@ class Ent{
     if(hurt&&d<50){this.state='chase'}else if(d<sp.det*sense&&this.cool<=0){this.state='alert';this.tmr=1.1;sfx('snort',this.x,this.y+.5,this.z,sp.len)}}
    break;}
   case 'pup':{const dd=Math.hypot(P.x-this.x,P.z-this.z),hd=Math.hypot(this.x-DEN.x,this.z-DEN.z),pd=Math.hypot(P.x-DEN.x,P.z-DEN.z);
-   if(pd<24){const a=(this.pidx||0)*1.7+this.bt*.35,tx=P.x+Math.sin(a)*2.2,tz=P.z+Math.cos(a)*2.2,td=Math.hypot(tx-this.x,tz-this.z);
+   if(pd<24){const a=(this.pidx||0)*1.7+this.bt*.35,tx=P.x+Math.sin(a)*(sp.mate?3.6:2.2),tz=P.z+Math.cos(a)*(sp.mate?3.6:2.2),td=Math.hypot(tx-this.x,tz-this.z);
     if(td>1){this.go(Math.atan2(tx-this.x,tz-this.z),Math.min(sp.run,sp.walk+td*1.1),dt,7);anim=td>5?'run':'walk';ats=clamp(this.speed/(sp.run*.7),.6,1.4)}else{this.speed=0;this.hdg+=clamp(angDiff(this.hdg,toP),-3*dt,3*dt)}}
    else if(hd>8){this.go(Math.atan2(DEN.x-this.x,DEN.z-this.z),sp.walk,dt,5);anim='walk';ats=.9}
    else{this.wanderIdle(dt);if(this.state==='wander'){this.go(this.tgt,sp.walk,dt,3);anim='walk';ats=.9}}
@@ -5359,6 +5360,18 @@ function populate(){
 }
 // a handful of small animals near the den so the first minute has something to hunt
 function seedNearDen(){for(const id of['rabbit','rabbit','rabbit','squirrel','squirrel','shrew','shrew','fawn','rabbit']){const a=Math.random()*TAU,r=rand(22,60);spawnEnt(id,Math.cos(a)*r,Math.sin(a)*r)}}
+let THR_TEX=null;
+function threatMark(e,d2){
+ const ty=e.sp.type,hot=(ty==='hostile'||ty==='boss')&&e.alive&&!e.removed&&e.obj;
+ if(!hot){if(e.thr)e.thr.visible=false;return}
+ const lim=e.sp.boss?90:48;
+ if(d2>lim*lim){if(e.thr)e.thr.visible=false;return}
+ if(!e.thr){if(!THR_TEX){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.shadowColor='#000';g.shadowBlur=6;g.beginPath();g.moveTo(8,14);g.lineTo(56,14);g.lineTo(32,54);g.closePath();g.fill();THR_TEX=new THREE.CanvasTexture(c)}
+  e.thr=new THREE.Sprite(new THREE.SpriteMaterial({map:THR_TEX,color:0xff8a3a,transparent:true,depthTest:false,depthWrite:false,opacity:.9}));e.thr.renderOrder=12;e.obj.add(e.thr)}
+ const hotS=e.state==='chase'||e.state==='dash'||e.state==='windup'||e.state==='engage'||e.state==='alert'||e.aggro>0;
+ e.thr.visible=true;e.thr.material.color.setHex(hotS?0xff3a2a:0xff9a3a);
+ const sc=(e.sp.boss?.7:.34)*(1+Math.max(0,Math.sqrt(d2)-12)*.012)*(hotS?1.2+Math.sin(G.t*9)*.12:1);e.thr.scale.set(sc,sc,1);e.thr.position.set(0,e.len*.5+.55+(e.sp.boss?1.0:0),0);
+}
 function updateEnts(dt){
  const P=PL;
  for(let i=ents.length-1;i>=0;i--){const e=ents[i];if(e.removed)continue;
@@ -5369,7 +5382,7 @@ function updateEnts(dt){
     if(!e.alive){e.dead+=dt;if(e.dead>(e.sp.boss?122:52))e.remove()}continue}
   }
   if(d2>(act+35)**2&&!(e.state==='chase'&&e.alive)){if(e.alive&&e.state!=='idle'){e.state='idle'}e.deactivate();continue}
-  e.update(dt);if(e.mixer){e.mixer.update(dt);e.afterMix()}
+  e.update(dt);threatMark(e,d2);if(e.mixer){e.mixer.update(dt);e.afterMix()}
  }
  while(respawnQ.length&&respawnQ[0].t<G.t){const q=respawnQ.shift();const[x,z]=randomSpot(q.area,75);const e=spawnEnt(q.id,x,z);e.grp=q.grp}
 }
@@ -5900,12 +5913,13 @@ function sysMark(){if(SYS.markCd>0)return;SYS.markCd=3;const s=G.sys;if(!s)retur
 let pupT=0,pupSeen=0;
 function pupWant(){return G.level>=4?Math.min(4,Math.floor((G.level-1)/3)):0}
 function pupTick(dt){
- pupT-=dt;const live=ents.filter(e=>e.id==='pup'&&!e.removed);
+ pupT-=dt;const live=ents.filter(e=>e.id==='pup'&&!e.removed),mt=ents.some(e=>e.id==='mate'&&!e.removed&&Math.hypot(e.x-DEN.x,e.z-DEN.z)<16);
  if(pupT<=0){pupT=2;const want=pupWant();
+  if(G.level>=4&&!ents.some(e=>e.id==='mate'&&!e.removed)){const a=Math.random()*TAU,e=spawnEnt('mate',DEN.x+Math.cos(a)*4,DEN.z+Math.sin(a)*4);e.noRespawn=true;e.pidx=7;toast('A lone wolf has chosen you. Your mate now guards the den with you.')}
   for(let i=live.length;i<want;i++){const a=Math.random()*TAU,e=spawnEnt('pup',DEN.x+Math.cos(a)*3,DEN.z+Math.sin(a)*3);e.noRespawn=true;e.pidx=i;e.hdg=a;
    if(i+1>pupSeen){pupSeen=i+1;toast(i?'Another pup is born in your den.':'A pup is born in your den. Resting there now heals you faster.')}}}
  let n=0;for(const e of live)if(Math.hypot(e.x-DEN.x,e.z-DEN.z)<14)n++;
- if(n&&Math.hypot(PL.x-DEN.x,PL.z-DEN.z)<DEN.r+2&&G.hp<G.maxHp)G.hp=Math.min(G.maxHp,G.hp+G.maxHp*.02*n*dt);
+ n+=mt?1:0;if(n&&Math.hypot(PL.x-DEN.x,PL.z-DEN.z)<DEN.r+2&&G.hp<G.maxHp)G.hp=Math.min(G.maxHp,G.hp+G.maxHp*.02*n*dt);
 }
 function sysTick(dt){if(!G.started)return;pupTick(dt);if(!G.sys)sysNew();sysInitDom();
  SYS.tk+=dt;if(SYS.markCd>0)SYS.markCd-=dt;sysScentTick(dt);
@@ -6063,7 +6077,7 @@ function updateTarget(){
  if(!best){el.classList.add('hide');return}
  tgtE=best;const sp=best.sp,boss=sp.boss,ty=sp.type;
  el.classList.remove('hide');$('tgtName').textContent=sp.name;
- const tag=boss?'BOSS':ty==='prey'?'PREY':ty==='defend'?'DEFENDS':ty==='lone'?(sp.pup?'YOUR PUP':'LONE WOLF'):'HOSTILE',col=boss?'#e0884a':ty==='prey'?'#7be07b':ty==='defend'?'#f0d060':ty==='lone'?'#b9dcff':'#ff6a5a';
+ const tag=boss?'BOSS':ty==='prey'?'PREY':ty==='defend'?'DEFENDS':ty==='lone'?(sp.mate?'YOUR MATE':sp.pup?'YOUR PUP':'LONE WOLF'):'HOSTILE',col=boss?'#e0884a':ty==='prey'?'#7be07b':ty==='defend'?'#f0d060':ty==='lone'?'#b9dcff':'#ff6a5a';
  const t=$('tgtTag');t.textContent=tag;t.style.color=col;$('tgtName').style.color=boss?'#ffd9b0':'#fff';
  const f=$('tgtF');f.style.width=Math.max(0,100*best.hp/best.maxHp)+'%';f.style.background='linear-gradient(#'+(ty==='prey'?'8fe08f,#3f9a4a':'ff8a7a,#b8362a')+')';
  $('tgtHp').textContent=Math.ceil(best.hp)+' / '+best.maxHp+(best.enrage?'  -  ENRAGED':'');
