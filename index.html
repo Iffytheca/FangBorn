@@ -128,7 +128,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 #bStat{background:linear-gradient(#5a95e8,#2f5cb4);border-color:rgba(190,215,255,.6);box-shadow:0 0 12px rgba(90,140,255,.4)}#bStat.has{background:linear-gradient(#f0b24a,#b4701c)}
 #toast{background:rgba(12,18,44,.82);border-color:rgba(160,190,255,.45);box-shadow:0 0 18px rgba(90,130,255,.3)}
 @media (prefers-reduced-motion:reduce){#title *,#title{animation:none!important}}
-#pause{max-height:92vh;overflow-y:auto}#regBox{overflow-y:auto}</style><script>(function(){var B="7.6";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&!/[?&]v=/.test(location.search)){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
+#pause{max-height:92vh;overflow-y:auto}#regBox{overflow-y:auto}</style><script>(function(){var B="7.7";try{if(location.protocol.indexOf("http")!==0)return;fetch("version.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B&&(location.search.match(/[?&]v=([0-9.]+)/)||[])[1]!==j.build){location.replace(location.pathname+"?v="+j.build)}}).catch(function(){})}catch(e){}})();</script></head><body>
 <canvas id="cv"></canvas><div id="sunGlow"></div><div id="vig"></div>
 <div id="hud" class="hide">
  <div id="areaBox"><div id="areaName"></div><div id="areaSub"></div></div>
@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d1410;font-family:
 <div id="flash"></div><div id="poison"></div><div id="hurt"></div><div id="hungry"></div><div id="cave"></div>
 <div id="title" class="panel">
  <div class="stars"></div><div class="moon"></div><div class="fog"></div><span class="ff" style="left:12%;top:62%;animation-delay:-0s;animation-duration:9s"></span><span class="ff" style="left:24%;top:74%;animation-delay:-3s;animation-duration:11s"></span><span class="ff" style="left:38%;top:68%;animation-delay:-6s;animation-duration:8s"></span><span class="ff" style="left:50%;top:80%;animation-delay:-2s;animation-duration:12s"></span><span class="ff" style="left:63%;top:70%;animation-delay:-5s;animation-duration:10s"></span><span class="ff" style="left:75%;top:76%;animation-delay:-8s;animation-duration:9s"></span><span class="ff" style="left:86%;top:64%;animation-delay:-1s;animation-duration:11s"></span><span class="ff" style="left:92%;top:82%;animation-delay:-4s;animation-duration:10s"></span><span class="ff" style="left:30%;top:86%;animation-delay:-7s;animation-duration:12s"></span><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-70 90 60 140-110 150 130 120-80 160 110 130-90 140 90 150-70v233z" fill="#0c1a1c"/><path d="M0 300V250l60-40 40 30 50-60 50 70 60-50 50 60 60-70 60 80 60-50 60 60 60-80 60 90 70-70 60 60 60-50 60 70 70-60 60 70 70-50 60 60V300z" fill="#060d0c"/></svg>
- <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 7.6 &middot; STATS TO 250 &middot; LEVEL 60</div>
+ <h1>DUSKHOWL</h1><div class="tl">Howl at the dusk</div><div id="verTag" style="opacity:.7;font-size:12px;letter-spacing:.12em;margin-bottom:6px">VERSION 7.7 &middot; STATS TO 250 &middot; LEVEL 60</div>
  <p class="sub">You are a young wolf. Hunt, eat, grow and level up. Every level makes you bigger and stronger, and opens a new land: forests, plains, cliffs and a mountain. Each land has lakes, caves and a boss.</p>
  <div class="fog f2"></div><div class="chips"><span>9 lands</span><span>9 bosses</span><span>Level up and upgrade your stats</span><span>Radar and map</span><span>Wolf skins</span></div>
  <div id="loadBar"><i></i></div><div id="loadTxt" style="margin-top:8px;font-size:13px;opacity:.7">Loading models...</div>
@@ -5896,13 +5896,14 @@ function updatePlayer(dt){
  P.sneak=!!KEY.KeyC;const want=!!(KEY.ShiftLeft||KEY.ShiftRight)&&mag>0&&!P.sneak;
  if(want&&G.stam>(P.sprint?0:22)){P.sprint=true;G.stam-=14*dt;if(G.stam<=0){G.stam=0;P.sprint=false}}else{P.sprint=false;G.stam=Math.min(100,G.stam+(G.hunger<20?6:12)*dt)}
  const eating=P.eating&&KEY.KeyE;
+ if(![P.x,P.z,P.vx,P.vz,P.jh,P.vy].every(Number.isFinite)){P.x=0;P.z=8;P.vx=P.vz=P.jh=P.vy=0;P.area=0;P.push=[0,0]}
  // water state: wading in shallows, swimming when deep
  const wd=waterDepth(P.x,P.z),swimD=.5*P.size;P.wade=wd>.05?Math.min(1,wd/swimD):0;const swimming=wd>swimD&&P.jh<.3;
  const aheadD=waterDepth(P.x+fx2h(P)*1.1*P.size,P.z+fz2h(P)*1.1*P.size);P.canDrink=(wd>.03||aheadD>.03)&&!swimming;
  if(swimming&&P.sprint){P.sprint=false}
  let sp=(P.sprint?8.4:P.sneak?1.7:3.6)*STATS.speed*(.88+.12*P.size)*sysSpeedMul();if(eating||P.biteT>.12||P.drinking)sp*=.15;
  if(swimming)sp*=.5;else if(wd>.05)sp*=lerp(1,.78,P.wade);
- const nrm=Hn(P.x,P.z);sp*=clamp((nrm[1]-.4)/.4,.3,1);
+ const nrm=Hn(P.x,P.z);if(!swimming)sp*=clamp((nrm[1]-.4)/.4,.3,1);
  const ox0=P.x,oz0=P.z,on0=nrm[1];
  const tvx=wx*sp,tvz=wz*sp,k=Math.min(1,dt*(mag>0?7:9)*(P.jh>.05?.4:1));P.vx+=(tvx-P.vx)*k;P.vz+=(tvz-P.vz)*k;
  P.vx+=P.push[0]*dt*4;P.vz+=P.push[1]*dt*4;P.push[0]*=1-Math.min(1,dt*5);P.push[1]*=1-Math.min(1,dt*5);
@@ -5910,7 +5911,7 @@ function updatePlayer(dt){
  if(mag>0&&!eating)P.hdg+=clamp(angDiff(P.hdg,Math.atan2(wx,wz)),-10*dt,10*dt);
  // bite lunge
  if(P.biteT>0){const f=Math.sin(clamp(1-P.biteT/.32,0,1)*Math.PI);P.x+=Math.sin(P.hdg)*f*5*dt*(P.sprint?1.4:1);P.z+=Math.cos(P.hdg)*f*5*dt*(P.sprint?1.4:1)}
- {const nn=Hn(P.x,P.z)[1];if(nn<.6&&nn<=on0){P.x=ox0;P.z=oz0;P.vx*=.2;P.vz*=.2;P.push[0]=P.push[1]=0}}
+ {const nn=Hn(P.x,P.z)[1];if(nn<.6&&nn<=on0&&!swimming&&H(P.x,P.z)>H(ox0,oz0)+.002){P.x=ox0;P.z=oz0;P.vx*=.2;P.vz*=.2;P.push[0]=P.push[1]=0}}
  // each land is walled off by a magic barrier: travel between lands is by teleport (T)
  if(P.area===undefined)P.area=areaOf(P.x,P.z);
  {const A=AREAS[P.area],lo=P.area?A.r0+3:-1,hi=A.r1-3;let rr=wr(P.x,P.z),n=0;
@@ -5983,7 +5984,7 @@ function howl(){
 // ----- save / load -----
 function save(){try{localStorage.setItem('fangborn2',JSON.stringify({pack:G.packN||0,sp:G.sp,up:G.up,lvl:G.level,xp:G.xp,bosses:G.bosses,x:PL.x,z:PL.z,hunger:G.hunger,thirst:G.thirst,pois:G.pois,area:PL.area,tod:G.tod,ex:G.explored?Array.from(G.explored):null,sys:sysSave(),reg:REGION}))}catch(e){if(!save.warned){save.warned=1;toast('Saving is blocked in this browser window.')}}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem('fangborn2')||'null');return s}catch(e){return null}}
-function applySave(s){G.level=s.lvl;G.packN=s.pack||0;G.up=s.up||{hp:0,dmg:0,spd:0};G.sp=s.sp!==undefined?s.sp:5*(s.lvl-1);G.xp=s.xp;G.bosses=s.bosses||{};G.hunger=s.hunger??80;G.thirst=s.thirst??80;G.pois=s.pois||{};G.tod=s.tod??.34;PL.x=s.x;PL.z=s.z;if((s.reg||1)!==REGION){PL.x=0;PL.z=8;s.area=0}if(s.ex&&G.explored)s.ex.forEach((v,i)=>G.explored[i]=v);
+function applySave(s){const num=(v,d)=>Number.isFinite(v)?v:d;s.lvl=num(s.lvl,1);s.xp=num(s.xp,0);s.x=num(s.x,0);s.z=num(s.z,8);G.level=s.lvl;G.packN=s.pack||0;G.up=s.up||{hp:0,dmg:0,spd:0};G.sp=s.sp!==undefined?s.sp:5*(s.lvl-1);G.xp=s.xp;G.bosses=s.bosses||{};G.hunger=s.hunger??80;G.thirst=s.thirst??80;G.pois=s.pois||{};G.tod=s.tod??.34;PL.x=s.x;PL.z=s.z;if((s.reg||1)!==REGION){PL.x=0;PL.z=8;s.area=0}if(s.ex&&G.explored)s.ex.forEach((v,i)=>G.explored[i]=v);
  AREAS.forEach((a,i)=>G.unlocked[i]=G.level>=a.lvl||ADM.unl);const st=statsFor(G.level);G.maxHp=st.maxHp;G.hp=st.maxHp;applyLevel(false);PL.area=s.area!==undefined?s.area:areaOf(PL.x,PL.z);sysLoad(s.sys)}
 
 // ===== audio: live-synthesized, positional (HRTF) sounds, ambience, generative music =====
@@ -6685,19 +6686,19 @@ function updateCamera(dt){
  const k=Math.min(1,dt*16);CAM.x+=(cx-CAM.x)*k;CAM.y+=(cy-CAM.y)*k;CAM.z+=(cz-CAM.z)*k;
  camera.position.set(CAM.x,Math.max(CAM.y,H(CAM.x,CAM.z)+.5),CAM.z);camera.lookAt(tx,ty+.15,tz);
 }
+function safe(f){try{f()}catch(e){console.error(e);if(!safe.told){safe.told=1;toast('Game error: '+String(e.message).slice(0,90))}}}
 function step(dt){
  G.t+=dt;UT.value=G.t;
- updatePlayer(dt);updateEnts(dt);updateFX(dt);updateCamera(dt);
- const r=wr(PL.x,PL.z);let af=0;for(let b=1;b<NA;b++)af+=smooth(RB[b]-30,RB[b]+30,r);
- updateSky(dt,PL.x,PL.y,PL.z,af);refreshProps(PL.x,PL.z);updateSunGlow();
- updateAudio(dt,areaOf(PL.x,PL.z),G.day||1,PL.speed);sysTick(dt);updatePOIs(dt);updateWeather(dt,areaOf(PL.x,PL.z),G.day||1);birdsTick(dt);vlTick(dt);admTick(dt);
+ safe(()=>updatePlayer(dt));safe(()=>updateEnts(dt));safe(()=>updateFX(dt));safe(()=>updateCamera(dt));
+ safe(()=>{const r=wr(PL.x,PL.z);let af=0;for(let b=1;b<NA;b++)af+=smooth(RB[b]-30,RB[b]+30,r);updateSky(dt,PL.x,PL.y,PL.z,af);refreshProps(PL.x,PL.z);updateSunGlow()});
+ safe(()=>updateAudio(dt,areaOf(PL.x,PL.z),G.day||1,PL.speed));safe(()=>sysTick(dt));safe(()=>updatePOIs(dt));safe(()=>updateWeather(dt,areaOf(PL.x,PL.z),G.day||1));safe(()=>birdsTick(dt));safe(()=>vlTick(dt));safe(()=>admTick(dt));
  saveT+=dt;if(saveT>5){saveT=0;save()}
- expT+=dt;if(expT>.6){expT=0;updateExplored();
-  for(const e of ents)if(e.sp.boss&&e.alive&&!G.discovered[e.id]&&Math.hypot(e.x-PL.x,e.z-PL.z)<140){G.discovered[e.id]=1}}
+ expT+=dt;if(expT>.6){expT=0;safe(()=>{updateExplored();
+  for(const e of ents)if(e.sp.boss&&e.alive&&!G.discovered[e.id]&&Math.hypot(e.x-PL.x,e.z-PL.z)<140){G.discovered[e.id]=1}})}
 }
 function frame(now){
  requestAnimationFrame(frame);const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;
- if(G.started&&!G.paused){step(dt);updateHUD();radT+=dt;if(radT>.05){radT=0;drawRadar()}}
+ if(G.started&&!G.paused){step(dt);safe(updateHUD);radT+=dt;if(radT>.05){radT=0;safe(drawRadar)}}
  renderer.render(scene,camera);
  // automatic quality: drop a step when the frame rate stays low
  if(G.quality==='auto'&&G.started&&!G.paused){fpsAcc+=dt;fpsN++;if(fpsAcc>4){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(fps<26){if(qName==='high')setQuality('med');else if(qName==='med')setQuality('low');else if(qName==='low'&&fps<14)setQuality('potato')}else if(fps>58&&qName==='med'&&G.t>40&&!G.noUp){setQuality('high');G.noUp=1}}}
